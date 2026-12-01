@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
     <title>Hệ Thống Quản Lý Bán Hàng & Kho Hàng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
     <!-- Tailwind CSS -->
     <script>try{if(localStorage.getItem('app_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,7 +26,7 @@
     <!-- ExcelJS: Xuất Excel có màu sắc & định dạng nâng cao -->
     <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+        
         body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
@@ -109,6 +113,125 @@
             .no-print { display: none !important; }
             .print-only { display: block !important; }
         }
+    </style>
+
+    <style id="ui-v4">
+    /* ===== Giao diện v4: token + tối ưu trải nghiệm (không đổi logic) ===== */
+    :root{
+      --brand:#0e766b; --brand-d:#0b5f57; --accent:#e0a43a;
+      --bg:#eef2f1; --surface:#fff; --line:#d9e1de; --line-soft:#e7ecea;
+      --ink:#17201e; --muted:#58665f; --ph:#6b7a74;
+      --r-card:16px; --r-ctl:10px;
+      --sh-1:0 1px 2px rgba(14,21,19,.05);
+      --sh-pop:0 24px 60px -12px rgba(8,20,18,.45);
+    }
+    html.dark{ --bg:#0b110f; --surface:#151e1c; --line:#25322e; --line-soft:#1d2926; --ink:#eef3f1; --muted:#9bada6; --ph:#7f918a; }
+    html{ scroll-behavior:smooth; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; scrollbar-width:thin; scrollbar-color:#c3ccc9 transparent; }
+    html.dark{ scrollbar-color:#2c3b36 transparent; }
+    ::selection{ background:rgba(14,118,107,.22); }
+    ::placeholder{ color:var(--ph); opacity:1; }
+    @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+
+    /* Bỏ qua tới nội dung (bàn phím) */
+    .skip-link{ position:fixed; left:12px; top:-60px; z-index:100; background:var(--brand); color:#fff; padding:.6rem 1rem; border-radius:var(--r-ctl); font-weight:600; font-size:14px; transition:top .15s; }
+    .skip-link:focus{ top:12px; }
+
+    /* Chữ: độ tương phản & cỡ chữ tối thiểu */
+    html:not(.dark) body :is(main,header) :is(.text-slate-400,.text-slate-500){ color:var(--muted); }
+    html body .text-\[9px\]{ font-size:11px; }
+    html body :is(.text-\[10px\],.text-\[11px\]){ font-size:12px; }
+    html body #pos-product-grid .max-w-\[70px\]{ max-width:92px; }
+    html body #bottom-nav span{ font-size:11px; letter-spacing:0; }
+    html body main h2{ letter-spacing:-.005em; }
+
+    /* Sidebar: nhãn nhóm & chữ phụ đủ tương phản trên nền tối */
+    html body aside nav p{ color:#93a8a1; font-size:12px; font-weight:600; letter-spacing:.02em; }
+    html body aside .text-slate-500{ color:#9db0aa; }
+    html body aside .nav-btn.text-slate-400{ color:#b3c2bd; }
+    html body aside .nav-btn{ min-height:44px; }
+    html body aside .nav-btn.text-slate-400:hover{ color:#fff; }
+
+    /* Header kính mờ nhẹ */
+    html body header{ background:rgba(255,255,255,.9); backdrop-filter:saturate(1.3) blur(10px); -webkit-backdrop-filter:saturate(1.3) blur(10px); border-color:var(--line); }
+    html.dark body header{ background:rgba(21,30,28,.9); }
+    html body header :is(button,a){ min-height:40px; }
+    html body header #mobile-menu-btn{ min-height:44px; min-width:44px; }
+
+    /* Thẻ */
+    html body main .rounded-xl{ border-radius:var(--r-card); }
+    html body main .bg-white.border, html body main .bg-white.rounded-xl{ border-color:var(--line); box-shadow:var(--sh-1); }
+    html.dark body main .bg-white.border{ border-color:var(--line); }
+    #pos-product-grid > div{ transition:border-color .15s, box-shadow .15s, transform .1s; }
+    #pos-product-grid > div:not(.cursor-not-allowed):active{ transform:scale(.98); }
+    #pos-product-grid > div.cursor-not-allowed{ filter:grayscale(.5); }
+    #pos-product-grid > div:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+    /* Ô nhập */
+    html body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),select,textarea){
+      border-radius:var(--r-ctl); border-color:var(--line); transition:border-color .15s, box-shadow .15s, background-color .15s; }
+    html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea):hover:not(:focus){ border-color:#b3c0bb; }
+    html.dark body :is(input,select,textarea):hover:not(:focus){ border-color:#3b4d47; }
+    html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{ outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(14,118,107,.2); }
+    html body input[type=checkbox]{ accent-color:var(--brand); }
+    html body input[type=checkbox]:is(#select-all-products,[class*="w-4"]){ cursor:pointer; }
+    html body input:disabled, html body select:disabled, html body textarea:disabled{ opacity:.6; cursor:not-allowed; }
+
+    /* Nút */
+    html body :is(button,summary,.chip){ transition-property:background-color,border-color,color,box-shadow,transform,opacity; transition-duration:.15s; }
+    html body button:not(:disabled){ cursor:pointer; }
+    html body button:disabled{ cursor:not-allowed; opacity:.5; }
+    html body button:not(:disabled):active{ transform:scale(.98); }
+    html body .bg-blue-600:is(button,summary){ box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 1px 2px rgba(11,95,87,.3); }
+    html body #checkout-btn{ min-height:52px; font-size:1rem; }
+    html body #checkout-btn:disabled{ box-shadow:none; }
+    html body .chip{ min-height:36px; border-color:var(--line); }
+    html body details.dd > summary{ min-height:40px; }
+    html body details.dd > summary::-webkit-details-marker{ display:none; }
+    html body details.dd > div{ box-shadow:0 12px 32px -8px rgba(8,20,18,.28); border-color:var(--line); }
+
+    /* Bảng */
+    html body thead th{ color:var(--muted); font-size:12px; font-weight:600; white-space:nowrap; }
+    html body tbody tr{ transition:background-color .12s; }
+    @media (min-width:768px){
+      html body table.rt th{ padding:.7rem 1rem !important; }
+      html body table.rt td{ padding:.6rem 1rem !important; }
+      html body table.rt th:first-child, html body table.rt td:first-child{ padding-left:1rem !important; }
+    }
+    html body table.rt td, html body table.rt th{ vertical-align:middle; }
+
+    /* Phân trang: vùng chạm đủ lớn */
+    html body :is(#pagination-controls,#dash-cat-pagination-controls,#inv-pagination-controls) button{
+      min-width:36px; min-height:36px; padding:0 .65rem; border-radius:var(--r-ctl); font-size:13px;
+      display:inline-flex; align-items:center; justify-content:center; border-color:var(--line); }
+    html.dark body :is(#pagination-controls,#dash-cat-pagination-controls,#inv-pagination-controls) button:not(.bg-blue-600){ background:#101816; color:#c3cfcb; }
+
+    /* Thanh điều hướng dưới (mobile): dấu hiệu trạng thái không chỉ bằng màu */
+    html body #bottom-nav{ box-shadow:0 -1px 0 var(--line); }
+    html body #bottom-nav button{ min-height:56px; position:relative; }
+    html body #bottom-nav button.text-blue-600::before{ content:""; position:absolute; top:0; left:50%; width:28px; height:3px; margin-left:-14px; border-radius:0 0 3px 3px; background:var(--accent); }
+    html.dark body #bottom-nav button.text-slate-500{ color:#9bada6; }
+
+    /* Modal: hiện có chuyển động, trên mobile dạng bottom sheet */
+    @keyframes v4-fade{ from{ opacity:0 } to{ opacity:1 } }
+    @keyframes v4-pop{ from{ opacity:0; transform:translateY(8px) scale(.98) } to{ opacity:1; transform:none } }
+    @keyframes v4-sheet{ from{ transform:translateY(24px); opacity:.6 } to{ transform:none; opacity:1 } }
+    @media screen{
+      html body [id$="-modal"]:not(.hidden){ animation:v4-fade .16s ease-out; }
+      html body [id$="-modal"]:not(.hidden) > div{ animation:v4-pop .2s cubic-bezier(.2,.8,.2,1); border-radius:20px; box-shadow:var(--sh-pop); }
+    }
+    @media screen and (max-width:767px){
+      html body :is(#backup-modal,#product-modal,#excel-modal,#invoice-modal){ align-items:flex-end; padding:0; }
+      html body :is(#backup-modal,#product-modal,#excel-modal,#invoice-modal):not(.hidden) > div{
+        max-width:none; border-radius:20px 20px 0 0; padding-bottom:calc(1rem + env(safe-area-inset-bottom)); animation-name:v4-sheet; }
+    }
+
+    /* Toast */
+    html body #toast{ border:1px solid rgba(255,255,255,.08); }
+
+    /* Màn hình cảm ứng: vùng chạm tối thiểu cho nút trong bảng/thẻ */
+    @media (pointer:coarse){
+      html body main table button, html body #cart-items button{ min-height:36px; min-width:36px; }
+    }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 flex overflow-hidden">
@@ -2638,5 +2761,87 @@
             showToast(`Đã đặt số lượng ${q} cho ${importCart.length} sản phẩm.`);
         }
     </script>
+
+<script>
+/* ===== Trợ năng & điều hướng v4 ===== */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // Skip link
+  const main = $('#main-scroll');
+  if (main) {
+    main.setAttribute('tabindex', '-1');
+    main.style.outline = 'none';
+    const a = document.createElement('a');
+    a.href = '#main-scroll'; a.className = 'skip-link'; a.textContent = 'Bỏ qua tới nội dung';
+    a.addEventListener('click', e => { e.preventDefault(); main.focus(); });
+    document.body.prepend(a);
+  }
+
+  // aria-current cho menu (đồng bộ với lớp CSS mà switchTab đang đặt)
+  function syncNav() {
+    $$('.nav-btn').forEach(b => {
+      if (b.classList.contains('bg-blue-600')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    $$('#bottom-nav button').forEach(b => {
+      if (b.classList.contains('text-blue-600')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  const navObs = new MutationObserver(syncNav);
+  $$('.nav-btn, #bottom-nav button').forEach(b => navObs.observe(b, { attributes: true, attributeFilter: ['class'] }));
+  syncNav();
+
+  // Nhãn cho nút chỉ có icon / điều hướng
+  const sb = $('#sidebar'); if (sb) sb.setAttribute('aria-label', 'Menu chính');
+  const bn = $('#bottom-nav'); if (bn) bn.setAttribute('aria-label', 'Điều hướng nhanh');
+  const bm = $('#bn-more'); if (bm && !bm.getAttribute('aria-label')) bm.setAttribute('aria-label', 'Mở thêm menu');
+
+  // Toast: đọc được bằng trình đọc màn hình
+  const toast = $('#toast');
+  if (toast) { toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite'); }
+
+  // Modal: role, Esc để đóng, trả focus khi đóng
+  const closers = {
+    'backup-modal': 'closeBackupModal', 'confirm-modal': 'closeConfirmModal',
+    'product-modal': 'closeProductModal', 'excel-modal': 'closeExcelModal', 'invoice-modal': 'closeInvoiceModal'
+  };
+  const lastFocus = {};
+  Object.keys(closers).forEach(id => {
+    const m = document.getElementById(id); if (!m) return;
+    const box = m.firstElementChild;
+    if (box) { box.setAttribute('role', id === 'confirm-modal' ? 'alertdialog' : 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('tabindex', '-1'); box.style.outline = 'none'; }
+    new MutationObserver(() => {
+      const open = !m.classList.contains('hidden');
+      if (open) { lastFocus[id] = document.activeElement; if (id !== 'confirm-modal' && box) box.focus({ preventScroll: true }); }
+      else if (lastFocus[id] && document.contains(lastFocus[id])) { try { lastFocus[id].focus({ preventScroll: true }); } catch (e) {} lastFocus[id] = null; }
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    for (const id of Object.keys(closers)) {
+      const m = document.getElementById(id);
+      if (m && !m.classList.contains('hidden') && typeof window[closers[id]] === 'function') { window[closers[id]](); return; }
+    }
+    const sidebar = $('#sidebar');
+    if (sidebar && !sidebar.classList.contains('-translate-x-full') && typeof window.closeSidebar === 'function') { window.closeSidebar(); return; }
+    $$('details.dd[open]').forEach(d => d.open = false);
+  });
+
+  // Thẻ sản phẩm POS: dùng được bằng bàn phím (Enter / Space)
+  const grid = $('#pos-product-grid');
+  if (grid) {
+    const mark = () => $$('#pos-product-grid > div[onclick]').forEach(c => {
+      if (c.dataset.a11y) return; c.dataset.a11y = '1';
+      c.setAttribute('role', 'button'); c.tabIndex = 0;
+      const name = c.querySelector('h4'); if (name) c.setAttribute('aria-label', 'Thêm vào đơn: ' + name.textContent.trim());
+    });
+    new MutationObserver(mark).observe(grid, { childList: true }); mark();
+    grid.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('div[role=button]')) { e.preventDefault(); e.target.click(); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
