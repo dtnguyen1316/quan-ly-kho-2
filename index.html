@@ -763,7 +763,7 @@
                 <input type="hidden" id="prod-id">
                 <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Mã SP *</label><input type="text" id="prod-code" required class="w-full border rounded-lg p-2 text-sm outline-none"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tên SP *</label><input type="text" id="prod-name" required class="w-full border rounded-lg p-2 text-sm outline-none"></div>
-                <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Danh Mục</label><select id="prod-category" class="w-full border rounded-lg p-2 text-sm outline-none"></select></div>
+                <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Danh Mục</label><input type="text" id="prod-category" list="prod-category-list" required autocomplete="off" placeholder="Chọn hoặc gõ danh mục mới..." class="w-full border rounded-lg p-2 text-sm outline-none"><datalist id="prod-category-list"></datalist><p class="text-[11px] text-slate-400 mt-1">Gõ tên mới nếu danh mục chưa có, hệ thống sẽ tự thêm.</p></div>
                 <div class="grid grid-cols-2 gap-4">
                     <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Giá Nhập (₫)</label><input type="number" id="prod-import-price" min="0" required class="w-full border rounded-lg p-2 text-sm outline-none"></div>
                     <div><label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Giá Bán (₫)</label><input type="number" id="prod-sell-price" min="0" required class="w-full border rounded-lg p-2 text-sm outline-none"></div>
@@ -2061,7 +2061,7 @@
                             id: Date.now().toString() + '_' + i,
                             code: code,
                             name: name,
-                            category: window.categories.includes(category) ? category : window.categories[0],
+                            category: category || window.categories[0] || 'Khác',
                             importPrice: importPrice,
                             sellPrice: sellPrice,
                             stock: stock,
@@ -2087,7 +2087,7 @@
         function confirmExcelImport() {
             const adjustments = [];
             parsedExcelProducts.forEach(np => {
-                if (!window.categories.includes(np.category)) window.categories.push(np.category);
+                np.category = ensureCategory(np.category || 'Khác').name;
                 const idx = window.products.findIndex(p => String(p.code).toLowerCase() === String(np.code).toLowerCase());
                 if (idx !== -1) {
                     const old = window.products[idx];
@@ -2099,7 +2099,7 @@
                 }
             });
             logStockAdjustments(adjustments, 'Nhập từ file Excel');
-            saveData(); renderProducts(); closeExcelModal(); showToast('Nhập Excel thành công!');
+            saveData(); updateCategoryDropdowns(); renderProducts(); closeExcelModal(); showToast('Nhập Excel thành công!');
         }
 
         function toggleCategoryFilterMenu() { document.getElementById('category-filter-menu').classList.toggle('hidden'); }
@@ -2390,11 +2390,20 @@
 
         function openProductModal(isEdit = false) {
             document.getElementById('product-modal').classList.remove('hidden');
-            const select = document.getElementById('prod-category');
-            select.innerHTML = window.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+            const dl = document.getElementById('prod-category-list');
+            dl.innerHTML = window.categories.map(c => `<option value="${String(c).replace(/"/g, '&quot;')}"></option>`).join('');
             if (!isEdit) { document.getElementById('modal-title').innerText = "Thêm Sản Phẩm Mới"; document.getElementById('product-form').reset(); document.getElementById('prod-id').value = ''; }
         }
         function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+        // Trả về tên danh mục chuẩn; nếu chưa có thì tự thêm vào danh sách
+        function ensureCategory(name) {
+            name = String(name || '').trim().replace(/\s+/g, ' ');
+            if (!name) return { name: '', added: false };
+            const existing = window.categories.find(c => String(c).toLowerCase() === name.toLowerCase());
+            if (existing) return { name: existing, added: false };
+            window.categories.push(name);
+            return { name, added: true };
+        }
         function saveProduct(e) {
             e.preventDefault();
             const id = document.getElementById('prod-id').value;
@@ -2406,7 +2415,7 @@
                 id: id || Date.now().toString(),
                 code: document.getElementById('prod-code').value.trim(),
                 name: document.getElementById('prod-name').value.trim(),
-                category: document.getElementById('prod-category').value,
+                category: document.getElementById('prod-category').value.trim(),
                 importPrice: num('prod-import-price', false, 0),
                 sellPrice: num('prod-sell-price', false, 0),
                 stock: num('prod-stock', true, 0),
@@ -2417,8 +2426,12 @@
             if (newProduct.importPrice < 0 || newProduct.sellPrice < 0 || newProduct.stock < 0 || newProduct.minStock < 0) {
                 showToast('Giá, tồn kho và ngưỡng báo hết không được âm!', 'error'); return;
             }
+            if (!newProduct.category) { showToast('Vui lòng nhập danh mục!', 'error'); return; }
             const dup = window.products.find(p => String(p.id) !== String(id) && String(p.code).trim().toLowerCase() === newProduct.code.toLowerCase());
             if (dup) { showToast(`Mã SP "${newProduct.code}" đã tồn tại (${dup.name})!`, 'error'); return; }
+
+            const catResult = ensureCategory(newProduct.category);
+            newProduct.category = catResult.name;
 
             if (id) {
                 const idx = window.products.findIndex(p => String(p.id) === String(id));
@@ -2431,7 +2444,9 @@
                 window.products.push(newProduct);
                 logStockAdjustments([{ id: newProduct.id, code: newProduct.code, name: newProduct.name, oldStock: 0, newStock: newProduct.stock }], 'Tồn ban đầu khi thêm SP');
             }
-            saveData(); closeProductModal(); renderProducts(); showToast('Lưu sản phẩm thành công!');
+            saveData(); closeProductModal(); renderProducts();
+            if (catResult.added) { updateCategoryDropdowns(); if (typeof renderCategories === 'function') renderCategories(); }
+            showToast(catResult.added ? `Lưu sản phẩm thành công! Đã tự thêm danh mục "${catResult.name}".` : 'Lưu sản phẩm thành công!');
         }
         function editProduct(id) {
             const p = window.products.find(prod => String(prod.id) === String(id));
