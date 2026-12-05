@@ -234,6 +234,7 @@
     }
     </style>
 <style>
+@media (min-width:768px){#wages-frame{height:calc(100dvh - 7rem) !important}}
 #revenue-date-box input{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:.25rem;padding:.25rem .5rem;outline:none;color-scheme:dark;font-size:11px}
 #revenue-date-box input:focus{box-shadow:0 0 0 2px rgba(255,255,255,.45)}
 #revenue-date-box span{color:#fff}
@@ -250,7 +251,7 @@
                 <span>Kho & Bán hàng</span>
                 <button type="button" onclick="closeSidebar()" aria-label="Đóng menu" class="md:hidden ml-auto w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <nav class="mt-4 px-4 space-y-1"><button onclick="switchTab('customer-revenue')" id="nav-customer-revenue" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-chart-column w-5 text-center"></i><span>Doanh thu khách hàng</span></button><button onclick="switchTab('customers')" id="nav-customers" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-users w-5 text-center"></i><span>Khách hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Bán hàng</p><button onclick="switchTab('export')" id="nav-export" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-cart-shopping w-5 text-center"></i><span>Bán hàng</span></button><button onclick="switchTab('export-history')" id="nav-export-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Lịch sử bán hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Kho hàng</p><button onclick="switchTab('products')" id="nav-products" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-box w-5 text-center"></i><span>Sản phẩm</span><span id="nav-low-badge" class="hidden ml-auto bg-rose-500 text-white text-[10px] font-bold rounded-full px-1.5 py-0.5"></span></button><button onclick="switchTab('categories')" id="nav-categories" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-tags w-5 text-center"></i><span>Danh mục</span></button><button onclick="switchTab('import')" id="nav-import" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-file-arrow-down w-5 text-center"></i><span>Nhập kho</span></button><button onclick="switchTab('import-history')" id="nav-import-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-clock-rotate-left w-5 text-center"></i><span>Lịch sử nhập kho</span></button><button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white"><i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Tổng quan</span></button></nav>
+            <nav class="mt-4 px-4 space-y-1"><button onclick="switchTab('customer-revenue')" id="nav-customer-revenue" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-chart-column w-5 text-center"></i><span>Doanh thu khách hàng</span></button><button onclick="switchTab('customers')" id="nav-customers" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-users w-5 text-center"></i><span>Khách hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Nhân sự</p><button onclick="switchTab('wages')" id="nav-wages" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i><span>Tiền công thợ</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Bán hàng</p><button onclick="switchTab('export')" id="nav-export" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-cart-shopping w-5 text-center"></i><span>Bán hàng</span></button><button onclick="switchTab('export-history')" id="nav-export-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Lịch sử bán hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Kho hàng</p><button onclick="switchTab('products')" id="nav-products" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-box w-5 text-center"></i><span>Sản phẩm</span><span id="nav-low-badge" class="hidden ml-auto bg-rose-500 text-white text-[10px] font-bold rounded-full px-1.5 py-0.5"></span></button><button onclick="switchTab('categories')" id="nav-categories" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-tags w-5 text-center"></i><span>Danh mục</span></button><button onclick="switchTab('import')" id="nav-import" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-file-arrow-down w-5 text-center"></i><span>Nhập kho</span></button><button onclick="switchTab('import-history')" id="nav-import-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-clock-rotate-left w-5 text-center"></i><span>Lịch sử nhập kho</span></button><button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white"><i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Tổng quan</span></button></nav>
         </div>
         <div class="p-4 border-t border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span>Phiên bản v3.3</span>
@@ -791,6 +792,659 @@
             </section>
 
             <!-- TAB 9: DOANH THU THEO KHÁCH HÀNG -->
+            <!-- TAB: TIỀN CÔNG THỢ (sao chép nguyên từ index (11).html, dùng chung database Firebase "luong") -->
+            <section id="tab-wages" class="tab-content hidden">
+                <iframe id="wages-frame" title="Tiền Công Thợ" style="display:block;width:100%;border:0;height:calc(100dvh - 10.5rem)"></iframe>
+                <script type="text/plain" id="wages-src"><!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tiền Công Thợ</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#1d2433;--muted:#6b7385;--line:#e3e7ef;--pri:#2563eb;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+html.dk{--bg:#0f1420;--card:#192031;--text:#e8ecf5;--muted:#8d96ab;--line:#2a3349;--pri:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.1rem}
+.badge{font-size:.75rem;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:120px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.92rem}
+button{border:0;border-radius:8px;padding:8px 13px;font-size:.88rem;font-weight:600;cursor:pointer;color:#fff;background:var(--pri)}
+button.ok{background:var(--ok)}button.bad{background:var(--bad)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button:active{transform:scale(.97)}
+.summary{display:flex;gap:12px;margin:14px 0;flex-wrap:wrap}
+.summary .card{flex:1;min-width:150px}
+.summary small{color:var(--muted)}.summary b{display:block;font-size:1.4rem;margin-top:4px}
+.grid{display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .name{flex:1;min-width:160px}.top .name h3{margin:0;font-size:1.05rem}
+.top .tot{min-width:170px;text-align:right}
+.top .add{flex-wrap:wrap;display:flex;gap:8px;flex:1;min-width:280px;max-width:520px}
+:root{color-scheme:light}html.dk{color-scheme:dark}
+.dp{position:relative;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.92rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s}
+.dp:hover,.dp:focus-within{border-color:var(--pri)}
+.dp .ic{font-size:1rem}
+.dp input{position:absolute;inset:0;width:100%;height:100%;min-width:0;padding:0;margin:0;opacity:0;cursor:pointer;border:0}
+.pay.edit{background:var(--bg);border-radius:8px;padding:9px}
+.pay .ed{display:flex;gap:8px;flex:1;flex-wrap:wrap}.t-edit{background:var(--warn)}
+.pays{margin-top:12px}
+.top .name{cursor:pointer;user-select:none}.chev{display:inline-block;width:1em;color:var(--muted)}.cnt{font-weight:500;font-size:.8rem;color:var(--muted);margin-left:4px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--card);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.tabs{overflow-x:auto}.tabs button{flex:1 0 auto;white-space:nowrap;background:transparent;color:var(--muted)}
+.tabs button.on{background:var(--pri);color:#fff}
+.tabpane{display:none}.tabpane.on{display:block}
+.emp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.emp-head h3{margin:0;font-size:1.1rem}
+.total{font-size:1.3rem;font-weight:800;color:var(--warn)}
+.total small{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}
+.pay{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.pay .amt{font-weight:800;font-size:1.25rem;color:var(--pri);flex:1;min-width:150px}
+.pay .dt{flex:1;min-width:150px;font-size:1.1rem;font-weight:700}
+.pay .dt span{display:block;font-size:.82rem;font-weight:500;color:var(--muted);margin-top:1px}
+.pay .btns{display:flex;gap:6px;flex-shrink:0}
+.pay button{padding:7px 10px;font-size:.8rem}
+.hd{font-weight:700;font-size:1.02rem}.hd span{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:14px 0;font-size:.9rem}
+h2{font-size:1.1rem;margin:24px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.8rem}
+.tag{padding:3px 9px;border-radius:99px;font-size:.75rem;font-weight:700;color:#fff;white-space:nowrap}
+.t-add{background:var(--pri)}.t-paid{background:var(--ok)}.t-del{background:var(--bad)}
+.scroll{overflow-x:auto}
+.grp{margin-bottom:10px}.grp summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;list-style:none}
+.grp summary::-webkit-details-marker{display:none}.grp summary::before{content:'▾';margin-right:6px;color:var(--muted)}
+.grp:not([open]) summary::before{content:'▸'}
+.t-pend{background:var(--warn)}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.pager button{padding:6px 12px}button:disabled{opacity:.4;cursor:default}
+.grp summary>span{flex:1;min-width:0}.grp summary small{font-weight:500;color:var(--muted)}.grp .scroll{margin-top:8px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ghead h2{margin:0}.ghead h2 small{font-weight:500;font-size:.8rem;color:var(--muted)}.ghead b{color:var(--warn);font-size:1.05rem}
+.yearbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.yearbar select{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-weight:700}
+select.sel{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.92rem;font-weight:600}
+.eform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);border-radius:8px;padding:9px;margin-top:10px}
+.iconbtn{padding:2px 8px;font-size:.8rem;margin-left:6px;vertical-align:middle}
+.dtl{border-top:1px solid var(--line)}.dtl summary{display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.dtl summary::-webkit-details-marker{display:none}.dtl summary::before{content:'▸';color:var(--muted)}.dtl[open] summary::before{content:'▾'}
+.dtl .rk{color:var(--muted);min-width:1.6em;font-size:.85rem}.dtl .nm{flex:1;min-width:120px;font-weight:700}.dtl .pc,.dtl .qt{color:var(--muted);font-size:.85rem}.dtl summary b{color:var(--pri);min-width:130px;text-align:right}
+.ents{padding:0 4px 8px 28px}.er{display:flex;gap:12px;justify-content:space-between;padding:5px 0;font-size:.88rem;border-bottom:1px dashed var(--line);flex-wrap:wrap}.er span:first-child{flex:1;min-width:120px}.er span{color:var(--muted)}.er b{color:var(--text)}
+.dh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.dh small{color:var(--muted)}
+.dtot{display:flex;justify-content:space-between;padding-top:10px;border-top:2px solid var(--line);font-weight:800}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:50;gap:12px;align-items:center;box-shadow:0 4px 18px #0006;max-width:92vw}
+.hb{background:transparent;color:#fff;border:1px solid #fff8;padding:5px 10px;font-size:.78rem}
+#setup{display:none;background:#fef3c7;color:#78350f;padding:10px 16px;font-size:.85rem}
+@media(max-width:600px){.pay .btns{width:100%}.pay .btns button{flex:1}.pay .amt,.pay .dt{min-width:45%}.top .tot{text-align:left;min-width:100%;order:2}.top .add{order:3;min-width:100%;flex-wrap:wrap}.top .add .dp{width:100%}main{padding:10px}}
+
+main{padding-top:8px}.modebar{text-align:right;margin-bottom:8px}.modebar .badge{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+</style></head><body>
+<div id="setup">⚠️ Chưa cấu hình Firebase – đang chạy chế độ thử nghiệm (lưu trên trình duyệt). Điền <code>firebaseConfig</code> trong file để dùng realtime.</div>
+<main>
+  <span id="mode" hidden></span>
+  <div id="tab-tc" class="tabpane on"></div>
+</main>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"><\/script>
+<script>
+/* đồng bộ chế độ sáng/tối với trang chính */
+(function(){ const R = document.documentElement; let P = null; try{ P = window.parent.document.documentElement; }catch(e){}
+  const sync = () => R.classList.toggle('dk', P ? P.classList.contains('dark') : matchMedia('(prefers-color-scheme:dark)').matches);
+  sync(); if(P) new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['class']}); })();
+/* ====== DÁN CẤU HÌNH FIREBASE CỦA BẠN VÀO ĐÂY ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDVWmmmrr4yqzC7_xFZ7bROIZijZGNIwRQ",
+  authDomain: "quanlytienluong-7d2f4.firebaseapp.com",
+  databaseURL: "https://quanlytienluong-7d2f4-default-rtdb.asia-southeast1.firebasedatabase.app/", // nếu Database ở khu vực khác, thay bằng URL hiển thị trong Firebase Console
+  projectId: "quanlytienluong-7d2f4",
+  storageBucket: "quanlytienluong-7d2f4.firebasestorage.app",
+  messagingSenderId: "324776504101",
+  appId: "1:324776504101:web:a689826cd52454852908cc",
+  measurementId: "G-LFK7H6JB87"
+};
+/* ==================================================== */
+
+const useFb = !!(firebaseConfig.apiKey && firebaseConfig.databaseURL && window.firebase);
+let data = {employees:{}, orders:{}, guests:{}, workers:{}, sales:{}, history:{}, meta:{}}, histTab = 'employees', opened = new Set();
+let db, ROOT = 'luong', editing = null;
+const norm = v => ({employees:v.employees||{}, orders:v.orders||{}, guests:v.guests||{}, workers:v.workers||{}, sales:v.sales||{}, history:v.history||{}, meta:v.meta||{}});
+
+const store = {
+  init(render){
+    this.render = render;
+    if(useFb){
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database().ref(ROOT);
+      db.on('value', s => { data = norm(s.val()||{}); render(); if(!seedDone){ seedDone = true; seedAll(); } });
+      document.getElementById('mode').textContent = '🟢 Firebase realtime';
+    } else {
+      try{ data = norm(JSON.parse(localStorage.getItem(ROOT))||{}); }catch(e){}
+      document.getElementById('setup').style.display = 'block';
+      document.getElementById('mode').textContent = '🟠 Chế độ thử nghiệm';
+      window.addEventListener('storage', () => { try{ data = norm(JSON.parse(localStorage.getItem(ROOT))||{}); render(); }catch(e){} });
+      seedDone = true; seedAll();
+      render();
+    }
+  },
+  key(){ return useFb ? db.push().key : Date.now().toString(36)+Math.random().toString(36).slice(2,6); },
+  replace(o){
+    const v = norm(o);
+    if(useFb) return db.set(v);
+    data = v; localStorage.setItem(ROOT, JSON.stringify(data)); this.render();
+  },
+  setMany(upd){
+    if(useFb) return db.update(upd);
+    Object.entries(upd).forEach(([path,val]) => {
+      const p = path.split('/'); let o = data;
+      p.slice(0,-1).forEach(k => o = o[k] = o[k]||{});
+      if(val===null) delete o[p[p.length-1]]; else o[p[p.length-1]] = val;
+    });
+    localStorage.setItem(ROOT, JSON.stringify(data)); this.render();
+  },
+  set(path, val){
+    if(useFb) return db.child(path).set(val);
+    const p = path.split('/'); let o = data;
+    p.slice(0,-1).forEach(k => o = o[k] = o[k]||{});
+    if(val===null) delete o[p[p.length-1]]; else o[p[p.length-1]] = val;
+    localStorage.setItem(ROOT, JSON.stringify(data)); this.render();
+  }
+};
+
+/* --- Tiện ích --- */
+const vnd = n => new Intl.NumberFormat('vi-VN').format(n||0) + ' ₫';
+const fmtDate = t => new Date(t).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fmtHM = t => new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseMoney = s => parseInt(String(s).replace(/\D/g,''),10) || 0;
+const pad = n => String(n).padStart(2,'0');
+const toInputDate = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const fromInputDate = (str, keepTs) => { const [y,m,d] = str.split('-').map(Number), t = new Date(keepTs||Date.now());
+  return new Date(y, m-1, d, t.getHours(), t.getMinutes(), t.getSeconds()).getTime(); };
+
+const viDate = v => v ? v.split('-').reverse().join('/') : 'Chọn ngày';
+function dpHtml(id, value, title){
+  return `<label class="dp" title="${title||'Chọn ngày'}"><span class="ic">📅</span><span class="dtxt">${viDate(value)}</span><input type="date" id="${id}" value="${value}" onchange="dpSync(this)" onclick="try{this.showPicker()}catch(e){}"></label>`;
+}
+function dpSync(el){ el.parentNode.querySelector('.dtxt').textContent = viDate(el.value); }
+
+const CFG = {
+  employees:{title:'Toa CK',tab:'emp',icon:'👤',ph:'Tên nhân viên mới',add:'+ Thêm Nhân Viên',tot:'Tổng tiền đã nhận',none:'Chưa có nhân viên. Hãy thêm nhân viên đầu tiên!',del:'Xóa nhân viên',cnt:'Số nhân viên',noun:'nhân viên'},
+  orders:{title:'Đơn chưa thanh toán',tab:'ord',icon:'📦',ph:'Tên đơn / khách hàng mới',add:'+ Thêm Đơn',tot:'Tổng tiền chưa thanh toán',none:'Chưa có đơn nào. Hãy thêm đơn đầu tiên!',del:'Xóa đơn',cnt:'Số đơn',noun:'đơn'},
+  guests:{tab:'kl',icon:'🛍️',ph:'Tên khách lẻ mới',add:'+ Thêm Khách',tot:'Tổng tiền chưa thanh toán',none:'Chưa có khách lẻ nào. Hãy thêm khách đầu tiên!',del:'Xóa khách',cnt:'Số khách',noun:'khách',title:'Khách Lẻ HN'},
+  workers:{title:'Tiền Công Thợ',tab:'tc',icon:'🔧',ph:'Tên thợ mới',add:'+ Thêm Thợ',tot:'Lương chưa thanh toán',none:'Chưa có thợ nào. Hãy thêm thợ đầu tiên!',del:'Xóa thợ',cnt:'Số thợ',noun:'thợ'}
+};
+const GROUPS = [{id:'cut',name:'CẮT ỦI',icon:'✂️'},{id:'xe',name:'TIỀN XE',icon:'🚚'},{id:'may',name:'THỢ MAY',icon:'🧵'}];
+/* Danh sách nhân viên ban đầu (lấy từ file Excel 2026.xlsx, ô B3:AD3) */
+const SEED = [
+ ['Tâm Nhã','cut'],['Chị Tuyến','cut'],['Anh Mỹ','cut'],['Chị Diệp','cut'],['Chị Tuyết','cut'],['Chị Doanh','cut'],
+ ['Chú Hải','xe'],['Chú Thăng','xe'],['Xe Ngoài','xe'],
+ ['Chị Gấm','may'],['Chị Hạnh Trinh','may'],['Chị Hạnh TMC','may'],['Chị Thương','may'],['Chị Trang TH','may'],['Chị Loan p8','may'],
+ ['Chị Thủy','may'],['Chị My','may'],['Chị Mai','may'],['Cô Liên','may'],['Chị Ngân HG','may'],['Chị Nhi','may'],
+ ['Chị Ngân Chợ Gạo','may'],['Anh Minh','may'],['Chị Ngân Chợ Gạo 2','may'],['Chị Linh TMC','may'],['Chị Hằng','may'],
+ ['Chị Liễu','may'],['Chị Thúy p8','may'],['Chị Tiên','may']
+];
+let seedDone = false, year = new Date().getFullYear(), empEdit = null;
+const grpOf = e => GROUPS.some(g=>g.id===e.group) ? e.group : 'may';
+function seedWorkers(force){
+  if(!force && data.meta.workersSeeded2) return;
+  const upd = {'meta/workersSeeded2': true};
+  const have = {}; Object.entries(data.workers).forEach(([id,e]) => have[e.name.trim().toLowerCase()] = id);
+  let t = Date.now();
+  SEED.forEach(([name,group]) => {
+    const id = have[name.toLowerCase()];
+    if(id){ if(!data.workers[id].group) upd[`workers/${id}/group`] = group; }
+    else upd['workers/'+store.key()] = {name, group, createdAt: t++};
+  });
+  store.setMany(upd);
+}
+const SALES_2025 = {'Cô Thảo':924215000,'Chú Lợi':4858153000,'Mẹ Oanh':2184867000,'Hằng':745100000,'Trung Tuyền':607175000,'Chị Phụng':548220000,'Bác Mộng':399650000,'Chú Nhũi':1071569000,'Diễm Ngọc':13111533000,'Gò công':22180000,'Hạnh Hà':43390000,'Út CL':348120000,'HDLX':300010000,'A Nhã':166532000,'Bà huệ':561473000,'Cẩm Hồng SG':384379000,'Minh Quyên':146170000,'Bán Lẻ':554000000,'Cô Thu':68530000,'Bibo':0};
+const NOTE25 = 'Tổng hợp năm 2025';
+function seedSales(force){
+  const do26 = force || !data.meta.salesSeeded, do25 = force || !data.meta.sales2025Seeded;
+  if(!do26 && !do25) return;
+  const upd = {'meta/salesSeeded': true, 'meta/sales2025Seeded': true};
+  const have = {}; Object.entries(data.sales).forEach(([id,e]) => have[e.name.trim().toLowerCase()] = id);
+  let t = Date.now();
+  const w26 = new Date(2026,11,5,12).getTime(), w25 = new Date(2025,11,31,12).getTime();
+  SALES_SEED.forEach(([name,amount,qty]) => {
+    const id = have[name.toLowerCase()], a25 = SALES_2025[name] || 0;
+    if(id){
+      if(do25 && a25 > 0 && !Object.values(data.sales[id].payments||{}).some(p => p.note===NOTE25))
+        upd[`sales/${id}/payments/${store.key()}`] = {amount: a25, qty: 0, createdAt: w25, note: NOTE25};
+      return;
+    }
+    if(!do26) return;
+    const payments = {[store.key()]: {amount, qty, createdAt: w26, note: 'Tổng hợp năm 2026'}};
+    if(do25 && a25 > 0) payments[store.key()] = {amount: a25, qty: 0, createdAt: w25, note: NOTE25};
+    upd['sales/'+store.key()] = {name, createdAt: t++, payments};
+  });
+  store.setMany(upd);
+}
+function reseedSales(){ if(confirm('Thêm lại người mua còn thiếu và doanh số 2025 chưa có?')) seedSales(true); }
+function seedEmp(force){
+  if(!force && data.meta.empFromWorkers) return;
+  const names = Object.values(data.workers).map(e => e.name);
+  if(!force && !data.meta.workersSeeded2) SEED.forEach(([n]) => names.push(n));
+  const have = new Set(Object.values(data.employees).map(e => e.name.trim().toLowerCase()));
+  const upd = {'meta/empFromWorkers': true}; let t = Date.now();
+  [...new Set(names)].forEach(n => { if(!have.has(n.trim().toLowerCase())) upd['employees/'+store.key()] = {name:n, createdAt:t++}; });
+  store.setMany(upd);
+}
+function reseedEmp(){ if(confirm('Thêm các nhân viên từ Tiền Công Thợ còn thiếu vào Toa CK?')) seedEmp(true); }
+function seedAll(){ seedWorkers(); }
+let onlyData = true; const pinned = new Set();
+function setOD(v){ onlyData = v; render(); }
+function reseedWorkers(){ if(confirm('Thêm lại các nhân viên ban đầu còn thiếu vào danh sách?')) seedWorkers(true); }
+CFG.sales = {title:'Bán Hàng',tab:'bh',icon:'🛒',ph:'Tên người mua mới',add:'+ Thêm Người Mua',tot:'Tổng doanh số',none:'Chưa có người mua nào. Hãy thêm người mua đầu tiên!',del:'Xóa người mua',cnt:'Số người mua',noun:'người mua'};
+['employees','orders','guests','sales'].forEach(k => delete CFG[k]); /* trang này chỉ dùng Tiền Công Thợ */
+const NOPAID = c => c==='workers' || c==='sales';
+const fmtN = n => new Intl.NumberFormat('vi-VN').format(n||0);
+const SALES_SEED = [
+ ['Cô Thảo',918991000,25000],['Chú Lợi',4236628000,95000],['Mẹ Oanh',2007304000,30000],['Hằng',574496728,1700],
+ ['Trung Tuyền',663320000,14000],['Chị Phụng',786610000,18500],['Bác Mộng',227720000,4600],['Chú Nhũi',855504000,2600],
+ ['Diễm Ngọc',9913504044,301000],['Gò công',197100000,3000],['Hạnh Hà',1005360000,48000],['Út CL',267840000,5000],
+ ['HDLX',228760000,8600],['A Nhã',75000000,2000],['Bà huệ',405780000,10500],['Cẩm Hồng SG',120621000,3050],
+ ['Minh Quyên',127610000,770],['Bán Lẻ',3810275000,30000],['Cô Thu',96960000,1200],['Bibo',326260000,38000]
+];
+const TABS = [];
+
+function shell(c){
+  const k = CFG[c], isW = c==='workers', isS = c==='sales', np = NOPAID(c);
+  const yearbar = `<div class="yearbar"><button class="ghost" onclick="setYear(year-1)">‹</button><select id="yr-${c}" onchange="setYear(+this.value)"></select><button class="ghost" onclick="setYear(year+1)">›</button><label style="font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="od-${c}" checked onchange="setOD(this.checked)" style="width:auto"> Chỉ hiện dòng có dữ liệu</label></div>`;
+  const search = `<div class="card" style="margin-bottom:10px"><div class="row"><input id="q-${c}" type="search" placeholder="🔍 Tìm theo tên (không cần gõ dấu) · Enter để nhập tiền nhanh" oninput="setQ('${c}',this.value)" onkeydown="if(event.key==='Enter')quickPick('${c}')">${isS?`<select class="sel" onchange="sortS=this.value;render()"><option value="rev">Xếp: Doanh số</option><option value="qty">Xếp: Số lượng</option><option value="name">Xếp: Tên A-Z</option></select><input type="number" min="0" placeholder="Doanh số ≥ (triệu)" oninput="minS=+this.value||0;render()" style="max-width:190px">`:''}</div></div>`;
+  const add = `<div class="card"><div class="row">
+    <input id="new-${c}" placeholder="${k.ph}" onkeydown="if(event.key==='Enter')addEmp('${c}')">
+    ${isW?`<select class="sel" id="newgrp-${c}">${GROUPS.map(g=>`<option value="${g.id}">${g.icon} ${g.name}</option>`).join('')}</select>`:''}
+    <button onclick="addEmp('${c}')">${k.add}</button>
+    ${isW?`<button class="ghost" onclick="reseedWorkers()" title="Thêm lại các nhân viên ban đầu còn thiếu">↻ Nạp danh sách thợ</button><button class="ghost" onclick="exportCsv('workers')">⬇ Xuất CSV lương</button>`:''}
+    ${c==='employees'?`<button class="ghost" onclick="reseedEmp()" title="Thêm nhân viên từ Tiền Công Thợ còn thiếu">↻ Lấy danh sách từ Tiền Công Thợ</button>`:''}
+    ${isS?`<button class="ghost" onclick="reseedSales()" title="Thêm lại người mua ban đầu còn thiếu">↻ Nạp danh sách người mua</button>`:''}
+  </div></div>`;
+  const summary = `<div class="summary">
+    <div class="card"><small>${k.cnt}</small><b id="cnt-${c}">0</b></div>
+    <div class="card"><small id="tl-${c}">Tổng chưa thanh toán</small><b id="tot-${c}" style="color:var(--warn)">0 ₫</b></div>
+    ${isS?`<div class="card"><small id="net-l-${c}">Doanh thu - thuế</small><b id="net-${c}" style="color:var(--ok)">0 ₫</b></div>
+    <div class="card"><small id="sq-l-${c}">Tổng số lượng hàng</small><b id="sq-${c}">0</b></div>`:''}
+    ${np?'':`<div class="card"><small id="pl-${c}">Tổng đã thanh toán</small><b id="paid-${c}" style="color:var(--ok)">0 ₫</b></div>`}
+  </div>`;
+  const list = `<div id="list-${c}" class="${isW?'':'grid'}"></div>`;
+  if(isS) return yearbar + summary + `
+  <div class="tabs"><button id="bs-list" class="on" onclick="bhSub('list')">📋 Danh sách khách</button><button id="bs-filter" onclick="bhSub('filter')">🔎 Lọc doanh thu</button></div>
+  <div id="sub-list" class="tabpane on">${search}${add}<div style="height:12px"></div>${list}</div>
+  <div id="sub-filter" class="tabpane"><div class="yearbar" id="pbar-${c}"></div><div id="insights-${c}"></div><div id="detail-${c}"></div></div>`;
+  return yearbar + (isW ? '<div class="yearbar" id="pbar-workers"></div>' : '') + search + add + summary + list + (isW ? `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">📅 Bảng lương theo tháng (cả năm, nghìn ₫)</summary><div class="scroll" id="mtab-body" style="margin-top:8px"></div></details>` : '');
+}
+function bhSub(n){
+  ['list','filter'].forEach(x => {
+    document.getElementById('sub-'+x).classList.toggle('on', x===n);
+    document.getElementById('bs-'+x).classList.toggle('on', x===n);
+  });
+}
+Object.keys(CFG).forEach(c => document.getElementById('tab-'+CFG[c].tab).innerHTML = shell(c));
+
+function tab(n){
+  TABS.forEach(k=>{
+    document.getElementById('tab-'+k).classList.toggle('on',k===n);
+    document.getElementById('b-'+k).classList.toggle('on',k===n);
+  });
+  location.hash = n;
+}
+const h0 = location.hash.slice(1); if(TABS.includes(h0)) setTimeout(()=>tab(h0));
+
+/* --- Hành động --- */
+function addEmp(c){
+  const el = document.getElementById('new-'+c), name = el.value.trim();
+  if(!name) return el.focus();
+  const rec = {name, createdAt: Date.now()};
+  if(c==='workers') rec.group = document.getElementById('newgrp-workers').value;
+  const nid = store.key(); pinned.add(nid);
+  store.set(`${c}/${nid}`, rec);
+  el.value = '';
+}
+function delEmp(c, id){
+  const e = data[c][id], snap = JSON.parse(JSON.stringify(e)), hk = [];
+  Object.entries(e.payments||{}).forEach(([pid,p]) => hk.push(log('deleted', c, e.name, p.amount, null, pid)));
+  store.set(`${c}/${id}`, null);
+  toast(`Đã xóa ${CFG[c].noun} "${e.name}"`, () => { const u = {[`${c}/${id}`]: snap}; hk.forEach(k => u['history/'+k] = null); store.setMany(u); });
+}
+let smode = 'year', smonth = new Date().getMonth()+1, sday = toInputDate(Date.now());
+const lastPer = {};
+const periodOn = c => (c==='sales'||c==='workers') ? smode : 'year';
+function inPer(c,p){
+  const d = new Date(p.createdAt), m = periodOn(c);
+  if(d.getFullYear()!==year) return false;
+  if(m==='month') return d.getMonth()+1===smonth;
+  if(m==='day') return toInputDate(p.createdAt)===sday;
+  return true;
+}
+function perLabel(c){ const m = periodOn(c); return m==='day' ? 'ngày '+viDate(sday) : m==='month' ? `tháng ${pad(smonth)}/${year}` : 'năm '+year; }
+function defDate(c){
+  const now = new Date(), m = periodOn(c);
+  if(m==='day') return sday;
+  if(m==='month') return (year===now.getFullYear() && smonth===now.getMonth()+1) ? toInputDate(Date.now()) : `${year}-${pad(smonth)}-01`;
+  return year===now.getFullYear() ? toInputDate(Date.now()) : `${year}-01-01`;
+}
+function setMode(m){ smode = m; if(sday.slice(0,4)!==String(year)) sday = year+sday.slice(4); render(); }
+function setSMonth(v){ smonth = +v; render(); }
+function setSDay(v){ if(!v) return; sday = v; year = +v.slice(0,4); smonth = +v.slice(5,7); render(); }
+function shiftP(d){
+  if(smode==='month'){ let m = smonth+d; if(m<1){ m = 12; year--; } if(m>12){ m = 1; year++; } smonth = m; }
+  else { const t = new Date(sday+'T12:00:00'); t.setDate(t.getDate()+d); sday = toInputDate(t.getTime()); year = t.getFullYear(); smonth = t.getMonth()+1; }
+  render();
+}
+const TAX_NAMES = ['diem ngoc','hang'], TAX_RATE = 0.956;
+const searchQ = {}, visible = {};
+const fold = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').trim();
+function setQ(c,v){ searchQ[c] = v; render(); }
+function quickPick(c){
+  const id = (visible[c]||[])[0]; if(!id) return;
+  const el = document.getElementById(`amt-${c}-${id}`);
+  if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus(); }
+}
+let toastT;
+function toast(msg, undo){
+  const t = document.getElementById('toast'); t.innerHTML = esc(msg) + (undo ? ' <button class="ghost" style="color:#fff;border-color:#fff8">↩ Hoàn tác</button>' : '');
+  t.style.display = 'flex'; if(undo) t.querySelector('button').onclick = () => { undo(); t.style.display = 'none'; };
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 8000);
+}
+function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+function backup(){ dl(`luong-backup-${toInputDate(Date.now())}.json`, JSON.stringify(data,null,1), 'application/json'); }
+function restore(inp){
+  const f = inp.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { try{ const o = JSON.parse(r.result);
+    if(o && typeof o==='object' && confirm('Khôi phục sẽ GHI ĐÈ toàn bộ dữ liệu hiện tại bằng file này. Tiếp tục?')) store.replace(o); }catch(e){ alert('File không hợp lệ'); } inp.value = ''; };
+  r.readAsText(f);
+}
+const csv = rows => '\ufeff' + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+function exportCsv(c){
+  const sales = c==='sales', gname = e => GROUPS.find(g=>g.id===grpOf(e)).name;
+  const ents = Object.values(data[c]).map(e => ({e, ps: Object.values(e.payments||{}).filter(p=>inPer(c,p)).sort((a,b)=>a.createdAt-b.createdAt)})).filter(x=>x.ps.length);
+  const sum = ents.map(({e,ps}) => { const t = ps.reduce((s,p)=>s+p.amount,0), q = ps.reduce((s,p)=>s+(p.qty||0),0);
+    return sales ? [e.name, ps.length, q, t, q ? Math.round(t/q) : 0] : [gname(e), e.name, ps.length, t]; }).sort((a,b)=>b[sales?3:3]-a[sales?3:3]);
+  const det = []; ents.forEach(({e,ps}) => ps.forEach(p => det.push(sales ? [e.name, fmtDate(p.createdAt), p.qty||0, p.amount, p.note||''] : [gname(e), e.name, fmtDate(p.createdAt), p.amount, p.note||''])));
+  dl(`${c}-${perLabel(c).replace(/[\/ ]/g,'-')}.csv`, csv([['Kỳ: '+perLabel(c)], sales ? ['Khách hàng','Số khoản','Số lượng','Doanh thu','Đơn giá TB'] : ['Nhóm','Nhân viên','Số khoản','Tổng lương'], ...sum, [], sales ? ['Khách hàng','Ngày','Số lượng','Số tiền','Ghi chú'] : ['Nhóm','Nhân viên','Ngày','Số tiền','Ghi chú'], ...det]), 'text/csv');
+}
+const short = v => v>=1e9 ? (v/1e9).toFixed(2)+' tỷ' : Math.round(v/1e6)+' tr';
+let sortS = 'rev', minS = 0;
+function setYear(y){ year = y; if(sday.slice(0,4)!==String(y)) sday = y+sday.slice(4); render(); }
+function startEmpEdit(c,id){ empEdit = c+'|'+id; openCards.add(c+'|'+id); render(); }
+function cancelEmpEdit(){ empEdit = null; render(); }
+function saveEmpEdit(c,id){
+  const name = document.getElementById('ee-name').value.trim(), ge = document.getElementById('ee-grp'), group = ge && ge.value;
+  if(!name) return document.getElementById('ee-name').focus();
+  const old = data[c][id].name, upd = {};
+  upd[`${c}/${id}/name`] = name; if(ge) upd[`${c}/${id}/group`] = group;
+  if(old!==name) Object.entries(data.history).forEach(([k,h]) => { if(h.coll===c && h.empName===old) upd[`history/${k}/empName`] = name; });
+  empEdit = null; store.setMany(upd);
+}
+function addPay(c, id){
+  const inp = document.getElementById(`amt-${c}-${id}`), dt = document.getElementById(`dt-${c}-${id}`), amount = parseMoney(inp.value);
+  if(!amount) return inp.focus();
+  const e = data[c][id], ts = dt.value ? fromInputDate(dt.value) : Date.now();
+  const pid = store.key();
+  const rec = {amount, createdAt: ts}, qe = document.getElementById(`qty-${c}-${id}`);
+  if(qe) rec.qty = parseMoney(qe.value);
+  const ne = document.getElementById(`note-${c}-${id}`); if(ne && ne.value.trim()) rec.note = ne.value.trim();
+  store.set(`${c}/${id}/payments/${pid}`, rec);
+  if(ne) ne.value = '';
+  if(qe) qe.value = '';
+  log('add', c, e.name, amount, Date.now(), pid);
+  inp.value = ''; dt.value = toInputDate(Date.now()); dpSync(dt);
+}
+function markPaid(c, eid, pid){
+  const e = data[c][eid], p = e.payments[pid];
+  log('paid', c, e.name, p.amount, null, pid);
+  store.set(`${c}/${eid}/payments/${pid}`, null);
+}
+function delPay(c, eid, pid){
+  const e = data[c][eid], p = JSON.parse(JSON.stringify(e.payments[pid]));
+  const hk = log('deleted', c, e.name, p.amount, null, pid);
+  store.set(`${c}/${eid}/payments/${pid}`, null);
+  toast(`Đã xóa khoản ${vnd(p.amount)}`, () => store.setMany({[`${c}/${eid}/payments/${pid}`]: p, ['history/'+hk]: null}));
+}
+function startEdit(c, eid, pid){ editing = {c, eid, pid}; render(); }
+function cancelEdit(){ editing = null; render(); }
+function saveEdit(){
+  const {c, eid, pid} = editing, e = data[c][eid], p = e.payments[pid];
+  const amount = parseMoney(document.getElementById('ed-amt').value), d = document.getElementById('ed-dt').value;
+  if(!amount || !d) return;
+  editing = null;
+  const rec = {...p, amount, createdAt: fromInputDate(d, p.createdAt)}, qe = document.getElementById('ed-qty');
+  if(qe) rec.qty = parseMoney(qe.value);
+  const ne = document.getElementById('ed-note'); if(ne){ if(ne.value.trim()) rec.note = ne.value.trim(); else delete rec.note; }
+  store.set(`${c}/${eid}/payments/${pid}`, rec);
+  log('edit', c, e.name, amount, null, pid);
+}
+function log(type, coll, name, amount, time, pid){
+  const k = store.key();
+  store.set('history/'+k, {type, coll, empName: name, amount, pid: pid||null, time: time||Date.now()});
+  return k;
+}
+function fmtInput(el){ const n = parseMoney(el.value); el.value = n ? new Intl.NumberFormat('vi-VN').format(n) : ''; }
+
+/* --- Hiển thị --- */
+const LABEL = {add:['Thêm khoản','t-add'], paid:['Đã thanh toán','t-paid'], deleted:['Đã xóa','t-del'], edit:['Sửa khoản','t-edit']};
+function payRow(c, id, pid, p){
+  if(editing && editing.c===c && editing.eid===id && editing.pid===pid) return `
+    <div class="pay edit"><div class="ed">
+      <input id="ed-amt" inputmode="numeric" value="${new Intl.NumberFormat('vi-VN').format(p.amount)}" oninput="fmtInput(this)" onkeydown="if(event.key==='Enter')saveEdit()">
+      ${NOPAID(c)?`<input id="ed-note" placeholder="Ghi chú" value="${esc(p.note||'')}" onkeydown="if(event.key==='Enter')saveEdit()">`:''}
+      ${c==='sales'?`<input id="ed-qty" inputmode="numeric" placeholder="Số lượng" value="${p.qty?fmtN(p.qty):''}" oninput="fmtInput(this)" onkeydown="if(event.key==='Enter')saveEdit()">`:''}
+      ${dpHtml("ed-dt", toInputDate(p.createdAt), "Ngày nhập")}
+    </div><div class="btns"><button class="ok" onclick="saveEdit()">Lưu</button><button class="ghost" onclick="cancelEdit()">Hủy</button></div></div>`;
+  return `
+    <div class="pay">
+      <div class="amt">${vnd(p.amount)}</div><div class="dt">📅 ${fmtDate(p.createdAt)}${c==='sales'?`<span>📦 ${fmtN(p.qty)} sản phẩm${p.note?' · '+esc(p.note):''}</span>`:(p.note?`<span>${esc(p.note)}</span>`:'')}</div>
+      <div class="btns">
+        ${NOPAID(c)?'':`<button class="ok" onclick="markPaid('${c}','${id}','${pid}')">✔ Đã Thanh Toán</button>`}
+        <button class="ghost" onclick="startEdit('${c}','${id}','${pid}')">✎ Sửa</button>
+        <button class="bad" onclick="delPay('${c}','${id}','${pid}')">Xóa</button>
+      </div>
+    </div>`;
+}
+function cardHtml(c, id, e, yr){
+  const k = CFG[c], today = defDate(c);
+  const pays = Object.entries(e.payments||{}).filter(([,p])=>inPer(c,p)).sort((a,b)=>b[1].createdAt-a[1].createdAt);
+  const total = pays.reduce((s,[,p])=>s+p.amount,0), qtyT = pays.reduce((s,[,p])=>s+(p.qty||0),0);
+  const key = c+'|'+id, open = openCards.has(key), tp = Math.max(1, Math.ceil(pays.length/PAGE));
+  const pgn = Math.min(Math.max(payPages.get(key)||0, 0), tp-1); payPages.set(key, pgn);
+  const isW = c==='workers', canEdit = isW || c==='sales', np = NOPAID(c);
+  const eform = canEdit && empEdit===c+'|'+id ? `<div class="eform">
+      <input id="ee-name" value="${esc(e.name)}" placeholder="Tên nhân viên" onkeydown="if(event.key==='Enter')saveEmpEdit('${c}','${id}')">
+      ${isW?`<select class="sel" id="ee-grp">${GROUPS.map(g=>`<option value="${g.id}" ${grpOf(e)===g.id?'selected':''}>${g.icon} ${g.name}</option>`).join('')}</select>`:''}
+      <button class="ok" onclick="saveEmpEdit('${c}','${id}')">Lưu</button><button class="ghost" onclick="cancelEmpEdit()">Hủy</button></div>` : '';
+  const body = !open ? '' : `${eform}<div class="pays">
+      ${pays.length ? pays.slice(pgn*PAGE, pgn*PAGE+PAGE).map(([pid,p])=>payRow(c,id,pid,p)).join('') : `<div class="empty">Chưa có khoản nào trong ${perLabel(c)}</div>`}
+      </div>
+      ${tp>1 ? `<div class="pager"><button class="ghost" onclick="payPg('${c}','${id}',-1)" ${pgn<=0?'disabled':''}>‹ Trước</button><span>Trang ${pgn+1}/${tp}</span><button class="ghost" onclick="payPg('${c}','${id}',1)" ${pgn>=tp-1?'disabled':''}>Sau ›</button></div>` : ''}
+      <div style="margin-top:10px;text-align:right;display:flex;gap:8px;justify-content:flex-end">${canEdit?`<button class="ghost" onclick="startEmpEdit('${c}','${id}')">✎ Sửa ${k.noun}</button>`:''}<button class="ghost" onclick="delEmp('${c}','${id}')">${k.del}</button></div>`;
+  const html = `<div class="card">
+      <div class="top">
+        <div class="name" onclick="toggleCard('${c}','${id}')" title="Bấm để xem / ẩn các khoản"><h3><span class="chev">${open?'▾':'▸'}</span> ${k.icon} ${esc(e.name)} <span class="cnt">(${pays.length} khoản · ${perLabel(c)})</span></h3></div>
+        <div class="tot"><div class="total"><small>${k.tot} ${perLabel(c)}</small>${vnd(total)}${c==='sales'?`<small style="margin-top:2px">📦 ${fmtN(qtyT)} sản phẩm</small>`:''}</div></div>
+        <div class="add">
+          ${dpHtml(`dt-${c}-${id}`, today, "Ngày nhập")}
+ <input id="amt-${c}-${id}" inputmode="numeric" placeholder="Nhập số tiền (VNĐ)" oninput="fmtInput(this)" onkeydown="if(event.key==='Enter')addPay('${c}','${id}')">
+          ${c==='sales'?`<input id="qty-${c}-${id}" inputmode="numeric" placeholder="Số lượng hàng" oninput="fmtInput(this)" onkeydown="if(event.key==='Enter')addPay('${c}','${id}')">`:''}
+          ${np?`<input id="note-${c}-${id}" placeholder="Ghi chú (tùy chọn)" onkeydown="if(event.key==='Enter')addPay('${c}','${id}')">`:''}
+          <button onclick="addPay('${c}','${id}')">+ Thêm</button>
+        </div>
+      </div>
+      ${body}
+    </div>`;
+  return {html, total, qty: qtyT};
+}
+function renderInsights(rows, grand){
+  const el = document.getElementById('insights-sales'); if(!el) return;
+  const m = Array(12).fill(0), pd = new Date(sday+'T12:00:00'); pd.setDate(pd.getDate()-1);
+  const pm = smonth===1 ? 12 : smonth-1, py = smonth===1 ? year-1 : year, pds = toInputDate(pd.getTime());
+  let prev = 0;
+  Object.values(data.sales).forEach(e => Object.values(e.payments||{}).forEach(p => {
+    const d = new Date(p.createdAt), y = d.getFullYear();
+    if(y===year) m[d.getMonth()] += p.amount;
+    if(smode==='year' ? y===year-1 : smode==='month' ? (y===py && d.getMonth()+1===pm) : toInputDate(p.createdAt)===pds) prev += p.amount;
+  }));
+  const mx = Math.max(...m,1), delta = prev ? ((grand-prev)/prev*100) : null;
+  const pl = smode==='year' ? 'năm '+(year-1) : smode==='month' ? `tháng ${pad(pm)}/${py}` : 'ngày '+viDate(pds);
+  const top = rows.filter(r=>r.t>0).slice(0,8);
+  const idle = Object.values(data.sales).map(e => ({n:e.name, d:Math.floor((Date.now()-Math.max(0,...Object.values(e.payments||{}).map(p=>p.createdAt)))/864e5)})).filter(x=>x.d>60).sort((a,b)=>b.d-a.d).slice(0,10);
+  el.innerHTML = `<div class="card" style="margin-bottom:12px"><b>📈 Doanh thu theo tháng · ${year}</b><div style="display:flex;gap:4px;margin-top:8px">${m.map((v,i)=>`<div style="flex:1;text-align:center;font-size:.68rem;color:var(--muted)"><div style="height:90px;display:flex;align-items:flex-end"><div title="${vnd(v)}" style="width:100%;height:${v?Math.max(v/mx*100,3):0}%;background:var(--pri);border-radius:4px 4px 0 0"></div></div>T${i+1}<br>${v?short(v):'-'}</div>`).join('')}</div></div>
+  <div class="summary"><div class="card"><small>So với ${pl}</small><b style="color:${delta===null?'var(--muted)':delta>=0?'var(--ok)':'var(--bad)'}">${delta===null?'Chưa có dữ liệu kỳ trước':(delta>=0?'▲ ':'▼ ')+Math.abs(delta).toFixed(1)+'%'}</b><small>Kỳ trước: ${vnd(prev)}</small></div>
+  <div class="card" style="flex:2"><small>Tỷ trọng top khách · ${perLabel('sales')}</small>${top.length?top.map(r=>`<div style="display:flex;align-items:center;gap:8px;font-size:.82rem;margin-top:4px"><span style="width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.e.name)}</span><div style="flex:1;background:var(--bg);border-radius:4px"><div style="width:${grand?r.t/grand*100:0}%;background:var(--ok);height:10px;border-radius:4px"></div></div><span>${grand?(r.t/grand*100).toFixed(1):0}%</span></div>`).join(''):'<div class="empty">Không có dữ liệu</div>'}</div></div>
+  ${idle.length?`<div class="card" style="margin-bottom:12px"><b>⏰ Khách lâu chưa phát sinh (&gt; 60 ngày)</b><div style="margin-top:6px;font-size:.85rem;color:var(--muted)">${idle.map(x=>`${esc(x.n)} (${x.d>3650?'chưa có':x.d+' ngày'})`).join(' · ')}</div></div>`:''}`;
+}
+function renderMonthly(rows){
+  const el = document.getElementById('mtab-body'); if(!el) return;
+  const mon = e => { const m = Array(12).fill(0); Object.values(e.payments||{}).forEach(p => { const d = new Date(p.createdAt); if(d.getFullYear()===year) m[d.getMonth()] += p.amount; }); return m; };
+  const cell = v => `<td style="text-align:right">${v ? fmtN(Math.round(v/1000)) : '·'}</td>`, sum = a => a.reduce((x,y)=>x+y,0), all = Array(12).fill(0);
+  let body = '';
+  GROUPS.forEach(g => {
+    const list = rows.filter(r=>grpOf(r.e)===g.id).map(r=>({n:r.e.name, m:mon(r.e)})).filter(x => !onlyData || sum(x.m)>0), gm = Array(12).fill(0);
+    list.forEach(x => x.m.forEach((v,i) => gm[i] += v)); gm.forEach((v,i) => all[i] += v);
+    body += `<tr style="background:var(--bg);font-weight:800"><td>${g.icon} ${g.name}</td>${gm.map(cell).join('')}${cell(sum(gm))}</tr>` + list.map(x=>`<tr><td>${esc(x.n)}</td>${x.m.map(cell).join('')}${cell(sum(x.m))}</tr>`).join('');
+  });
+  el.innerHTML = `<table style="min-width:900px"><thead><tr><th>Nhân viên</th>${Array.from({length:12},(_,i)=>`<th style="text-align:right">T${i+1}</th>`).join('')}<th style="text-align:right">Cả năm</th></tr></thead><tbody>${body}<tr style="font-weight:800;border-top:2px solid var(--line)"><td>TỔNG</td>${all.map(cell).join('')}${cell(sum(all))}</tr></tbody></table>`;
+}
+function renderPbar(c){
+  c = c || 'sales';
+  const el = document.getElementById('pbar-'+c); if(!el) return;
+  const modes = [['year','Năm'],['month','Tháng'],['day','Ngày']];
+  let ctl = '';
+  if(smode==='month') ctl = `<button class="ghost" onclick="shiftP(-1)">‹</button><select class="sel" onchange="setSMonth(this.value)">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1===smonth?'selected':''}>Tháng ${i+1}</option>`).join('')}</select><button class="ghost" onclick="shiftP(1)">›</button>`;
+  if(smode==='day') ctl = `<button class="ghost" onclick="shiftP(-1)">‹</button><input type="date" class="sel" style="flex:0 0 auto;min-width:0;font-weight:700" value="${sday}" onchange="setSDay(this.value)"><button class="ghost" onclick="shiftP(1)">›</button>`;
+  el.innerHTML = `<span style="font-size:.85rem;color:var(--muted)">${c==='sales'?'Lọc doanh thu':'Xem theo'}:</span>${modes.map(([m,t])=>`<button class="${m===smode?'':'ghost'}" onclick="setMode('${m}')">${t}</button>`).join('')}${ctl}<span style="font-size:.85rem;color:var(--muted)">${perLabel(c)}</span>${c==='sales'?`<button class="ghost" onclick="exportCsv('sales')">⬇ Xuất CSV</button>`:''}`;
+}
+function renderSalesDetail(list, grand){
+  const el = document.getElementById('detail-sales'); if(!el) return;
+  const rs = list.filter(r => r.ps.length);
+  const tot = rs.reduce((s,r)=>s+r.t,0), qt = rs.reduce((s,r)=>s+r.q,0);
+  el.innerHTML = `<div class="card"><div class="dh"><b>📊 Chi tiết doanh thu từng khách hàng · ${perLabel('sales')}</b><small>${rs.length} khách · ${rs.reduce((s,r)=>s+r.ps.length,0)} khoản</small></div>` +
+    (rs.length ? rs.map((r,i) => {
+      const k = 'dsales|'+r.id, pct = grand ? (r.t/grand*100).toFixed(1) : '0.0';
+      const ents = r.ps.slice().sort((a,b)=>b.createdAt-a.createdAt).map(p => `<div class="er"><span>📅 ${fmtDate(p.createdAt)}${p.note?' · '+esc(p.note):''}</span><span>📦 ${fmtN(p.qty)}</span><b>${vnd(p.amount)}</b></div>`).join('');
+      return `<details class="dtl" data-k="${k}" ${opened.has(k)?'open':''} ontoggle="tg(this)"><summary><span class="rk">${i+1}</span><span class="nm">${esc(r.e.name)}</span><span class="pc">${pct}%</span><span class="qt">📦 ${fmtN(r.q)}</span><span class="qt">${r.q?fmtN(Math.round(r.t/r.q)):0} ₫/sp</span><b>${vnd(r.t)}</b></summary><div class="ents">${ents}</div></details>`;
+    }).join('') + `<div class="dtot"><span>Tổng cộng</span><span>📦 ${fmtN(qt)} · ${vnd(tot)}</span></div>`
+    : `<div class="empty">Không có doanh thu trong ${perLabel('sales')}</div>`) + `</div>`;
+}
+function renderColl(c, hist){
+  const k = CFG[c], isW = c==='workers', np = NOPAID(c), yr = year;
+  const inYear = e => Object.values(e.payments||{}).filter(p => inPer(c,p));
+  const rows = Object.entries(data[c]).map(([id,e]) => { const ps = inYear(e); return {id, e, ps, t: ps.reduce((s,p)=>s+p.amount,0), q: ps.reduce((s,p)=>s+(p.qty||0),0)}; });
+  rows.sort(c==='sales' && sortS==='qty' ? (a,b)=>b.q-a.q : c==='sales' && sortS==='name' ? (a,b)=>a.e.name.localeCompare(b.e.name,'vi') : np ? (a,b)=>b.t-a.t || (a.e.createdAt||0)-(b.e.createdAt||0) : (a,b)=>(a.e.createdAt||0)-(b.e.createdAt||0));
+  const grand = rows.reduce((s,r)=>s+r.t,0), gq = rows.reduce((s,r)=>s+r.q,0);
+  const qs = fold(searchQ[c]);
+  document.getElementById('od-'+c).checked = onlyData;
+  const shown = rows.filter(r => (!qs || fold(r.e.name).includes(qs)) && (c!=='sales' || r.t >= minS*1e6) && (qs || !onlyData || r.ps.length || pinned.has(r.id)));
+  visible[c] = shown.map(r=>r.id);
+  const items = rows;
+  const box = document.getElementById('list-'+c);
+  const saved = {}; box.querySelectorAll('input[id]').forEach(i => saved[i.id] = i.value);
+  const act = document.activeElement && document.activeElement.id;
+  const perNow = perLabel(c), resetDates = lastPer[c]!==perNow; lastPer[c] = perNow;
+  const card = r => cardHtml(c, r.id, r.e, yr).html;
+  const noMatch = `<div class="empty card">${qs ? `Không tìm thấy "${esc(searchQ[c]||'')}"` : `Chưa có dữ liệu trong ${perNow}. Bỏ chọn "Chỉ hiện dòng có dữ liệu" để xem tất cả.`}</div>`;
+
+  if(isW){
+    const secs = GROUPS.map(g => {
+      const all = rows.filter(r=>grpOf(r.e)===g.id), list = shown.filter(r=>grpOf(r.e)===g.id);
+      if((qs || onlyData) && !list.length) return '';
+      const gt = all.reduce((s,r)=>s+r.t,0);
+      return `<section><div class="ghead"><h2>${g.icon} ${g.name} <small>(${list.length} nhân viên)</small></h2><b>${vnd(gt)}</b></div>
+        <div class="grid">${list.map(card).join('') || '<div class="empty card">Chưa có nhân viên trong mục này</div>'}</div></section>`;
+    }).join('');
+    box.innerHTML = secs || noMatch;
+  } else {
+    box.innerHTML = shown.length ? shown.map(card).join('') : (rows.length ? noMatch : `<div class="empty card">${k.none}</div>`);
+  }
+  if(c==='sales'){ renderPbar(); renderSalesDetail(shown, grand); renderInsights(rows, grand); }
+  if(isW){ renderMonthly(rows); renderPbar('workers'); }
+  if(c==='sales'){
+    const net = rows.reduce((sum,r) => sum + (TAX_NAMES.includes(fold(r.e.name)) ? r.t*TAX_RATE : r.t), 0);
+    document.getElementById('net-'+c).textContent = vnd(Math.round(net));
+    document.getElementById('net-l-'+c).textContent = 'Doanh thu - thuế ' + perLabel(c);
+  }
+  const yrs = new Set([new Date().getFullYear(), year]);
+  Object.keys(CFG).forEach(cc => Object.values(data[cc]).forEach(e => Object.values(e.payments||{}).forEach(p => yrs.add(new Date(p.createdAt).getFullYear()))));
+  hist.forEach(h => yrs.add(new Date(h.time).getFullYear()));
+  document.getElementById('yr-'+c).innerHTML = [...yrs].sort((a,b)=>b-a).map(y=>`<option value="${y}" ${y===year?'selected':''}>Năm ${y}</option>`).join('');
+  document.getElementById('tl-'+c).textContent = (isW ? 'Lương chưa thanh toán' : k.tot) + ' ' + perLabel(c);
+  if(!np) document.getElementById('pl-'+c).textContent = 'Tổng đã thanh toán năm ' + year;
+
+  box.querySelectorAll('input[id^="amt-"],input[id^="dt-"],input[id^="qty-"],input[id^="note-"]').forEach(i => { if(saved[i.id]!==undefined){
+    if(i.type==='date' && resetDates) return;
+    i.value = saved[i.id]; if(i.type==='date') dpSync(i); } });
+  if(act){ const el = document.getElementById(act); if(el) el.focus(); }
+
+  document.getElementById('cnt-'+c).textContent = items.length;
+  const sq = document.getElementById('sq-'+c); if(sq){ sq.textContent = fmtN(gq); document.getElementById('sq-l-'+c).textContent = 'Tổng số lượng hàng '+perLabel(c); }
+  document.getElementById('tot-'+c).textContent = vnd(grand);
+  const pe = document.getElementById('paid-'+c); if(pe) pe.textContent = vnd(hist.filter(h=>(h.coll||'employees')===c && h.type==='paid' && (!yr || new Date(h.time).getFullYear()===yr)).reduce((s,h)=>s+h.amount,0));
+}
+var PAGE = 5, pages = new Map(), openCards = new Set(), payPages = new Map();
+function toggleCard(c, id){ const k = c+'|'+id; openCards.has(k) ? openCards.delete(k) : openCards.add(k); render(); }
+function payPg(c, id, d){ const k = c+'|'+id; payPages.set(k, (payPages.get(k)||0)+d); render(); }
+function setHist(c){ histTab = c; render(); }
+function tg(el){ el.open ? opened.add(el.dataset.k) : opened.delete(el.dataset.k); }
+function delHist(keys){
+  if(!confirm('Xóa dòng này khỏi lịch sử?')) return;
+  keys.split(',').forEach(k => store.set('history/'+k, null));
+}
+function pg(el, d){ pages.set(el.dataset.k, (pages.get(el.dataset.k)||0) + d); render(); }
+
+/* Gộp "Thêm khoản" + "Đã thanh toán/Đã xóa" của cùng một khoản thành 1 dòng */
+function mergeEntries(rows){
+  const asc = rows.slice().sort((a,b)=>a.time-b.time), out = [];
+  asc.forEach(h => {
+    if(h.type==='add') out.push({pid:h.pid, amount:h.amount, addT:h.time, end:null, keys:[h._k]});
+    else if(h.type==='edit') out.push({edit:true, amount:h.amount, addT:h.time, end:null, keys:[h._k]});
+    else {
+      let e = (h.pid && out.find(x=>x.pid===h.pid && !x.end)) || out.find(x=>!x.edit && !x.end && !x.pid && x.amount===h.amount);
+      if(!e){ e = {pid:h.pid, amount:h.amount, addT:null, end:null, keys:[]}; out.push(e); }
+      e.end = {type:h.type, t:h.time}; e.keys.push(h._k);
+    }
+  });
+  return out.sort((a,b)=>(b.end?b.end.t:b.addT)-(a.end?a.end.t:a.addT));
+}
+function groupBy(c, hist){
+  const g = {};
+  hist.filter(h=>(h.coll||'employees')===c).forEach(h => (g[h.empName] = g[h.empName]||[]).push(h));
+  const res = Object.keys(g).map(n => ({name:n, entries:mergeEntries(g[n])}));
+  const last = x => Math.max(...x.entries.map(e=>e.end?e.end.t:e.addT));
+  return res.sort((a,b)=>last(b)-last(a));
+}
+const cell = t => t ? `<td class="hd">${fmtDate(t)}<span>${fmtHM(t)}</span></td>` : '<td style="color:var(--muted)">—</td>';
+function renderHist(hist){
+  const all = {}; Object.keys(CFG).forEach(c => all[c] = groupBy(c, hist));
+  document.getElementById('hsub').innerHTML = Object.keys(CFG).map(c =>
+    `<button class="${c===histTab?'on':''}" onclick="setHist('${c}')">${CFG[c].icon} ${CFG[c].title} (${all[c].reduce((s,g)=>s+g.entries.length,0)})</button>`).join('');
+  const groups = all[histTab];
+  document.getElementById('hist').innerHTML = groups.length ? groups.map(g => {
+    const key = histTab+'|'+g.name, total = Math.max(1, Math.ceil(g.entries.length/PAGE));
+    const page = Math.min(Math.max(pages.get(key)||0, 0), total-1); pages.set(key, page);
+    const paid = g.entries.filter(e=>e.end && e.end.type==='paid').reduce((s,e)=>s+e.amount,0);
+    const rows = g.entries.slice(page*PAGE, page*PAGE+PAGE).map(e => {
+      const tag = e.edit ? LABEL.edit : e.end ? LABEL[e.end.type] : ['Chưa thanh toán','t-pend'];
+      return `<tr>${cell(e.addT)}${cell(e.end && e.end.t)}<td><span class="tag ${tag[1]}">${tag[0]}</span></td><td><b>${vnd(e.amount)}</b></td><td><button class="ghost" title="Xóa dòng" onclick="delHist('${e.keys.join(',')}')">🗑</button></td></tr>`;
+    }).join('');
+    const pager = total>1 ? `<div class="pager">
+      <button class="ghost" data-k="${esc(key)}" onclick="pg(this,-1)" ${page<=0?'disabled':''}>‹ Trước</button>
+      <span>Trang ${page+1}/${total}</span>
+      <button class="ghost" data-k="${esc(key)}" onclick="pg(this,1)" ${page>=total-1?'disabled':''}>Sau ›</button></div>` : '';
+    return `<details class="card grp" data-k="${esc(key)}" ${opened.has(key)?'open':''} ontoggle="tg(this)">
+      <summary><span>${CFG[histTab].icon} ${esc(g.name)}</span><small>${g.entries.length} khoản · Đã thanh toán: <b style="color:var(--ok)">${vnd(paid)}</b></small></summary>
+      <div class="scroll"><table><thead><tr><th>Ngày thêm</th><th>Ngày thanh toán / xóa</th><th>Trạng thái</th><th>Số tiền</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${pager}</details>`;
+  }).join('') : '<div class="empty card">Chưa có lịch sử</div>';
+}
+function render(){
+  const hist = Object.entries(data.history).map(([k,h])=>({...h,_k:k})).sort((a,b)=>b.time-a.time);
+  Object.keys(CFG).forEach(c => renderColl(c, hist));
+}
+
+store.init(render);
+
+<\/script></body></html></script>
+            </section>
+
             <section id="tab-customer-revenue" class="tab-content space-y-3">
                 <!-- thanh năm -->
                 <div class="flex flex-wrap items-center gap-2 text-sm">
@@ -1322,6 +1976,13 @@
             return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
         }
 
+        function loadWages() {
+            const fr = document.getElementById('wages-frame');
+            if (!fr || fr.dataset.loaded) return;
+            fr.dataset.loaded = '1';
+            fr.srcdoc = document.getElementById('wages-src').textContent.split('<\\/script>').join('<' + '/script>');
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1341,7 +2002,8 @@
                 'import-history': 'Lịch sử Nhập kho',
                 'export-history': 'Lịch sử Xuất kho',
                 'customers': 'Quản lý Khách hàng',
-                'customer-revenue': 'Doanh thu theo Khách hàng'
+                'customer-revenue': 'Doanh thu theo Khách hàng',
+                'wages': 'Tiền Công Thợ'
             };
             document.getElementById('page-title').innerText = titles[tabId] || 'Quản lý';
 
@@ -1357,6 +2019,7 @@
             if (tabId === 'dashboard') updateDashboard();
             if (tabId === 'customers') renderCustomers();
             if (tabId === 'customer-revenue') renderCustomerRevenue();
+            if (tabId === 'wages') loadWages();
             closeSidebar(); updateBottomNav(tabId); updateMobileCartBar();
             const mainEl = document.getElementById('main-scroll'); if (mainEl) mainEl.scrollTop = 0;
         }
