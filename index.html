@@ -233,6 +233,11 @@
       html body main table button, html body #cart-items button{ min-height:36px; min-width:36px; }
     }
     </style>
+<style>
+#revenue-date-box input{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:.25rem;padding:.25rem .5rem;outline:none;color-scheme:dark;font-size:11px}
+#revenue-date-box input:focus{box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+#revenue-date-box span{color:#fff}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 flex overflow-hidden">
 
@@ -245,7 +250,7 @@
                 <span>Kho & Bán hàng</span>
                 <button type="button" onclick="closeSidebar()" aria-label="Đóng menu" class="md:hidden ml-auto w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <nav class="mt-4 px-4 space-y-1"><button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white"><i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Tổng quan</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Bán hàng</p><button onclick="switchTab('export')" id="nav-export" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-cart-shopping w-5 text-center"></i><span>Bán hàng</span></button><button onclick="switchTab('export-history')" id="nav-export-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Lịch sử bán hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Kho hàng</p><button onclick="switchTab('products')" id="nav-products" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-box w-5 text-center"></i><span>Sản phẩm</span><span id="nav-low-badge" class="hidden ml-auto bg-rose-500 text-white text-[10px] font-bold rounded-full px-1.5 py-0.5"></span></button><button onclick="switchTab('categories')" id="nav-categories" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-tags w-5 text-center"></i><span>Danh mục</span></button><button onclick="switchTab('import')" id="nav-import" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-file-arrow-down w-5 text-center"></i><span>Nhập kho</span></button><button onclick="switchTab('import-history')" id="nav-import-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-clock-rotate-left w-5 text-center"></i><span>Lịch sử nhập kho</span></button></nav>
+            <nav class="mt-4 px-4 space-y-1"><button onclick="switchTab('customer-revenue')" id="nav-customer-revenue" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-chart-column w-5 text-center"></i><span>Doanh thu khách hàng</span></button><button onclick="switchTab('customers')" id="nav-customers" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-users w-5 text-center"></i><span>Khách hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Bán hàng</p><button onclick="switchTab('export')" id="nav-export" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-cart-shopping w-5 text-center"></i><span>Bán hàng</span></button><button onclick="switchTab('export-history')" id="nav-export-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Lịch sử bán hàng</span></button><p class="px-4 pt-5 pb-1 text-xs text-slate-500">Kho hàng</p><button onclick="switchTab('products')" id="nav-products" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-box w-5 text-center"></i><span>Sản phẩm</span><span id="nav-low-badge" class="hidden ml-auto bg-rose-500 text-white text-[10px] font-bold rounded-full px-1.5 py-0.5"></span></button><button onclick="switchTab('categories')" id="nav-categories" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-tags w-5 text-center"></i><span>Danh mục</span></button><button onclick="switchTab('import')" id="nav-import" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-file-arrow-down w-5 text-center"></i><span>Nhập kho</span></button><button onclick="switchTab('import-history')" id="nav-import-history" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400"><i class="fa-solid fa-clock-rotate-left w-5 text-center"></i><span>Lịch sử nhập kho</span></button><button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white"><i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Tổng quan</span></button></nav>
         </div>
         <div class="p-4 border-t border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span>Phiên bản v3.3</span>
@@ -259,7 +264,7 @@
                 <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden w-10 h-10 -ml-1 flex items-center justify-center text-slate-600 hover:text-slate-900 focus:outline-none">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
-                <h1 id="page-title" class="text-base md:text-xl font-bold text-slate-800 truncate">Tổng quan</h1>
+                <h1 id="page-title" class="text-base md:text-xl font-bold text-slate-800 truncate">Doanh thu theo Khách hàng</h1>
             </div>
             <div class="flex items-center gap-2 md:gap-4 shrink-0">
                 <button onclick="toggleTheme()" id="theme-btn" aria-label="Đổi giao diện sáng/tối" title="Sáng / tối" class="w-9 h-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
@@ -282,19 +287,32 @@
         <main id="main-scroll" class="flex-1 overflow-y-auto p-3 md:p-6 pb-24 lg:pb-6 bg-slate-50">
 
             <!-- TAB 1: DASHBOARD -->
-            <section id="tab-dashboard" class="tab-content space-y-6">
+            <section id="tab-dashboard" class="tab-content hidden space-y-6">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <div class="col-span-2 lg:col-span-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
                         <div class="flex items-center justify-between">
                             <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tổng Doanh Thu</p>
-                            <select id="revenue-card-filter" onchange="updateDashboard()" class="bg-slate-50 border border-slate-200 text-[11px] rounded px-2 py-1 font-medium text-slate-700 outline-none">
+                            <select id="revenue-card-filter" onchange="onRevenueFilterChange()" class="bg-slate-50 border border-slate-200 text-[11px] rounded px-2 py-1 font-medium text-slate-700 outline-none">
                                 <option value="today" selected>Hôm nay</option>
                                 <option value="week">Tuần này</option>
                                 <option value="month">Tháng này</option>
                                 <option value="quarter">Quý này</option>
                                 <option value="year">Năm nay</option>
+                                <option value="day">Chọn ngày</option>
+                                <option value="pmonth">Chọn tháng</option>
+                                <option value="pyear">Chọn năm</option>
+                                <option value="range">Khoảng ngày</option>
                                 <option value="all">Tất cả</option>
                             </select>
+                        </div>
+                        <div id="revenue-date-box" class="hidden mt-2">
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <input type="date" id="revenue-date-from" onchange="updateDashboard()" aria-label="Chọn ngày">
+                                <span id="revenue-date-sep" class="hidden">→</span>
+                                <input type="date" id="revenue-date-to" class="hidden" onchange="updateDashboard()" aria-label="Đến ngày">
+                                <input type="month" id="revenue-month" class="hidden" onchange="updateDashboard()" aria-label="Chọn tháng">
+                                <input type="number" id="revenue-year" class="hidden" min="2000" max="2100" step="1" style="width:5.5rem" oninput="updateDashboard()" aria-label="Chọn năm">
+                            </div>
                         </div>
                         <div class="mt-2">
                             <h3 id="dash-revenue" class="text-2xl font-bold text-slate-900">0 ₫</h3>
@@ -629,13 +647,8 @@
                             </div>
                             <select id="pos-category-filter" onchange="renderPosProducts()" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 sm:w-44 w-full py-2.5 px-2.5 bg-white"><option value="">Tất cả danh mục</option></select>
                             <input type="file" id="order-excel-file-input" accept=".xlsx, .xls, .csv" onchange="handleOrderExcelSelect(event)" class="hidden">
-                            <details class="dd relative">
-                                <summary class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm px-3.5 py-2.5 rounded-lg font-medium flex items-center gap-2 whitespace-nowrap cursor-pointer list-none">Excel <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i></summary>
-                                <div class="absolute right-0 mt-2 w-60 bg-white border border-slate-200 rounded-xl shadow-xl z-30 p-1.5 space-y-0.5">
-                                    <button onclick="exportOrderTemplateExcel()" class="w-full text-left text-sm px-3 py-2 rounded-lg hover:bg-slate-100 flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-file-excel w-4 text-center"></i> Tải file mẫu bán hàng</button>
-                                    <button onclick="document.getElementById('order-excel-file-input').click()" class="w-full text-left text-sm px-3 py-2 rounded-lg hover:bg-slate-100 flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-file-arrow-up w-4 text-center"></i> Nhập đơn từ Excel</button>
-                                </div>
-                            </details>
+                            <button type="button" onclick="document.getElementById('order-excel-file-input').click()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm px-3.5 py-2.5 rounded-lg font-medium flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-file-arrow-up text-emerald-600"></i> Nhập đơn từ Excel</button>
+                            <button type="button" onclick="exportOrderTemplateExcel()" title="Tải file mẫu bán hàng" aria-label="Tải file mẫu bán hàng" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-3 py-2.5 rounded-lg flex items-center justify-center"><i class="fa-solid fa-file-excel"></i></button>
                         </div>
                         <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 overflow-y-auto pr-1 content-start max-h-[55vh] lg:max-h-none lg:flex-1 lg:min-h-0"></div>
                     </div>
@@ -646,9 +659,22 @@
                         </div>
                         <div id="cart-items" class="flex-1 min-h-[120px] max-h-[40vh] lg:max-h-none overflow-y-auto px-4 divide-y divide-slate-100"></div>
                         <div class="p-4 border-t border-slate-200 space-y-3 shrink-0 bg-slate-50 rounded-b-xl">
-                            <input type="text" id="customer-name" placeholder="Tên khách hàng (mặc định: Khách lẻ)" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white p-2.5">
+                            <div class="flex gap-2">
+                                <div class="relative flex-1 min-w-0" id="customer-picker">
+                                    <select id="customer-name" class="hidden" aria-hidden="true" tabindex="-1"><option value="">Khách lẻ</option></select>
+                                    <input type="text" id="customer-picker-input" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="customer-picker-list" aria-label="Khách hàng" placeholder="Khách lẻ · gõ để tìm khách hàng" class="w-full bg-white border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 p-2.5 pr-8">
+                                    <button type="button" id="customer-picker-clear" aria-label="Chọn Khách lẻ" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+                                    <div id="customer-picker-list" role="listbox" class="hidden absolute left-0 right-0 bottom-full mb-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto z-30 p-1"></div>
+                                    <p id="customer-new-hint" class="hidden text-[11px] text-emerald-600 mt-1"><i class="fa-solid fa-user-plus"></i> Khách mới · sẽ tự thêm vào danh sách khi thanh toán</p>
+                                </div>
+                                <button type="button" onclick="quickAddCustomer()" title="Thêm khách hàng mới" aria-label="Thêm khách hàng mới" class="shrink-0 w-10 rounded-lg border border-slate-200 bg-white text-blue-600 hover:bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-user-plus"></i></button>
+                            </div>
                             <div class="flex justify-between text-sm text-slate-500"><span>Tổng số lượng</span><span id="cart-total-qty" class="font-bold text-slate-800">0</span></div>
                             <div class="flex justify-between items-baseline"><span class="text-sm text-slate-500">Tổng tiền</span><span id="cart-total-price" class="text-2xl font-bold text-blue-600">0 ₫</span></div>
+                            <div class="flex items-center justify-between gap-3 text-sm text-slate-500">
+                                <label for="order-date" class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-day text-blue-600"></i> Ngày bán</label>
+                                <input type="date" id="order-date" class="bg-white border border-slate-200 rounded-lg text-sm px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-blue-500 text-slate-800">
+                            </div>
                             <button id="checkout-btn" onclick="processExport()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-lg flex items-center justify-center gap-2"><i class="fa-solid fa-print"></i> Thanh toán & xuất kho</button>
                         </div>
                     </div>
@@ -705,11 +731,167 @@
                 </div>
             </section>
 
+
+            <!-- TAB 8: KHÁCH HÀNG -->
+            <section id="tab-customers" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 h-fit">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b pb-3"><i class="fa-solid fa-user-plus text-blue-600"></i> <span id="customer-form-title">Thêm Khách Hàng</span></h2>
+                        <form id="customer-form" onsubmit="saveCustomer(event)" class="space-y-4" autocomplete="off">
+                            <input type="hidden" id="customer-edit-id">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1" for="customer-f-name">Tên khách hàng *</label>
+                                <input type="text" id="customer-f-name" required placeholder="VD: Nguyễn Văn A" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1" for="customer-f-phone">Số điện thoại</label>
+                                <input type="tel" id="customer-f-phone" placeholder="VD: 0901234567" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1" for="customer-f-address">Địa chỉ</label>
+                                <input type="text" id="customer-f-address" placeholder="Địa chỉ giao hàng" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1" for="customer-f-note">Ghi chú</label>
+                                <textarea id="customer-f-note" rows="2" placeholder="Ghi chú thêm (tuỳ chọn)" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" id="customer-submit-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2"><i class="fa-solid fa-plus"></i> <span>Thêm khách hàng</span></button>
+                                <button type="button" id="customer-cancel-btn" onclick="resetCustomerForm()" class="hidden px-4 py-2.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-medium">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-bold text-slate-800">Danh Sách Khách Hàng</h2>
+                                <span id="customer-count-badge" class="text-xs bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold">0 khách</span>
+                            </div>
+                            <input type="search" id="customer-search" oninput="renderCustomers()" placeholder="Tìm tên, SĐT, địa chỉ..." class="w-56 max-w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" onclick="openLuongImport()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-file-import text-blue-600"></i> Nhập từ file Lương</button>
+                        </div>
+                        <div class="overflow-x-auto flex-1">
+                            <table class="rt w-full text-left text-sm text-slate-600">
+                                <thead class="bg-slate-50 text-slate-700 uppercase text-xs border-b font-semibold">
+                                    <tr>
+                                        <th class="px-4 py-3 w-12 text-center">STT</th>
+                                        <th class="px-4 py-3">Mã</th>
+                                        <th class="px-4 py-3">Khách Hàng</th>
+                                        <th class="px-4 py-3">Liên Hệ</th>
+                                        <th class="px-4 py-3 text-center">Số Đơn</th>
+                                        <th class="px-4 py-3 text-right">Tổng Mua</th>
+                                        <th class="px-4 py-3 text-center">Thao Tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 9: DOANH THU THEO KHÁCH HÀNG -->
+            <section id="tab-customer-revenue" class="tab-content space-y-3">
+                <!-- thanh năm -->
+                <div class="flex flex-wrap items-center gap-2 text-sm">
+                    <button type="button" id="cr-prev" onclick="crStep(-1)" aria-label="Kỳ trước" class="w-7 h-7 rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+                    <select id="cr-year" onchange="crYearChange()" class="min-w-[110px] bg-white border border-slate-200 text-sm rounded-md px-3 py-1.5 font-bold text-slate-800 outline-none focus:ring-2 focus:ring-blue-500"></select>
+                    <button type="button" id="cr-next" onclick="crStep(1)" aria-label="Kỳ sau" class="w-7 h-7 rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+                    <label class="flex items-center gap-1.5 text-xs text-blue-700 ml-2 cursor-pointer select-none"><input type="checkbox" id="cr-only-data" checked onchange="renderCustomerRevenue()" class="accent-blue-600"> Chỉ hiển thị có dữ liệu</label>
+                    <button type="button" onclick="openRevenueAdd()" class="ml-auto bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-circle-plus text-emerald-600"></i> Thêm doanh thu năm</button>
+                    <button type="button" onclick="openQtyAdjust()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-boxes-stacked text-amber-700"></i> Sửa tổng số lượng</button>
+                    <button type="button" onclick="openTaxConfig()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-sliders text-blue-600"></i> Cấu hình thuế</button>
+                </div>
+
+                <!-- 4 thẻ tổng hợp -->
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <div class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm">
+                        <p class="text-[11px] text-slate-500">Số người mua</p>
+                        <h3 id="cr-total-buyers" class="text-xl font-bold text-slate-900 mt-0.5">0</h3>
+                    </div>
+                    <div class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm min-w-0">
+                        <p class="text-[11px] text-slate-500">Tổng doanh số <span id="cr-year-label"></span></p>
+                        <h3 id="cr-total-revenue" class="text-lg md:text-xl font-bold text-orange-500 mt-0.5 truncate">0 ₫</h3>
+                    </div>
+                    <div class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm min-w-0">
+                        <p class="text-[11px] text-slate-500">Doanh thu − thuế <span id="cr-net-label"></span></p>
+                        <h3 id="cr-net-revenue" class="text-lg md:text-xl font-bold text-emerald-600 mt-0.5 truncate">0 ₫</h3>
+                        <p id="cr-tax-note" class="text-[10px] text-slate-400 mt-0.5 truncate"></p>
+                    </div>
+                    <div class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm">
+                        <p class="text-[11px] text-slate-500">Tổng số lượng hàng <span id="cr-qty-label"></span></p>
+                        <h3 id="cr-total-qty" class="text-xl font-bold text-slate-900 mt-0.5">0</h3>
+                    </div>
+                    <div class="col-span-2 lg:col-span-1 bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm min-w-0">
+                        <p class="text-[11px] text-slate-500">Tổng giá trị tồn kho (giá bán)</p>
+                        <h3 id="cr-stock-value" class="text-lg md:text-xl font-bold text-indigo-600 mt-0.5 truncate">0 ₫</h3>
+                        <p id="cr-stock-note" class="text-[10px] text-slate-400 mt-0.5 truncate"></p>
+                    </div>
+                </div>
+
+                <!-- tab con -->
+                <div class="bg-white border border-slate-200 rounded-lg p-1 flex gap-1 shadow-sm">
+                    <button type="button" id="cr-tabbtn-list" onclick="crSetTab('list')" class="flex-1 py-2 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-address-book"></i> Danh sách khách</button>
+                    <button type="button" id="cr-tabbtn-filter" onclick="crSetTab('filter')" class="flex-1 py-2 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-filter"></i> Lọc doanh thu</button>
+                </div>
+
+                <!-- PANE: LỌC DOANH THU -->
+                <div id="cr-pane-filter" class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-slate-500">Lọc doanh thu:</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" data-crmode="year" onclick="crSetMode('year')" class="cr-mode px-3 py-1.5 rounded-md font-semibold border">Năm</button>
+                            <button type="button" data-crmode="month" onclick="crSetMode('month')" class="cr-mode px-3 py-1.5 rounded-md font-semibold border">Tháng</button>
+                            <button type="button" data-crmode="day" onclick="crSetMode('day')" class="cr-mode px-3 py-1.5 rounded-md font-semibold border">Ngày</button>
+                        </div>
+                        <select id="cr-month" onchange="crMonthChange()" class="hidden bg-white border border-slate-200 rounded-md px-2 py-1.5 text-xs outline-none"></select>
+                        <input type="date" id="cr-day" onchange="crDayChange()" class="hidden bg-white border border-slate-200 rounded-md px-2 py-1.5 text-xs outline-none">
+                        <span id="cr-period-text" class="text-slate-400"></span>
+                        <button type="button" onclick="crExportCSV()" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50"><i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i> Xuất CSV</button>
+                        <input type="search" id="cr-search" oninput="renderCustomerRevenue()" placeholder="Tìm khách hàng..." class="ml-auto w-40 max-w-full bg-white border border-slate-200 rounded-md px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- biểu đồ -->
+                    <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-4">
+                        <h3 id="cr-chart-title" class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-chart-column text-blue-600"></i> <span></span></h3>
+                        <div id="cr-chart" class="mt-3 overflow-x-auto"></div>
+                    </div>
+
+                    <!-- so sánh + tỷ trọng -->
+                    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3">
+                        <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-4">
+                            <p id="cr-cmp-title" class="text-xs text-slate-500">So với kỳ trước</p>
+                            <p id="cr-cmp-val" class="text-2xl font-bold mt-2">—</p>
+                            <p id="cr-cmp-prev" class="text-[11px] text-slate-500 mt-1"></p>
+                        </div>
+                        <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-4">
+                            <p id="cr-share-title" class="text-xs text-slate-500 mb-2">Tỷ trọng top khách</p>
+                            <div id="cr-share" class="space-y-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- chi tiết -->
+                    <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <h3 id="cr-detail-title" class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-ranking-star text-orange-500"></i> <span></span></h3>
+                            <span id="cr-detail-count" class="text-[11px] text-slate-500"></span>
+                        </div>
+                        <div id="cr-detail"></div>
+                    </div>
+                </div>
+
+                <!-- PANE: DANH SÁCH KHÁCH (ma trận khách × năm) -->
+                <div id="cr-pane-list" class="hidden bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200"><h3 class="text-xs font-bold text-slate-800">Doanh thu từng khách hàng theo năm</h3></div>
+                    <div id="cr-matrix" class="overflow-x-auto"></div>
+                </div>
+            </section>
+
         </main>
     </div>
 
     <nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 shadow-[0_-2px_8px_rgba(0,0,0,0.06)]">
-        <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-blue-600"><i class="fa-solid fa-chart-pie text-lg"></i><span>Tổng quan</span></button>
+        <button type="button" data-tab="customer-revenue" onclick="switchTab('customer-revenue')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-blue-600"><i class="fa-solid fa-chart-column text-lg"></i><span>Doanh thu</span></button>
         <button type="button" data-tab="products" onclick="switchTab('products')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-slate-500"><i class="fa-solid fa-box text-lg"></i><span>Sản phẩm</span></button>
         <button type="button" data-tab="export" onclick="switchTab('export')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-slate-500"><i class="fa-solid fa-cart-shopping text-lg"></i><span>Bán hàng</span></button>
         <button type="button" data-tab="import" onclick="switchTab('import')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-slate-500"><i class="fa-solid fa-file-arrow-down text-lg"></i><span>Nhập kho</span></button>
@@ -736,6 +918,120 @@
     </div>
 
     <!-- MODAL: CONFIRM DELETE -->
+    <div id="revenue-add-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div><h3 class="font-bold text-slate-800">Thêm doanh thu theo năm</h3><p class="text-xs text-slate-500 mt-0.5">Cộng thêm số tiền vào doanh thu của năm đã chọn và đồng bộ lên Firebase. Không đổi tồn kho.</p></div>
+                <button type="button" onclick="closeRevenueAdd()" aria-label="Đóng" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1"><label for="cra-year" class="text-xs font-semibold text-slate-500">Năm</label>
+                    <select id="cra-year" onchange="craUpdate()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></select></div>
+                <div class="space-y-1 min-w-0"><label for="cra-cust" class="text-xs font-semibold text-slate-500">Khách hàng</label>
+                    <select id="cra-cust" onchange="craUpdate()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></select></div>
+            </div>
+            <div class="space-y-1"><label for="cra-input" class="text-xs font-semibold text-slate-500">Số tiền thêm vào (₫)</label>
+                <input type="text" inputmode="numeric" id="cra-input" oninput="this.value=(Number(this.value.replace(/\D/g,''))||'').toLocaleString('vi-VN');craUpdate()" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-lg font-bold outline-none focus:ring-2 focus:ring-blue-500"></div>
+            <div class="text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1">
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Doanh thu của khách</span><span id="cra-cust-prev" class="font-semibold text-slate-700"></span></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Tổng doanh thu cả năm</span><span id="cra-year-prev" class="font-semibold text-slate-700"></span></div>
+                <div class="flex justify-between gap-2 border-t border-slate-200 pt-1"><span class="text-slate-500">Sau khi thêm</span><span id="cra-year-next" class="font-bold text-emerald-600"></span></div>
+            </div>
+            <div class="flex gap-2 justify-end">
+                <button type="button" onclick="closeRevenueAdd()" class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50">Hủy</button>
+                <button type="button" onclick="saveRevenueAdd()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qty-adjust-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div><h3 class="font-bold text-slate-800">Sửa tổng số lượng hàng</h3><p class="text-xs text-slate-500 mt-0.5">Lưu thành khoản "Điều chỉnh số lượng" của năm và đồng bộ lên Firebase. Không đổi tồn kho, không đổi doanh thu.</p></div>
+                <button type="button" onclick="closeQtyAdjust()" aria-label="Đóng" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-1"><label for="cqa-year" class="text-xs font-semibold text-slate-500">Năm</label>
+                <select id="cqa-year" onchange="qtyYearChange()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></select></div>
+            <div class="text-sm text-slate-500 flex justify-between"><span>Hiện tại</span><b id="cqa-current" class="text-slate-800">0</b></div>
+            <div class="space-y-1"><label for="cqa-input" class="text-xs font-semibold text-slate-500">Tổng số lượng mới</label>
+                <input type="text" inputmode="numeric" id="cqa-input" oninput="this.value=(Number(this.value.replace(/\D/g,''))||'').toLocaleString('vi-VN');qtyDiffUpdate()" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-lg font-bold outline-none focus:ring-2 focus:ring-blue-500">
+                <p id="cqa-diff" class="text-xs"></p></div>
+            <div class="flex gap-2 justify-end">
+                <button type="button" onclick="closeQtyAdjust()" class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50">Hủy</button>
+                <button type="button" onclick="saveQtyAdjust()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tax-config-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] flex flex-col p-5 gap-4">
+            <div class="flex items-start justify-between gap-3">
+                <div><h3 class="font-bold text-slate-800">Cấu hình thuế</h3><p class="text-xs text-slate-500 mt-0.5">Doanh thu − thuế = (tổng khách chịu thuế × (1 − thuế suất)) + tổng khách còn lại</p></div>
+                <button type="button" onclick="closeTaxConfig()" aria-label="Đóng" class="w-8 h-8 shrink-0 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div>
+                <label for="tax-rate" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Thuế suất (%)</label>
+                <input type="text" id="tax-rate" inputmode="decimal" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-[11px] text-slate-400 mt-1">4,4% tương ứng nhân với 0,956</p>
+            </div>
+            <div class="flex flex-col min-h-0 flex-1">
+                <label for="tax-search" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Khách hàng chịu thuế (<span id="tax-count">0</span>)</label>
+                <input type="search" id="tax-search" placeholder="Tìm khách hàng..." class="w-full border border-slate-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 mb-2">
+                <div id="tax-list" class="overflow-y-auto border border-slate-200 rounded-lg p-1 max-h-60"></div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeTaxConfig()" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Hủy</button>
+                <button type="button" onclick="saveTaxConfig()" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customer-total-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div><h3 class="font-bold text-slate-800">Sửa tổng mua</h3><p id="ctm-name" class="text-xs text-slate-500 mt-0.5"></p></div>
+                <button type="button" onclick="closeCustomerTotal()" aria-label="Đóng" class="w-8 h-8 shrink-0 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="text-xs text-slate-500">Tổng mua hiện tại: <b id="ctm-current" class="text-slate-800"></b></div>
+            <div>
+                <label for="ctm-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tổng mua mới (₫)</label>
+                <input type="text" id="ctm-input" inputmode="numeric" autocomplete="off" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCustomerTotal()}">
+            </div>
+            <div>
+                <label for="ctm-year" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ghi chênh lệch vào năm</label>
+                <select id="ctm-year" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white"></select>
+            </div>
+            <p id="ctm-diff" class="text-xs font-semibold"></p>
+            <p class="text-[11px] text-slate-400">Chênh lệch được lưu thành khoản "Điều chỉnh tổng mua" của năm đã chọn và tính vào doanh thu theo khách hàng. Không thay đổi tồn kho.</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeCustomerTotal()" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Hủy</button>
+                <button type="button" onclick="saveCustomerTotal()" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="luong-import-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 class="font-bold text-slate-800">Nhập khách hàng &amp; doanh thu từ file Quản lý lương</h3>
+                    <p class="text-xs text-slate-500 mt-1">Lấy từ tab "Bán Hàng": mỗi người mua thành một khách hàng, mỗi khoản thành một đơn bán. Không đổi tồn kho.</p>
+                </div>
+                <button type="button" onclick="closeLuongImport()" aria-label="Đóng" class="w-8 h-8 shrink-0 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="luong-fetch-btn" onclick="luongFetch()" class="flex-1 min-w-[10rem] bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-3 py-2.5 rounded-lg flex items-center justify-center gap-2"><i class="fa-solid fa-cloud-arrow-down"></i> Lấy từ Firebase của file Lương</button>
+                <button type="button" onclick="document.getElementById('luong-file-input').click()" class="flex-1 min-w-[10rem] bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium px-3 py-2.5 rounded-lg flex items-center justify-center gap-2"><i class="fa-solid fa-file-arrow-up"></i> Chọn file sao lưu (.json)</button>
+                <input type="file" id="luong-file-input" accept=".json,application/json" class="hidden" onchange="luongFile(event)">
+            </div>
+            <div id="luong-preview" class="text-sm text-slate-600"></div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeLuongImport()" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Đóng</button>
+                <button type="button" id="luong-commit-btn" onclick="luongCommit()" disabled class="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium">Nhập vào hệ thống</button>
+            </div>
+        </div>
+    </div>
+
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-sm overflow-hidden p-6 space-y-4 text-center">
             <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto text-xl">
@@ -895,10 +1191,25 @@
                 if (typeof window.updateDashboard === 'function') window.updateDashboard();
                 if (typeof window.renderProducts === 'function') window.renderProducts();
                 if (typeof window.renderPosProducts === 'function') window.renderPosProducts();
+                if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
+            });
+            listen('kho_hang/customers', (snap) => {
+                const data = snap.val();
+                window.customers = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+                if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
+            });
+            listen('kho_hang/taxConfig', (snap) => {
+                const d = snap.val();
+                if (d) {
+                    window.taxConfig = { configured: !!d.configured, rate: Number(d.rate), ids: Array.isArray(d.ids) ? d.ids.filter(Boolean) : Object.values(d.ids || {}) };
+                    try { localStorage.setItem('app_tax_cfg', JSON.stringify(window.taxConfig)); } catch (e) {}
+                }
+                if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
             });
             listen('kho_hang/history', (snap) => {
                 const data = snap.val();
                 window.historyData = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+                if (typeof window.refreshCustomerViews === 'function') setTimeout(window.refreshCustomerViews, 0);
                 if (typeof window.updateDashboard === 'function') window.updateDashboard();
                 if (!document.getElementById('tab-import-history').classList.contains('hidden')) window.renderImportHistory();
                 if (!document.getElementById('tab-export-history').classList.contains('hidden')) window.renderExportHistory();
@@ -910,6 +1221,8 @@
                 localStorage.setItem('app_products', JSON.stringify(window.products));
                 localStorage.setItem('app_categories', JSON.stringify(window.categories));
                 localStorage.setItem('app_history', JSON.stringify(window.historyData));
+                localStorage.setItem('app_customers', JSON.stringify(window.customers || []));
+                localStorage.setItem('app_tax_cfg', JSON.stringify(window.taxConfig || null));
             } catch (e) { console.error('localStorage:', e); }
 
             if (!window.cloudConnected && typeof window.showToast === 'function') {
@@ -920,7 +1233,10 @@
                 await update(ref(database, 'kho_hang'), {
                     products: clean(window.products),
                     categories: clean(window.categories),
-                    history: clean(window.historyData)
+                    history: clean(window.historyData),
+                    customers: clean(window.customers),
+                    qtyByCustomerDate: JSON.parse(JSON.stringify((window.buildCustomerQtyIndex && window.buildCustomerQtyIndex()) || {})),
+                    ...(window.taxConfig ? { taxConfig: JSON.parse(JSON.stringify(window.taxConfig)) } : {})
                 });
                 return true;
             } catch (err) {
@@ -941,6 +1257,7 @@
             { id: '3', code: 'SP003', name: 'Tai nghe AirPods Pro 2', category: 'Phụ kiện', importPrice: 4500000, sellPrice: 5890000, stock: 25, minStock: 8 }
         ];
         window.historyData = JSON.parse(localStorage.getItem('app_history')) || [];
+        window.customers = JSON.parse(localStorage.getItem('app_customers')) || [];
 
         let cart = [];
         let importCart = [];
@@ -1022,7 +1339,9 @@
                 'import': 'Nhập kho Sản phẩm',
                 'export': 'Bán hàng / Xuất kho (POS)',
                 'import-history': 'Lịch sử Nhập kho',
-                'export-history': 'Lịch sử Xuất kho'
+                'export-history': 'Lịch sử Xuất kho',
+                'customers': 'Quản lý Khách hàng',
+                'customer-revenue': 'Doanh thu theo Khách hàng'
             };
             document.getElementById('page-title').innerText = titles[tabId] || 'Quản lý';
 
@@ -1036,6 +1355,8 @@
             if (tabId === 'import-history') renderImportHistory();
             if (tabId === 'export-history') renderExportHistory();
             if (tabId === 'dashboard') updateDashboard();
+            if (tabId === 'customers') renderCustomers();
+            if (tabId === 'customer-revenue') renderCustomerRevenue();
             closeSidebar(); updateBottomNav(tabId); updateMobileCartBar();
             const mainEl = document.getElementById('main-scroll'); if (mainEl) mainEl.scrollTop = 0;
         }
@@ -1195,6 +1516,8 @@
                     return qD === qNow && d.getFullYear() === now.getFullYear();
                 } else if (cardFilter === 'year') {
                     return d.getFullYear() === now.getFullYear();
+                } else if (cardFilter === 'day' || cardFilter === 'range' || cardFilter === 'pmonth' || cardFilter === 'pyear') {
+                    return inRevenueDateRange(d, cardFilter);
                 }
                 return true;
             });
@@ -1775,6 +2098,19 @@
                 return;
             }
 
+            // Ngày bán: lấy theo ô "Ngày bán" (giữ giờ hiện tại), không cho chọn ngày tương lai
+            let orderTs = Date.now();
+            const dEl = document.getElementById('order-date');
+            if (dEl && dEl.value) {
+                const [yy, mm, dd] = dEl.value.split('-').map(Number), now = new Date();
+                const chosen = new Date(yy, (mm || 1) - 1, dd || 1, now.getHours(), now.getMinutes(), now.getSeconds());
+                if (isNaN(chosen.getTime())) { showToast('Ngày bán không hợp lệ!', 'error'); return; }
+                if (chosen.getTime() > Date.now()) { showToast('Ngày bán không được ở tương lai!', 'error'); return; }
+                orderTs = chosen.getTime();
+            }
+            const orderD = new Date(orderTs);
+            const dateKey = orderD.getFullYear() + '-' + String(orderD.getMonth() + 1).padStart(2, '0') + '-' + String(orderD.getDate()).padStart(2, '0');
+
             let total = 0;
             const lines = cart.map(item => {
                 const p = window.products.find(prod => String(prod.id) === String(item.id));
@@ -1787,10 +2123,12 @@
 
             currentInvoiceOrder = { 
                 id: generateTransactionId('HD'), 
-                timestamp: Date.now(),
-                date: new Date().toLocaleString('vi-VN'), 
+                timestamp: orderTs,
+                date: orderD.toLocaleString('vi-VN'), 
+                dateKey: dateKey,
+                totalQty: lines.reduce((sq, l) => sq + (Number(l.qty) || 0), 0),
                 type: 'EXPORT', 
-                partner: document.getElementById('customer-name').value.trim() || 'Khách lẻ', 
+                partner: getSelectedCustomerName(), ...(getSelectedCustomerId() ? { customerId: getSelectedCustomerId() } : {}), 
                 items: lines, 
                 total: total 
             };
@@ -1965,7 +2303,7 @@
             document.getElementById('sidebar-backdrop')?.classList.add('hidden');
         }
         function updateBottomNav(tabId) {
-            const mainTabs = ['dashboard', 'products', 'export', 'import'];
+            const mainTabs = ['customer-revenue', 'products', 'export', 'import'];
             document.querySelectorAll('#bottom-nav [data-tab]').forEach(b => {
                 const on = b.dataset.tab === tabId;
                 b.classList.toggle('text-blue-600', on);
@@ -2665,7 +3003,7 @@
         function renderTopSellers() {
             const el = document.getElementById('top-sellers'); if (!el) return;
             const since = Date.now() - Number(document.getElementById('top-range')?.value || 30) * 864e5, m = {};
-            window.historyData.filter(h => h.type === 'EXPORT').forEach(o => {
+            window.historyData.filter(h => h.type === 'EXPORT' && !h.imported).forEach(o => {
                 const t = o.timestamp || parseDateString(o.date).getTime();
                 if (!(t >= since)) return;
                 (o.items || []).forEach(i => { const r = m[i.name] || (m[i.name] = { name: i.name, qty: 0, rev: 0 }); r.qty += +i.qty || 0; r.rev += (+i.qty || 0) * (+i.price || 0); });
@@ -2687,7 +3025,7 @@
         function openBackupModal() { refreshBackupInfo(); document.getElementById('backup-modal').classList.remove('hidden'); }
         function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
         function exportBackup() {
-            const d = { version: 1, exportedAt: new Date().toISOString(), products: window.products, categories: window.categories, history: window.historyData };
+            const d = { version: 1, exportedAt: new Date().toISOString(), products: window.products, categories: window.categories, history: window.historyData, customers: window.customers || [] };
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
             a.download = 'sao_luu_kho_' + new Date().toISOString().slice(0, 10) + '.json';
@@ -2702,7 +3040,8 @@
                 let d; try { d = JSON.parse(r.result); if (![d.products, d.categories, d.history].every(Array.isArray)) throw 0; } catch (e) { showToast('File sao lưu không hợp lệ!', 'error'); return; }
                 showConfirmModal(`Khôi phục ${d.products.length} sản phẩm và ${d.history.length} giao dịch? Dữ liệu hiện tại sẽ bị thay thế.`, () => {
                     window.products = d.products; window.categories = d.categories; window.historyData = d.history;
-                    saveData(); updateCategoryDropdowns(); renderProducts(); closeBackupModal(); showToast('Đã khôi phục dữ liệu!');
+                    if (Array.isArray(d.customers)) window.customers = d.customers;
+                    saveData(); updateCategoryDropdowns(); renderProducts(); refreshCustomerViews(); closeBackupModal(); showToast('Đã khôi phục dữ liệu!');
                 }, 'Khôi phục');
             };
             r.readAsText(f);
@@ -2858,5 +3197,875 @@
   }
 })();
 </script>
+
+<script>
+/* ===== Khách hàng & doanh thu theo khách hàng ===== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const list = () => window.customers || (window.customers = []);
+  const exportsOf = () => window.historyData.filter(h => h.type === 'EXPORT');
+  const orderDate = o => o.timestamp ? new Date(o.timestamp) : parseDateString(o.date);
+  const orderYear = o => { const d = orderDate(o); return isNaN(d) ? null : d.getFullYear(); };
+  const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const byName = (a, b) => a.name.localeCompare(b.name, 'vi');
+
+  // Gắn đơn hàng với khách: ưu tiên customerId, sau đó khớp theo tên
+  function customerKeyOf(o) {
+    const cs = list();
+    if (o.customerId) { const c = cs.find(x => x.id === o.customerId); if (c) return { key: c.id, name: c.name, saved: true }; }
+    const nm = String(o.partner || '').trim();
+    const c = cs.find(x => x.name.trim().toLowerCase() === nm.toLowerCase());
+    if (c) return { key: c.id, name: c.name, saved: true };
+    return { key: 'n:' + (nm || 'Khách lẻ').toLowerCase(), name: nm || 'Khách lẻ', saved: false };
+  }
+
+  /* ---------- Tổng doanh thu theo ngày (tổng quan) ---------- */
+  window.onRevenueFilterChange = function () {
+    const v = $('revenue-card-filter').value;
+    const map = { day: ['revenue-date-from'], range: ['revenue-date-from', 'revenue-date-sep', 'revenue-date-to'], pmonth: ['revenue-month'], pyear: ['revenue-year'] };
+    const show = map[v] || [];
+    ['revenue-date-from', 'revenue-date-sep', 'revenue-date-to', 'revenue-month', 'revenue-year'].forEach(id => $(id).classList.toggle('hidden', !show.includes(id)));
+    $('revenue-date-box').classList.toggle('hidden', !show.length);
+    if (!$('revenue-date-from').value) $('revenue-date-from').value = todayStr();
+    if (!$('revenue-date-to').value) $('revenue-date-to').value = $('revenue-date-from').value;
+    if (!$('revenue-month').value) $('revenue-month').value = todayStr().slice(0, 7);
+    if (!$('revenue-year').value) $('revenue-year').value = new Date().getFullYear();
+    updateDashboard();
+  };
+  window.inRevenueDateRange = function (d, mode) {
+    if (mode === 'pmonth') {
+      const m = $('revenue-month').value; if (!m) return false;
+      const [y, mo] = m.split('-').map(Number);
+      return d.getFullYear() === y && d.getMonth() === mo - 1;
+    }
+    if (mode === 'pyear') {
+      const y = parseInt($('revenue-year').value, 10) || new Date().getFullYear();
+      return d.getFullYear() === y;
+    }
+    let a = $('revenue-date-from').value, b = mode === 'range' ? $('revenue-date-to').value : a;
+    if (!a && !b) return d.toDateString() === new Date().toDateString();
+    a = a || b; b = b || a;
+    let s = new Date(a + 'T00:00:00'), e = new Date(b + 'T23:59:59.999');
+    if (s > e) { const t = s; s = new Date(b + 'T00:00:00'); e = new Date(a + 'T23:59:59.999'); }
+    return d >= s && d <= e;
+  };
+
+  /* ---------- Chọn khách trong đơn mới ---------- */
+  window.getSelectedCustomerId = () => ($('customer-name') && $('customer-name').value) || '';
+  window.getSelectedCustomerName = function () {
+    const c = list().find(x => x.id === getSelectedCustomerId());
+    return c ? c.name : 'Khách lẻ';
+  };
+  function updateCustomerSelect() {
+    const sel = $('customer-name'); if (!sel) return;
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Khách lẻ</option>' + list().slice().sort(byName)
+      .map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.phone ? ' - ' + esc(c.phone) : ''}</option>`).join('');
+    if (list().some(c => c.id === cur)) sel.value = cur;
+    if (window.syncCustomerPicker) syncCustomerPicker();
+  }
+  window.quickAddCustomer = function () {
+    switchTab('customers');
+    setTimeout(() => { const i = $('customer-f-name'); if (i) i.focus(); }, 50);
+  };
+  const _processExport = processExport;
+  processExport = function () {
+    const before = window.historyData.length;
+    const selEl = $('customer-name'), pend = window.getPendingCustomerName ? cleanNameStr(window.getPendingCustomerName()) : '';
+    let created = null;
+    if (pend && selEl && !selEl.value) {
+      const ex = list().find(c => c.name.trim().toLowerCase() === pend.toLowerCase());
+      if (ex) { updateCustomerSelect(); selEl.value = ex.id; }
+      else {
+        created = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: nextCode(), name: pend, phone: '', address: '', note: '', createdAt: Date.now() };
+        list().push(created); updateCustomerSelect(); selEl.value = created.id;
+      }
+    }
+    _processExport();
+    if (window.historyData.length > before) {
+      if (selEl) selEl.value = '';
+      if (window.setPendingCustomerName) setPendingCustomerName('');
+      if (window.syncCustomerPicker) syncCustomerPicker();
+      if (window.resetOrderDate) resetOrderDate();
+      if (created) { refreshCustomerViews(); showToast('Đã tự thêm khách hàng mới: ' + created.name); }
+    } else if (created) { // thanh toán thất bại: hoàn tác việc thêm khách
+      window.customers = list().filter(c => c.id !== created.id);
+      updateCustomerSelect(); if (selEl) selEl.value = '';
+      if (window.syncCustomerPicker) syncCustomerPicker();
+    }
+  };
+  const cleanNameStr = t => String(t || '').trim().replace(/\s+/g, ' ');
+
+  /* ---------- CRUD khách hàng ---------- */
+  function nextCode() {
+    const max = list().reduce((m, c) => Math.max(m, parseInt(String(c.code || '').replace(/\D/g, '')) || 0), 0);
+    return 'KH' + String(max + 1).padStart(3, '0');
+  }
+  window.resetCustomerForm = function () {
+    $('customer-form').reset(); $('customer-edit-id').value = '';
+    $('customer-form-title').innerText = 'Thêm Khách Hàng';
+    $('customer-submit-btn').querySelector('span').innerText = 'Thêm khách hàng';
+    $('customer-submit-btn').querySelector('i').className = 'fa-solid fa-plus';
+    $('customer-cancel-btn').classList.add('hidden');
+  };
+  window.saveCustomer = function (e) {
+    e.preventDefault();
+    const id = $('customer-edit-id').value;
+    const name = $('customer-f-name').value.trim().replace(/\s+/g, ' ');
+    const phone = $('customer-f-phone').value.trim();
+    const address = $('customer-f-address').value.trim();
+    const note = $('customer-f-note').value.trim();
+    if (!name) { showToast('Vui lòng nhập tên khách hàng!', 'error'); return; }
+    if (name.toLowerCase() === 'khách lẻ') { showToast('"Khách lẻ" là lựa chọn mặc định, hãy đặt tên khác.', 'error'); return; }
+    if (list().some(c => c.id !== id && c.name.trim().toLowerCase() === name.toLowerCase())) { showToast('Tên khách hàng đã tồn tại!', 'error'); return; }
+    if (id) {
+      const c = list().find(x => x.id === id); if (!c) return;
+      const oldName = c.name;
+      Object.assign(c, { name, phone, address, note });
+      // đồng bộ tên trong các đơn cũ của khách này
+      window.historyData.forEach(o => {
+        if (o.type !== 'EXPORT') return;
+        if (o.customerId === id || (!o.customerId && String(o.partner || '').trim().toLowerCase() === oldName.trim().toLowerCase())) { o.customerId = id; o.partner = name; }
+      });
+      showToast('Đã cập nhật khách hàng!');
+    } else {
+      list().push({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code: nextCode(), name, phone, address, note, createdAt: Date.now() });
+      showToast('Thêm khách hàng thành công!');
+    }
+    resetCustomerForm(); saveData(); refreshCustomerViews();
+  };
+  window.editCustomer = function (id) {
+    const c = list().find(x => x.id === id); if (!c) return;
+    $('customer-edit-id').value = c.id;
+    $('customer-f-name').value = c.name; $('customer-f-phone').value = c.phone || '';
+    $('customer-f-address').value = c.address || ''; $('customer-f-note').value = c.note || '';
+    $('customer-form-title').innerText = 'Sửa Khách Hàng';
+    $('customer-submit-btn').querySelector('span').innerText = 'Lưu thay đổi';
+    $('customer-submit-btn').querySelector('i').className = 'fa-solid fa-floppy-disk';
+    $('customer-cancel-btn').classList.remove('hidden');
+    $('customer-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => $('customer-f-name').focus(), 150);
+  };
+  window.deleteCustomer = function (id) {
+    const c = list().find(x => x.id === id); if (!c) return;
+    showConfirmModal(`Xóa khách hàng "${c.name}"? Các đơn đã bán vẫn được giữ nguyên trong lịch sử.`, () => {
+      window.customers = list().filter(x => x.id !== id);
+      if ($('customer-edit-id').value === id) resetCustomerForm();
+      saveData(); refreshCustomerViews(); showToast('Đã xóa khách hàng!');
+    });
+  };
+  window.viewCustomerOrders = function (id) {
+    const c = list().find(x => x.id === id); if (!c) return;
+    switchTab('export-history');
+    const inp = document.querySelector('#tab-export-history input[type=search]');
+    if (inp) { inp.value = c.name; filterRows('export-history-table-body', c.name); }
+  };
+
+  window.renderCustomers = function () {
+    const tbody = $('customers-table-body'); if (!tbody) return;
+    const q = ($('customer-search').value || '').trim().toLowerCase();
+    const stats = {};
+    exportsOf().forEach(o => {
+      const k = customerKeyOf(o); if (!k.saved) return;
+      const s = stats[k.key] || (stats[k.key] = { n: 0, total: 0 }); if (!o.adjust) s.n++; s.total += Number(o.total) || 0;
+    });
+    const all = list().slice().sort(byName);
+    const rows = all.filter(c => !q || [c.name, c.phone, c.address, c.code, c.note].some(v => String(v || '').toLowerCase().includes(q)));
+    $('customer-count-badge').innerText = q ? `${rows.length}/${all.length} khách` : `${all.length} khách`;
+    tbody.innerHTML = rows.length === 0
+      ? `<tr><td colspan="7" class="text-center py-8 text-slate-400">${all.length ? 'Không tìm thấy khách hàng' : 'Chưa có khách hàng nào. Hãy thêm khách hàng đầu tiên!'}</td></tr>`
+      : rows.map((c, i) => {
+        const s = stats[c.id] || { n: 0, total: 0 };
+        return `<tr class="hover:bg-slate-50">
+          <td data-label="STT" class="px-4 py-3 text-center font-semibold text-slate-500">${i + 1}</td>
+          <td data-label="Mã" class="px-4 py-3 font-mono text-xs text-slate-500">${esc(c.code || '')}</td>
+          <td data-label="Khách hàng" class="px-4 py-3"><div class="font-bold text-slate-900">${esc(c.name)}</div>${c.note ? `<div class="text-[11px] text-slate-400">${esc(c.note)}</div>` : ''}</td>
+          <td data-label="Liên hệ" class="px-4 py-3 text-xs">${c.phone ? `<div><i class="fa-solid fa-phone text-slate-400 mr-1"></i>${esc(c.phone)}</div>` : ''}${c.address ? `<div class="text-slate-500">${esc(c.address)}</div>` : ''}${!c.phone && !c.address ? '<span class="text-slate-300">—</span>' : ''}</td>
+          <td data-label="Số đơn" class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-xs bg-blue-100 text-blue-700 rounded-full font-bold">${s.n}</span></td>
+          <td data-label="Tổng mua" class="px-4 py-3 text-right font-bold text-blue-600 whitespace-nowrap">${formatVND(s.total)}<button onclick="editCustomerTotal('${c.id}')" title="Sửa tổng mua" aria-label="Sửa tổng mua" class="ml-1.5 text-slate-400 hover:text-blue-600"><i class="fa-solid fa-pen text-[11px]"></i></button></td>
+          <td data-label="Thao tác" class="px-4 py-3 text-center whitespace-nowrap">
+            <button onclick="viewCustomerOrders('${c.id}')" title="Xem đơn hàng" class="px-2.5 py-1 bg-slate-50 text-slate-600 rounded text-xs border border-slate-200"><i class="fa-solid fa-receipt"></i></button>
+            <button onclick="editCustomer('${c.id}')" class="px-3 py-1 bg-blue-50 text-blue-600 rounded text-xs border border-blue-200">Sửa</button>
+            <button onclick="deleteCustomer('${c.id}')" class="px-3 py-1 bg-rose-50 text-rose-600 rounded text-xs border border-rose-200">Xóa</button>
+          </td></tr>`;
+      }).join('');
+  };
+
+  /* ---------- Doanh thu theo khách hàng (giao diện mới) ---------- */
+  const CR = window.crState = window.crState || { tab: 'filter', mode: 'day', month: new Date().getMonth(), day: todayStr(), open: new Set() };
+  const pad2 = n => String(n).padStart(2, '0');
+  const compact = v => v >= 1e9 ? (v / 1e9).toFixed(2).replace('.', ',') + ' tỷ' : v >= 1e6 ? Math.round(v / 1e6) + ' tr' : v >= 1e3 ? Math.round(v / 1e3) + ' k' : (v ? String(Math.round(v)) : '');
+  const pctText = v => v.toFixed(1).replace('.', ',') + '%';
+  const fmtDay = d => pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+  const parseDay = s => { const p = String(s || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : new Date(); };
+  const orderQty = o => (o.items || []).reduce((s, i) => { const id = String(i.id); return s + (id === 'IMPORT' || id === 'ADJUST' ? 0 : (Number(i.qty) || 0)); }, 0);
+  const isQtyAdj = o => String(o.id || '').startsWith('ADJQ-');
+
+  // Chỉ mục: khách hàng → ngày (YYYY-MM-DD) → tổng số lượng, lưu lên Firebase ở kho_hang/qtyByCustomerDate
+  window.buildCustomerQtyIndex = function () {
+    const safe = t => String(t || '').replace(/[.$#\[\]\/]/g, '_').slice(0, 120) || '_';
+    const out = {};
+    exportsOf().forEach(o => {
+      const q = orderQty(o); if (!q) return;
+      const d = orderDate(o); if (isNaN(d)) return;
+      const k = customerKeyOf(o), key = safe(k.key);
+      const day = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      const e = out[key] || (out[key] = { name: k.name, total: 0, days: {} });
+      e.days[day] = (e.days[day] || 0) + q; e.total += q;
+    });
+    return out;
+  };
+  window.resetOrderDate = function () { const el = $('order-date'); if (el) { const t = todayStr(); el.value = t; el.max = t; } };
+
+  /* ---------- Thêm doanh thu theo năm (khách cụ thể hoặc "Khách hàng <năm>") ---------- */
+  const craName = y => 'Khách hàng ' + y;
+  const craSum = (y, cid) => {
+    const gk = 'n:' + craName(y).toLowerCase();
+    return exportsOf().reduce((sum, o) => {
+      if (orderYear(o) !== y) return sum;
+      if (cid === '*') return sum + (Number(o.total) || 0);
+      const k = customerKeyOf(o).key;
+      return (cid ? k === cid : k === gk) ? sum + (Number(o.total) || 0) : sum;
+    }, 0);
+  };
+  window.craUpdate = function () {
+    const y = +$('cra-year').value, cid = $('cra-cust').value, add = digitsOnly($('cra-input').value);
+    $('cra-cust').options[0].text = craName(y) + ' (gộp)';
+    $('cra-cust-prev').innerText = formatVND(craSum(y, cid));
+    const tot = craSum(y, '*');
+    $('cra-year-prev').innerText = formatVND(tot);
+    $('cra-year-next').innerText = formatVND(tot + add);
+  };
+  window.openRevenueAdd = function () {
+    const now = new Date().getFullYear(), ys = new Set();
+    for (let y = now; y >= 2020; y--) ys.add(y);
+    exportsOf().forEach(o => { const y = orderYear(o); if (y) ys.add(y); });
+    $('cra-year').innerHTML = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+    $('cra-year').value = '2024';
+    $('cra-cust').innerHTML = '<option value=""></option>' + list().slice().sort(byName).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    $('cra-input').value = (18095710000).toLocaleString('vi-VN');
+    craUpdate();
+    $('revenue-add-modal').classList.remove('hidden');
+    setTimeout(() => $('cra-input').focus(), 50);
+  };
+  window.closeRevenueAdd = function () { $('revenue-add-modal').classList.add('hidden'); };
+  window.saveRevenueAdd = function () {
+    const y = +$('cra-year').value, cid = $('cra-cust').value, amt = digitsOnly($('cra-input').value);
+    if (!amt) { showToast('Nhập số tiền cần thêm!', 'error'); return; }
+    const cust = cid ? list().find(c => c.id === cid) : null;
+    if (cid && !cust) { showToast('Không tìm thấy khách hàng!', 'error'); return; }
+    const name = cust ? cust.name : craName(y), aid = cust ? 'ADJ-' + cust.id + '-' + y : 'ADJ-GOP-' + y;
+    let o = window.historyData.find(h => h.id === aid);
+    if (o) o.total = (Number(o.total) || 0) + amt;
+    else {
+      const ts = new Date(y, 0, 1, 12, 0, 0).getTime();
+      o = { id: aid, timestamp: ts, date: new Date(ts).toLocaleString('vi-VN'), type: 'EXPORT', partner: name, ...(cust ? { customerId: cust.id } : {}),
+            items: [], total: amt, imported: true, adjust: true, source: 'adjust' };
+      window.historyData.unshift(o);
+    }
+    o.items = [{ id: 'ADJUST', name: 'Điều chỉnh tổng mua', qty: 1, price: o.total, cost: o.total }];
+    saveData(); renderCustomerRevenue(); closeRevenueAdd();
+    showToast('Đã thêm ' + formatVND(amt) + ' vào doanh thu ' + y + ' của ' + name + '.');
+  };
+
+  /* ---------- Sửa tổng số lượng hàng theo năm (ghi thẳng lên Firebase qua saveData) ---------- */
+  const digitsOnly = v => Number(String(v || '').replace(/\D/g, '')) || 0;
+  const qtyOfYear = y => exportsOf().reduce((sum, o) => orderYear(o) === y ? sum + orderQty(o) : sum, 0);
+  window.qtyDiffUpdate = qtyDiffUpdate;
+  function qtyDiffUpdate() {
+    const el = $('cqa-diff'); if (!el) return;
+    const d = digitsOnly($('cqa-input').value) - qtyOfYear(+$('cqa-year').value);
+    el.className = 'text-xs font-semibold ' + (d > 0 ? 'text-emerald-600' : d < 0 ? 'text-rose-600' : 'text-slate-400');
+    el.innerText = d === 0 ? 'Không thay đổi' : 'Chênh lệch: ' + (d > 0 ? '+' : '−') + Math.abs(d).toLocaleString('vi-VN');
+  }
+  window.openQtyAdjust = function () {
+    const now = new Date().getFullYear(), ys = new Set([now]);
+    exportsOf().forEach(o => { const y = orderYear(o); if (y) ys.add(y); });
+    $('cqa-year').innerHTML = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+    const cy = +($('cr-year') && $('cr-year').value) || now;
+    $('cqa-year').value = String(ys.has(cy) ? cy : now);
+    qtyYearChange();
+    $('qty-adjust-modal').classList.remove('hidden');
+    setTimeout(() => { $('cqa-input').focus(); $('cqa-input').select(); }, 50);
+  };
+  window.qtyYearChange = function () {
+    const cur = qtyOfYear(+$('cqa-year').value);
+    $('cqa-current').innerText = cur.toLocaleString('vi-VN');
+    $('cqa-input').value = cur.toLocaleString('vi-VN');
+    qtyDiffUpdate();
+  };
+  window.closeQtyAdjust = function () { $('qty-adjust-modal').classList.add('hidden'); };
+  window.saveQtyAdjust = function () {
+    const y = +$('cqa-year').value, diff = digitsOnly($('cqa-input').value) - qtyOfYear(y);
+    if (diff === 0) { closeQtyAdjust(); showToast('Tổng số lượng không thay đổi.'); return; }
+    const aid = 'ADJQ-' + y;
+    let o = window.historyData.find(h => h.id === aid);
+    if (o) { const it = (o.items && o.items[0]) || (o.items = [{ id: 'ADJQTY', name: 'Điều chỉnh tổng số lượng', qty: 0, price: 0, cost: 0 }])[0]; it.qty = (Number(it.qty) || 0) + diff; }
+    else {
+      const ts = new Date(y, 0, 1, 12, 0, 0).getTime();
+      o = { id: aid, timestamp: ts, date: new Date(ts).toLocaleString('vi-VN'), type: 'EXPORT', partner: 'Điều chỉnh số lượng',
+            items: [{ id: 'ADJQTY', name: 'Điều chỉnh tổng số lượng', qty: diff, price: 0, cost: 0 }], total: 0, imported: true, adjust: true, source: 'adjust-qty' };
+      window.historyData.unshift(o);
+    }
+    o.totalQty = o.items[0].qty;
+    if (o.totalQty === 0) window.historyData = window.historyData.filter(h => h !== o);
+    saveData(); renderCustomerRevenue(); closeQtyAdjust();
+    showToast('Đã cập nhật tổng số lượng hàng năm ' + y + '.');
+  };
+
+  function crYears(onlyData) {
+    const ys = new Set();
+    exportsOf().forEach(o => { const y = orderYear(o); if (y) ys.add(y); });
+    if (!onlyData || !ys.size) {
+      const cy = new Date().getFullYear(); ys.add(cy);
+      for (let y = Math.min(...ys); y <= cy; y++) ys.add(y);
+    }
+    return [...ys].sort((a, b) => b - a);
+  }
+  function crFillYears() {
+    const sel = $('cr-year'), onlyData = $('cr-only-data').checked, cy = new Date().getFullYear();
+    const ys = new Set(crYears(onlyData)); ys.add(cy);
+    let cur = sel.value ? +sel.value : cy;
+    if (CR.mode === 'day') cur = parseDay(CR.day).getFullYear();
+    ys.add(cur);
+    const years = [...ys].sort((a, b) => b - a);
+    sel.innerHTML = years.map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+    sel.value = String(cur);
+    return years;
+  }
+  function crPeriod(Y) {
+    if (CR.mode === 'year') return { from: new Date(Y, 0, 1), to: new Date(Y + 1, 0, 1), pFrom: new Date(Y - 1, 0, 1), pTo: new Date(Y, 0, 1), label: 'năm ' + Y, short: String(Y), pLabel: 'năm ' + (Y - 1) };
+    if (CR.mode === 'month') {
+      const M = CR.month;
+      return { from: new Date(Y, M, 1), to: new Date(Y, M + 1, 1), pFrom: new Date(Y, M - 1, 1), pTo: new Date(Y, M, 1), label: `tháng ${M + 1}/${Y}`, short: `${M + 1}/${Y}`, pLabel: `tháng ${M === 0 ? 12 : M}/${M === 0 ? Y - 1 : Y}` };
+    }
+    const d = parseDay(CR.day), nx = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), pv = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    return { from: d, to: nx, pFrom: pv, pTo: d, label: 'ngày ' + fmtDay(d), short: fmtDay(d), pLabel: 'ngày ' + fmtDay(pv) };
+  }
+  const inRange = (d, a, b) => d >= a && d < b;
+
+  window.crSetTab = function (t) { CR.tab = t; renderCustomerRevenue(); };
+  window.crSetMode = function (m) { CR.mode = m; renderCustomerRevenue(); };
+  window.crYearChange = function () {
+    if (CR.mode === 'day') { const d = parseDay(CR.day); CR.day = $('cr-year').value + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    renderCustomerRevenue();
+  };
+  window.crMonthChange = function () { CR.month = +$('cr-month').value; renderCustomerRevenue(); };
+  window.crDayChange = function () { if ($('cr-day').value) { CR.day = $('cr-day').value; const y = parseDay(CR.day).getFullYear(); if ([...$('cr-year').options].some(o => +o.value === y)) $('cr-year').value = String(y); } renderCustomerRevenue(); };
+  window.crToggle = function (i) { const r = (window.__crRows || [])[i]; if (!r) return; CR.open.has(r.key) ? CR.open.delete(r.key) : CR.open.add(r.key); renderCustomerRevenue(); };
+  window.crStep = function (dir) {
+    const sel = $('cr-year'), Y = +sel.value;
+    if (CR.mode === 'day') {
+      const d = parseDay(CR.day); d.setDate(d.getDate() + dir);
+      CR.day = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      const y = d.getFullYear(); if ([...sel.options].some(o => +o.value === y)) sel.value = String(y);
+    } else if (CR.mode === 'month') {
+      let m = CR.month + dir, y = Y;
+      if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+      if (![...sel.options].some(o => +o.value === y)) return;
+      CR.month = m; sel.value = String(y);
+    } else {
+      const ys = [...sel.options].map(o => +o.value).sort((a, b) => a - b), i = ys.indexOf(Y) + dir;
+      if (i < 0 || i >= ys.length) return; sel.value = String(ys[i]);
+    }
+    renderCustomerRevenue();
+  };
+
+  window.crExportCSV = function () {
+    const rows = window.__crRows || [];
+    const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const head = ['Hạng', 'Khách hàng', 'Số khoản', 'Số lượng', 'Doanh thu', 'Lãi gộp', 'Tỷ trọng (%)'];
+    const lines = [head.map(q).join(',')].concat(rows.map((r, i) => [i + 1, q(r.name), r.n, r.qty, Math.round(r.rev), Math.round(r.profit), r.pct.toFixed(1)].join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'doanh-thu-khach-hang-' + (window.__crLabel || '').replace(/[^\w-]+/g, '-') + '.csv';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  window.renderCustomerRevenue = function () {
+    if (!$('cr-year')) return;
+    const years = crFillYears();
+    const Y = +$('cr-year').value;
+    const P = crPeriod(Y);
+    window.__crLabel = P.short;
+    const q = ($('cr-search').value || '').trim().toLowerCase();
+    const orders = exportsOf();
+
+    // trạng thái nút / ô nhập
+    const act = 'bg-blue-600 text-white border-blue-600', off = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+    document.querySelectorAll('.cr-mode').forEach(b => { b.className = 'cr-mode px-3 py-1.5 rounded-md font-semibold border ' + (b.dataset.crmode === CR.mode ? act : off); });
+    ['list', 'filter'].forEach(t => {
+      $('cr-tabbtn-' + t).className = 'flex-1 py-2 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 ' + (CR.tab === t ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50');
+      $('cr-pane-' + t).classList.toggle('hidden', CR.tab !== t);
+    });
+    const ms = $('cr-month');
+    if (!ms.options.length) ms.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i}">Tháng ${i + 1}</option>`).join('');
+    ms.value = String(CR.month);
+    ms.classList.toggle('hidden', CR.mode !== 'month');
+    $('cr-day').classList.toggle('hidden', CR.mode !== 'day');
+    if (CR.mode === 'day') $('cr-day').value = CR.day;
+    $('cr-period-text').innerText = CR.mode === 'day' ? '' : (CR.mode === 'month' ? 'năm ' + Y : 'năm ' + Y);
+    $('cr-prev').disabled = $('cr-next').disabled = false;
+
+    // gom theo khách (kỳ hiện tại) + kỳ trước + toàn bộ theo năm
+    const groups = {};
+    const g = k => groups[k.key] || (groups[k.key] = { key: k.key, name: k.name, saved: k.saved, n: 0, rev: 0, profit: 0, qty: 0, orders: [], byYear: {} });
+    let totalRev = 0, totalQty = 0, totalN = 0, prevRev = 0;
+    const chartFrom = CR.mode === 'year' ? new Date(Y, 0, 1) : (CR.mode === 'month' ? P.from : new Date(P.from.getFullYear(), P.from.getMonth(), 1));
+    const chartTo = CR.mode === 'year' ? new Date(Y + 1, 0, 1) : (CR.mode === 'month' ? P.to : new Date(P.from.getFullYear(), P.from.getMonth() + 1, 1));
+    const nb = CR.mode === 'year' ? 12 : Math.round((chartTo - chartFrom) / 864e5);
+    const buckets = new Array(nb).fill(0);
+    orders.forEach(o => {
+      const d = orderDate(o); if (isNaN(d)) return;
+      const t = Number(o.total) || 0, k = customerKeyOf(o), gr = g(k), y = d.getFullYear();
+      if (isQtyAdj(o)) gr.isAdj = true;
+      gr.byYear[y] = (gr.byYear[y] || 0) + t; gr.byYear.all = (gr.byYear.all || 0) + t;
+      if (inRange(d, P.pFrom, P.pTo)) prevRev += t;
+      if (inRange(d, chartFrom, chartTo)) buckets[CR.mode === 'year' ? d.getMonth() : d.getDate() - 1] += t;
+      if (inRange(d, P.from, P.to)) {
+        if (!o.adjust) { gr.n++; totalN++; }
+        const qy = orderQty(o);
+        gr.rev += t; gr.profit += calcOrderProfit(o).profit; gr.qty += qy; totalRev += t; totalQty += qy;
+        gr.orders.push({ d, id: o.id, t, adjust: !!o.adjust });
+      }
+    });
+    const buyers = Object.values(groups).filter(r => !r.isAdj && (r.rev !== 0 || r.n > 0));
+    const adjRows = Object.values(groups).filter(r => r.isAdj && r.qty !== 0);
+
+    // thuế
+    const tc = getTaxConfig(), taxedSet = new Set(tc.ids), factor = tc.factor;
+    let taxedGross = 0, othersGross = 0;
+    Object.values(groups).forEach(r => { if (taxedSet.has(r.key)) taxedGross += r.rev; else othersGross += r.rev; });
+    const taxedAfter = Math.round(taxedGross * factor), net = taxedAfter + othersGross;
+    const rText = String(+tc.rate.toFixed(2)).replace('.', ',');
+    const tNames = list().filter(c => taxedSet.has(c.id)).map(c => c.name);
+
+    // thẻ tổng hợp
+    const lab = CR.mode === 'year' ? 'năm ' + Y : P.label;
+    $('cr-total-buyers').innerText = buyers.length;
+    $('cr-year-label').innerText = lab; $('cr-net-label').innerText = lab; $('cr-qty-label').innerText = lab;
+    $('cr-total-revenue').innerText = formatVND(totalRev);
+    $('cr-net-revenue').innerText = formatVND(net);
+    $('cr-net-revenue').title = tNames.length ? `Thuế ${rText}% trên: ${tNames.join(' + ')}` : '';
+    $('cr-tax-note').innerText = !tNames.length ? 'Chưa chọn khách chịu thuế' : (taxedGross ? `Thuế ${rText}%: −${formatVND(taxedGross - taxedAfter)}` : `Thuế ${rText}% · ${tNames.length} khách`);
+    $('cr-total-qty').innerText = totalQty.toLocaleString('vi-VN');
+    let stockSell = 0, stockCost = 0, stockQty = 0;
+    (window.products || []).forEach(pr => { const st = Number(pr.stock) || 0; stockSell += st * (Number(pr.sellPrice) || 0); stockCost += st * (Number(pr.importPrice) || 0); stockQty += st; });
+    $('cr-stock-value').innerText = formatVND(stockSell);
+    $('cr-stock-note').innerText = stockQty.toLocaleString('vi-VN') + ' sp tồn · giá nhập ' + formatVND(stockCost);
+
+    // biểu đồ
+    $('cr-chart-title').lastElementChild.innerText = CR.mode === 'year' ? 'Doanh thu theo tháng · ' + Y : 'Doanh thu theo ngày · tháng ' + (chartFrom.getMonth() + 1) + '/' + chartFrom.getFullYear();
+    const mx = Math.max(...buckets, 0), selDay = CR.mode === 'day' ? P.from.getDate() : 0;
+    const few = nb <= 12;
+    $('cr-chart').innerHTML = `<div class="flex gap-1 md:gap-1.5 items-end" style="min-width:${few ? 0 : nb * 22}px">${buckets.map((v, i) => {
+      const h = mx && v ? Math.max(3, v / mx * 100) : 0;
+      const isSel = CR.mode === 'day' && i + 1 === selDay;
+      const lbl = CR.mode === 'year' ? 'T' + (i + 1) : String(i + 1);
+      return `<div class="flex-1 min-w-0 flex flex-col items-center" title="${esc(lbl + ': ' + formatVND(v))}">
+        <div class="w-full h-24 flex items-end justify-center">${v ? `<div class="w-full rounded-t ${isSel ? 'bg-orange-500' : 'bg-blue-600'}" style="height:${h.toFixed(1)}%"></div>` : '<div class="w-full border-t border-slate-300"></div>'}</div>
+        <div class="text-[10px] mt-1 ${v ? 'text-slate-700 font-semibold' : 'text-slate-400'}">${lbl}</div>
+        <div class="text-[9px] text-slate-400 h-3 whitespace-nowrap">${few ? (v ? compact(v) : '-') : ''}</div></div>`;
+    }).join('')}</div>`;
+
+    // so sánh kỳ trước
+    $('cr-cmp-title').innerText = 'So với ' + P.pLabel;
+    const cv = $('cr-cmp-val');
+    if (prevRev > 0) {
+      const ch = (totalRev - prevRev) / prevRev * 100, up = ch >= 0;
+      cv.innerHTML = `<span class="${up ? 'text-emerald-600' : 'text-rose-600'}">${up ? '▲' : '▼'} ${pctText(Math.abs(ch))}</span>`;
+    } else cv.innerHTML = '<span class="text-slate-400">—</span>';
+    $('cr-cmp-prev').innerText = 'Kỳ trước: ' + formatVND(prevRev);
+
+    // tỷ trọng top khách
+    const ranked = buyers.slice().sort((a, b) => b.rev - a.rev);
+    const pctOf = r => totalRev ? r.rev / totalRev * 100 : 0;
+    $('cr-share-title').innerText = 'Tỷ trọng top khách · ' + lab;
+    $('cr-share').innerHTML = ranked.length ? ranked.slice(0, 8).map(r => `<div class="flex items-center gap-2 text-[11px]"><span class="w-24 truncate text-slate-700">${esc(r.name)}</span><div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-green-600 rounded-full" style="width:${Math.max(pctOf(r), 1).toFixed(1)}%"></div></div><span class="w-11 text-right text-slate-500">${pctText(pctOf(r))}</span></div>`).join('') : '<p class="text-xs text-slate-400 py-2">Chưa có dữ liệu</p>';
+
+    // bảng chi tiết
+    const rows = ranked.concat(adjRows).filter(r => !q || r.name.toLowerCase().includes(q));
+    rows.forEach(r => r.pct = pctOf(r));
+    window.__crRows = rows;
+    $('cr-detail-title').lastElementChild.innerText = 'Chi tiết doanh thu từng khách hàng · ' + lab;
+    const khoan = rows.reduce((s, r) => s + r.n, 0);
+    $('cr-detail-count').innerText = `${rows.filter(r => !r.isAdj).length} khách · ${khoan} khoản`;
+    const dsp = r => r.qty ? Math.round(r.rev / r.qty) : 0;
+    const monthNames = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'];
+    $('cr-detail').innerHTML = rows.length === 0
+      ? `<p class="text-center py-8 text-sm text-slate-400">Chưa có doanh thu trong ${lab}</p>`
+      : rows.map((r, i) => {
+        const open = CR.open.has(r.key);
+        let more = '';
+        if (open) {
+          const sub = {}; r.orders.forEach(o => { const k = CR.mode === 'year' ? monthNames[o.d.getMonth()] : 'Ngày ' + o.d.getDate(); sub[k] = (sub[k] || 0) + o.t; });
+          const chips = Object.entries(sub).map(([k, v]) => `<span class="inline-flex gap-1 bg-white border border-slate-200 rounded px-2 py-0.5 text-[11px]"><b class="text-slate-600">${esc(k)}</b><span class="text-blue-600">${formatVND(v)}</span></span>`).join(' ');
+          const last = r.orders.slice().sort((a, b) => b.d - a.d).slice(0, 6).map(o => `<div class="flex justify-between gap-3 text-[11px] py-0.5"><span class="text-slate-500 truncate">${fmtDay(o.d)} · ${esc(String(o.id || '').slice(0, 24))}${o.adjust ? ' (điều chỉnh)' : ''}</span><span class="font-semibold text-slate-700 whitespace-nowrap">${formatVND(o.t)}</span></div>`).join('');
+          more = `<div class="px-4 py-3 bg-slate-50 border-t border-slate-100 space-y-2">
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div><div class="text-slate-500">${r.isAdj ? 'Số lượng điều chỉnh' : 'Số khoản'}</div><div class="font-bold text-slate-800">${r.isAdj ? r.qty.toLocaleString('vi-VN') : r.n}</div></div>
+              <div><div class="text-slate-500">Lãi gộp</div><div class="font-bold text-indigo-600">${formatVND(r.profit)}</div></div>
+              <div><div class="text-slate-500">TB / khoản</div><div class="font-bold text-slate-800">${r.n ? formatVND(Math.round(r.rev / r.n)) : '—'}</div></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${chips}</div>
+            <div class="border-t border-slate-200 pt-1.5">${last}</div></div>`;
+        }
+        return `<div class="border-b border-slate-100 last:border-0">
+          <div role="button" tabindex="0" onclick="crToggle(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crToggle(${i})}" class="flex items-center gap-2 px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-xs">
+            <span class="w-3 text-[9px] text-slate-400">${open ? '▾' : '▸'}</span>
+            <span class="w-5 text-slate-500">${r.isAdj ? '•' : i + 1}</span>
+            <span class="flex-1 min-w-0 font-bold text-slate-900 truncate">${esc(r.name)}${r.saved ? '' : ' <span class="ml-1 text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">chưa lưu</span>'}</span>
+            <span class="w-10 text-right text-[10px] text-orange-600">${r.isAdj ? '' : pctText(r.pct)}</span>
+            <span class="hidden sm:flex w-36 items-center justify-end gap-1.5 text-[11px] text-slate-500"><i class="fa-solid fa-box text-amber-700"></i>${r.qty.toLocaleString('vi-VN')} <span>${dsp(r).toLocaleString('vi-VN')} đ/sp</span></span>
+            <span class="font-bold text-blue-600 text-right whitespace-nowrap sm:w-36">${formatVND(r.rev)}</span>
+          </div>${more}</div>`;
+      }).join('') + `<div class="flex items-center gap-2 px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs font-bold text-slate-900">
+          <span class="flex-1">Tổng cộng</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-box text-amber-700"></i>${rows.reduce((s, r) => s + r.qty, 0).toLocaleString('vi-VN')}</span>
+          <span class="text-right whitespace-nowrap sm:w-36">${formatVND(rows.reduce((s, r) => s + r.rev, 0))}</span></div>`;
+
+    // ma trận khách × năm
+    const ycols = crYears(true).sort((a, b) => a - b);
+    const allG = Object.values(groups), netY = y => Math.round(allG.reduce((sum, r) => sum + (r.byYear[y] || 0) * (taxedSet.has(r.key) ? factor : 1), 0));
+    const match = r => !q || r.name.toLowerCase().includes(q);
+    const mrows = allG.filter(match).filter(r => r.byYear.all).sort((a, b) => (b.byYear.all || 0) - (a.byYear.all || 0));
+    const colTotals = {}; let grand = 0;
+    mrows.forEach(r => { ycols.forEach(y => colTotals[y] = (colTotals[y] || 0) + (r.byYear[y] || 0)); grand += r.byYear.all || 0; });
+    const cell = v => v ? formatVND(v) : '<span class="text-slate-300">—</span>';
+    $('cr-matrix').innerHTML = mrows.length === 0
+      ? '<p class="text-center py-8 text-sm text-slate-400">Chưa có dữ liệu bán hàng</p>'
+      : `<table class="w-full text-left text-xs text-slate-600">
+          <thead class="bg-slate-50 text-slate-700 border-b font-semibold"><tr>
+            <th class="px-4 py-2.5">Khách hàng</th>${ycols.map(y => `<th class="px-4 py-2.5 text-right">${y}</th>`).join('')}<th class="px-4 py-2.5 text-right">Tổng</th>
+          </tr></thead>
+          <tbody class="divide-y divide-slate-100">${mrows.map(r => `<tr class="hover:bg-slate-50">
+            <td class="px-4 py-2 font-semibold text-slate-900 whitespace-nowrap">${esc(r.name)}</td>
+            ${ycols.map(y => `<td class="px-4 py-2 text-right whitespace-nowrap ${Y === y ? 'bg-blue-50/60 font-semibold' : ''}">${cell(r.byYear[y])}</td>`).join('')}
+            <td class="px-4 py-2 text-right font-bold text-blue-600 whitespace-nowrap">${formatVND(r.byYear.all || 0)}</td></tr>`).join('')}
+          <tr class="bg-slate-50 font-bold text-slate-800"><td class="px-4 py-2.5">Tổng cộng</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(colTotals[y] || 0)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grand)}</td></tr>
+          <tr class="bg-emerald-50 font-bold text-emerald-700"><td class="px-4 py-2.5">Doanh thu − thuế</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(netY(y))}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(netY('all'))}</td></tr>
+          </tbody></table>`;
+  };
+
+  window.__customerKeyOf = customerKeyOf;
+  try { window.taxConfig = JSON.parse(localStorage.getItem('app_tax_cfg') || 'null'); } catch (e) { window.taxConfig = null; }
+  const foldT = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase().trim();
+  const autoTaxed = c => { const f = foldT(c.name).replace(/^(chi|anh|co|chu|ban)\s+/, ''); return f === 'diem ngoc' || f === 'hang'; };
+  window.getTaxConfig = function () {
+    const sv = window.taxConfig;
+    const rate = sv && isFinite(Number(sv.rate)) ? Number(sv.rate) : 4.4;
+    const ids = sv && sv.configured ? (sv.ids || []) : list().filter(autoTaxed).map(c => c.id);
+    return { rate, ids, factor: 1 - rate / 100 };
+  };
+  window.refreshCustomerViews = function () {
+    updateCustomerSelect();
+    const vis = id => $(id) && !$(id).classList.contains('hidden');
+    if (vis('tab-customers')) renderCustomers();
+    if (vis('tab-customer-revenue')) renderCustomerRevenue();
+  };
+
+  updateCustomerSelect();
+  resetOrderDate();
+  const rf = $('revenue-card-filter'); if (rf) rf.onchange = onRevenueFilterChange;
+})();
+</script>
+
+
+<script>
+/* ===== Nhập khách hàng & doanh thu từ file Quản lý lương (tab Bán Hàng) ===== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const SRC_URL = 'https://quanlytienluong-7d2f4-default-rtdb.asia-southeast1.firebasedatabase.app/luong/sales.json';
+  let plan = null;
+
+  const norm = n => String(n || '').trim().replace(/\s+/g, ' ');
+  const tsOf = o => o.timestamp || (parseDateString(o.date).getTime() || 0);
+  // Bỏ doanh thu "Khách lẻ" đã nhập trước đó (chỉ sửa lịch sử, không đụng tới tồn kho)
+  function purgeRetail() {
+    const before = window.historyData.length;
+    window.historyData = window.historyData.filter(h => !(h.imported && h.source === 'luong' && String(h.partner || '').trim().toLowerCase() === 'khách lẻ'));
+    return before - window.historyData.length;
+  }
+
+  function findSales(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    if (obj.sales && typeof obj.sales === 'object') return obj.sales;      // file sao lưu: {employees, sales, ...}
+    if (obj.luong && obj.luong.sales) return obj.luong.sales;
+    const vals = Object.values(obj);
+    if (vals.length && vals.every(v => v && typeof v === 'object' && 'name' in v)) return obj; // chính là nhánh sales
+    return null;
+  }
+
+  function buildPlan(sales) {
+    const cs = window.customers || [];
+    const byName = {}; cs.forEach(c => byName[norm(c.name).toLowerCase()] = c);
+    const have = new Set(window.historyData.map(h => h.id));
+    const p = { newCust: [], matched: 0, orders: [], dup: 0, zero: 0, retail: 0, byYear: {}, total: 0 };
+    const seen = new Set();
+    Object.entries(Array.isArray(sales) ? Object.assign({}, sales) : sales).forEach(([sid, e]) => {
+      if (!e || !norm(e.name)) return;
+      const name = norm(e.name), low = name.toLowerCase();
+      if (low === 'khách lẻ') { p.retail++; return; } // không nhập doanh thu Khách lẻ
+      let c = null;
+      {
+        c = byName[low];
+        if (!c) {
+          c = { id: 'cl_' + sid, name, phone: '', address: '', note: 'Nhập từ file Quản lý lương', createdAt: Number(e.createdAt) || Date.now() };
+          byName[low] = c; p.newCust.push(c); seen.add(low);
+        } else if (!seen.has(low)) { p.matched++; seen.add(low); }
+      }
+      const pays = Array.isArray(e.payments) ? e.payments.map((v, i) => [String(i), v]) : Object.entries(e.payments || {});
+      pays.forEach(([pid, x]) => {
+        if (!x) return;
+        const amount = Number(x.amount) || 0;
+        if (amount <= 0) { p.zero++; return; }
+        const id = 'LUONG-' + sid + '-' + pid;
+        if (have.has(id)) { p.dup++; return; }
+        have.add(id);
+        const ts = Number(x.createdAt) || Number(e.createdAt) || Date.now();
+        const q = Number(x.qty) > 0 ? Number(x.qty) : 1;
+        const unit = Math.round(amount / q);
+        p.orders.push({
+          id, timestamp: ts, date: new Date(ts).toLocaleString('vi-VN'), type: 'EXPORT',
+          partner: name, ...(c ? { customerId: c.id } : {}),
+          items: [{ id: 'IMPORT', name: x.note ? String(x.note) : 'Doanh thu bán hàng', qty: q, price: unit, cost: unit }],
+          total: amount, imported: true, source: 'luong'
+        });
+        const y = new Date(ts).getFullYear();
+        p.byYear[y] = (p.byYear[y] || 0) + amount; p.total += amount;
+      });
+    });
+    return p;
+  }
+
+  function showPlan(p) {
+    plan = p;
+    const years = Object.keys(p.byYear).sort();
+    $('luong-preview').innerHTML = `
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3"><div class="text-slate-500">Khách hàng mới</div><div class="text-lg font-bold text-slate-900">${p.newCust.length}</div><div class="text-slate-400">${p.matched} khách trùng tên, dùng lại</div></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3"><div class="text-slate-500">Đơn bán sẽ thêm</div><div class="text-lg font-bold text-slate-900">${p.orders.length}</div><div class="text-slate-400">${p.dup} khoản đã nhập trước đó, bỏ qua</div></div>
+      </div>
+      <div class="mt-3 text-xs"><span class="text-slate-500">Tổng doanh thu sẽ thêm:</span> <b class="text-blue-600">${formatVND(p.total)}</b></div>
+      ${years.length ? `<table class="w-full text-xs mt-2"><tbody class="divide-y divide-slate-100">${years.map(y => `<tr><td class="py-1.5 text-slate-500">Năm ${y}</td><td class="py-1.5 text-right font-semibold">${formatVND(p.byYear[y])}</td></tr>`).join('')}</tbody></table>` : ''}
+      <p class="text-[11px] text-slate-400 mt-3">Lưu ý: file Lương không có giá vốn nên lãi gộp của các đơn nhập sẽ là 0. Đơn nhập không hiện trong "Sản phẩm bán chạy".${p.zero ? ` Bỏ qua ${p.zero} khoản có số tiền 0.` : ''}${p.retail ? ` Không nhập doanh thu của "Khách lẻ" (${p.retail} mục).` : ''}</p>`;
+    $('luong-commit-btn').disabled = !(p.orders.length || p.newCust.length);
+    if (!p.orders.length && !p.newCust.length) $('luong-preview').insertAdjacentHTML('afterbegin', '<p class="text-emerald-600 font-medium mb-2">Dữ liệu đã được nhập đầy đủ, không có gì mới.</p>');
+  }
+
+  window.openLuongImport = function () {
+    plan = null; $('luong-preview').innerHTML = '<p class="text-xs text-slate-400">Chọn nguồn dữ liệu để xem trước trước khi nhập.</p>';
+    $('luong-commit-btn').disabled = true; $('luong-import-modal').classList.remove('hidden');
+  };
+  window.closeLuongImport = function () { $('luong-import-modal').classList.add('hidden'); };
+
+  window.luongFetch = async function () {
+    const btn = $('luong-fetch-btn'); btn.disabled = true;
+    $('luong-preview').innerHTML = '<p class="text-xs text-slate-400">Đang tải dữ liệu...</p>';
+    try {
+      const res = await fetch(SRC_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'Firebase của file Lương không cho đọc công khai (HTTP ' + res.status + ')' : 'HTTP ' + res.status);
+      const sales = findSales(await res.json());
+      if (!sales || !Object.keys(sales).length) throw new Error('Không có dữ liệu trong tab Bán Hàng');
+      showPlan(buildPlan(sales));
+    } catch (err) {
+      $('luong-preview').innerHTML = `<p class="text-rose-600 text-xs">Không tải được: ${esc(err.message || err)}.<br>Hãy dùng nút "Chọn file sao lưu": trong file Lương bấm "⬇ Sao lưu" rồi chọn file .json đó.</p>`;
+    } finally { btn.disabled = false; }
+  };
+  window.luongFile = function (ev) {
+    const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const sales = findSales(JSON.parse(r.result));
+        if (!sales || !Object.keys(sales).length) throw new Error('Không tìm thấy dữ liệu tab Bán Hàng trong file');
+        showPlan(buildPlan(sales));
+      } catch (err) { $('luong-preview').innerHTML = `<p class="text-rose-600 text-xs">File không hợp lệ: ${esc(err.message || err)}</p>`; }
+    };
+    r.readAsText(f);
+  };
+
+  window.luongCommit = function () {
+    if (!plan) return;
+    const cs = window.customers || (window.customers = []);
+    let max = cs.reduce((m, c) => Math.max(m, parseInt(String(c.code || '').replace(/\D/g, '')) || 0), 0);
+    plan.newCust.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).forEach(c => {
+      max++; cs.push({ ...c, code: 'KH' + String(max).padStart(3, '0') });
+    });
+    const removed = purgeRetail();
+    window.historyData = [...plan.orders, ...window.historyData].sort((a, b) => tsOf(b) - tsOf(a));
+    const msg = `Đã nhập ${plan.newCust.length} khách hàng và ${plan.orders.length} đơn (${formatVND(plan.total)}).` + (removed ? ` Đã bỏ ${removed} đơn Khách lẻ nhập trước đó.` : '');
+    plan = null;
+    saveData(); refreshCustomerViews();
+    if (!$('tab-export-history').classList.contains('hidden')) renderExportHistory();
+    closeLuongImport(); showToast(msg);
+  };
+})();
+</script>
+
+
+<script>
+/* ===== Sửa tổng mua của khách hàng + ô chọn khách có tìm kiếm ===== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const list = () => window.customers || [];
+  const digits = v => parseInt(String(v).replace(/\D/g, ''), 10) || 0;
+  const fmtN = n => new Intl.NumberFormat('vi-VN').format(n);
+  const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  let curId = null;
+
+  /* ---------- Sửa tổng mua ---------- */
+  const curTotal = id => window.historyData.filter(h => h.type === 'EXPORT' && window.__customerKeyOf(h).key === id).reduce((s, o) => s + (Number(o.total) || 0), 0);
+  function updateDiff() {
+    const el = $('ctm-diff'); if (!curId) return;
+    const d = digits($('ctm-input').value) - curTotal(curId);
+    el.className = 'text-xs font-semibold ' + (d > 0 ? 'text-emerald-600' : d < 0 ? 'text-rose-600' : 'text-slate-400');
+    el.innerText = d === 0 ? 'Không thay đổi' : 'Chênh lệch: ' + (d > 0 ? '+' : '−') + fmtN(Math.abs(d)) + ' ₫';
+  }
+  window.editCustomerTotal = function (id) {
+    const c = list().find(x => x.id === id); if (!c) return;
+    curId = id; const cur = curTotal(id), now = new Date().getFullYear();
+    const ys = new Set([now, now - 1]);
+    window.historyData.forEach(h => { if (h.type === 'EXPORT') { const d = h.timestamp ? new Date(h.timestamp) : parseDateString(h.date); if (!isNaN(d)) ys.add(d.getFullYear()); } });
+    $('ctm-year').innerHTML = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+    $('ctm-year').value = String(now);
+    $('ctm-name').innerText = c.name;
+    $('ctm-current').innerText = formatVND(cur);
+    $('ctm-input').value = fmtN(cur);
+    updateDiff();
+    $('customer-total-modal').classList.remove('hidden');
+    setTimeout(() => $('ctm-input').focus(), 50);
+  };
+  window.closeCustomerTotal = function () { $('customer-total-modal').classList.add('hidden'); curId = null; };
+  $('ctm-input').addEventListener('input', e => { const n = digits(e.target.value); e.target.value = n ? fmtN(n) : ''; updateDiff(); });
+  window.saveCustomerTotal = function () {
+    const c = list().find(x => x.id === curId); if (!c) return;
+    const diff = digits($('ctm-input').value) - curTotal(c.id);
+    if (diff === 0) { closeCustomerTotal(); showToast('Tổng mua không thay đổi.'); return; }
+    const y = Number($('ctm-year').value), aid = 'ADJ-' + c.id + '-' + y;
+    let o = window.historyData.find(h => h.id === aid);
+    if (o) o.total = (Number(o.total) || 0) + diff;
+    else {
+      const ts = new Date(y, 0, 1, 12, 0, 0).getTime();
+      o = { id: aid, timestamp: ts, date: new Date(ts).toLocaleString('vi-VN'), type: 'EXPORT', partner: c.name, customerId: c.id,
+            items: [], total: diff, imported: true, adjust: true, source: 'adjust' };
+      window.historyData.unshift(o);
+    }
+    if (o.total === 0) window.historyData = window.historyData.filter(h => h !== o);
+    else o.items = [{ id: 'ADJUST', name: 'Điều chỉnh tổng mua', qty: 1, price: o.total, cost: o.total }];
+    saveData(); refreshCustomerViews(); closeCustomerTotal();
+    showToast('Đã cập nhật tổng mua của ' + c.name + '.');
+  };
+
+  /* ---------- Chọn khách có tìm kiếm khi tạo đơn ---------- */
+  let newName = '';
+  window.getPendingCustomerName = () => newName;
+  window.setPendingCustomerName = v => { newName = v || ''; };
+  const input = $('customer-picker-input'), box = $('customer-picker-list'), sel = $('customer-name'), clr = $('customer-picker-clear');
+  let items = [], active = -1;
+  const hint = $('customer-new-hint');
+  const cleanName = t => String(t || '').trim().replace(/\s+/g, ' ');
+  window.syncCustomerPicker = function () {
+    const c = list().find(x => x.id === sel.value);
+    if (c) newName = '';
+    input.value = c ? c.name : newName;
+    clr.classList.toggle('hidden', !c && !newName);
+    if (hint) hint.classList.toggle('hidden', !newName);
+  };
+  // gõ xong tên: trùng khách cũ thì chọn khách đó, chưa có thì ghi nhận là khách mới
+  function commitTyped(t) {
+    t = cleanName(t);
+    if (!t || fold(t) === 'khach le') { sel.value = ''; newName = ''; return; }
+    const ex = list().find(c => fold(c.name).trim() === fold(t).trim());
+    if (ex) { sel.value = ex.id; newName = ''; } else { sel.value = ''; newName = t; }
+  }
+  function openList(show) { box.classList.toggle('hidden', !show); input.setAttribute('aria-expanded', show ? 'true' : 'false'); }
+  function renderList() {
+    const q = fold(input.dataset.typed === '1' ? input.value : '').trim();
+    const all = list().slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+    let found = !q ? all : all.filter(c => fold([c.name, c.phone, c.code, c.address].join(' ')).includes(q))
+      .sort((a, b) => (fold(a.name).startsWith(q) ? 0 : 1) - (fold(b.name).startsWith(q) ? 0 : 1));
+    const retail = !q || 'khach le'.includes(q);
+    const typedName = cleanName(input.dataset.typed === '1' ? input.value : '');
+    const hasExact = typedName && list().some(c => fold(c.name).trim() === fold(typedName).trim());
+    items = [...(retail ? [{ id: '', name: 'Khách lẻ' }] : []), ...found.slice(0, 50), ...(typedName && !hasExact && fold(typedName) !== 'khach le' ? [{ id: '__new__', name: typedName }] : [])];
+    active = items.findIndex(i => i.id === sel.value); if (active < 0) active = q && items.length ? 0 : -1;
+    box.innerHTML = items.length ? items.map((c, i) => `<div role="option" data-i="${i}" class="px-3 py-2 rounded-lg cursor-pointer text-sm flex items-center justify-between gap-2 ${i === active ? 'bg-blue-50' : 'hover:bg-slate-100'}"><span class="font-medium ${c.id === '__new__' ? 'text-emerald-700' : 'text-slate-800'} truncate">${c.id === '__new__' ? '＋ Thêm khách mới: ' : ''}${esc(c.name)}</span><span class="text-[11px] text-slate-400 shrink-0">${esc(c.phone || '')}</span></div>`).join('')
+      : '<div class="px-3 py-3 text-xs text-slate-400">Không tìm thấy khách hàng</div>';
+  }
+  function pick(i) {
+    const c = items[i]; if (!c) return;
+    if (c.id === '__new__') { sel.value = ''; newName = c.name; } else { sel.value = c.id; newName = ''; }
+    input.dataset.typed = '0'; syncCustomerPicker(); openList(false); input.blur();
+  }
+  input.addEventListener('focus', () => { input.dataset.typed = '0'; renderList(); openList(true); });
+  input.addEventListener('input', () => { input.dataset.typed = '1'; renderList(); openList(true); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!items.length) return; openList(true);
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      [...box.children].forEach((el, i) => el.classList.toggle('bg-blue-50', i === active));
+      box.children[active]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') { e.preventDefault(); if (active >= 0) pick(active); else if (items.length === 1) pick(0); }
+    else if (e.key === 'Escape') { openList(false); input.dataset.typed = '0'; syncCustomerPicker(); input.blur(); }
+  });
+  input.addEventListener('blur', () => setTimeout(() => { openList(false); if (input.dataset.typed === '1') commitTyped(input.value); input.dataset.typed = '0'; syncCustomerPicker(); }, 120));
+  box.addEventListener('mousedown', e => { e.preventDefault(); const r = e.target.closest('[data-i]'); if (r) pick(Number(r.dataset.i)); });
+  clr.addEventListener('mousedown', e => { e.preventDefault(); sel.value = ''; newName = ''; syncCustomerPicker(); });
+  syncCustomerPicker();
+})();
+</script>
+
+
+<script>
+/* ===== Cấu hình thuế (doanh thu khách hàng) + nhãn kỳ doanh thu ở Tổng quan ===== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+  let sel = new Set();
+  function renderTaxList() {
+    const q = fold($('tax-search').value).trim();
+    const cs = (window.customers || []).slice().sort((a, b) => a.name.localeCompare(b.name, 'vi')).filter(c => !q || fold(c.name).includes(q));
+    $('tax-list').innerHTML = cs.length ? cs.map(c => `<label class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-50 cursor-pointer text-sm"><input type="checkbox" data-id="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''} class="w-4 h-4"> <span class="truncate">${esc(c.name)}</span></label>`).join('')
+      : '<p class="text-xs text-slate-400 text-center py-4">Không có khách hàng</p>';
+    $('tax-count').innerText = sel.size;
+  }
+  window.openTaxConfig = function () {
+    const tc = getTaxConfig();
+    sel = new Set(tc.ids); $('tax-rate').value = String(+tc.rate.toFixed(2)).replace('.', ','); $('tax-search').value = '';
+    renderTaxList(); $('tax-config-modal').classList.remove('hidden');
+  };
+  window.closeTaxConfig = function () { $('tax-config-modal').classList.add('hidden'); };
+  $('tax-search').addEventListener('input', renderTaxList);
+  $('tax-list').addEventListener('change', e => {
+    const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+    if (e.target.checked) sel.add(id); else sel.delete(id);
+    $('tax-count').innerText = sel.size;
+  });
+  window.saveTaxConfig = function () {
+    const rate = parseFloat(String($('tax-rate').value).replace(',', '.'));
+    if (!isFinite(rate) || rate < 0 || rate >= 100) { showToast('Thuế suất không hợp lệ (0 - 99,99%)', 'error'); return; }
+    window.taxConfig = { configured: true, rate, ids: [...sel] };
+    saveData(); refreshCustomerViews(); closeTaxConfig(); showToast('Đã lưu cấu hình thuế.');
+  };
+
+  // Nhãn mô tả kỳ doanh thu ở thẻ "Tổng Doanh Thu"
+  const _ud = updateDashboard;
+  updateDashboard = function () {
+    _ud();
+    try {
+      const f = $('revenue-card-filter'); const lab = $('dash-revenue') && $('dash-revenue').nextElementSibling; if (!f || !lab) return;
+      const v = f.value, vi = x => String(x || '').split('-').reverse().join('/');
+      const t = { day: 'Ngày ' + vi($('revenue-date-from').value),
+                  range: vi($('revenue-date-from').value) + ' → ' + vi($('revenue-date-to').value),
+                  pmonth: 'Tháng ' + String($('revenue-month').value).split('-').reverse().join('/'),
+                  pyear: 'Năm ' + $('revenue-year').value }[v] || 'Từ các đơn bán';
+      lab.innerHTML = '<i class="fa-solid fa-arrow-trend-up"></i> ' + esc(t);
+    } catch (e) {}
+  };
+})();
+</script>
+
+<script>switchTab('customer-revenue');</script>
 </body>
 </html>
