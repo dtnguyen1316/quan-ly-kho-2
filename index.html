@@ -1287,7 +1287,7 @@ function shell(c){
   <div class="tabs"><button id="bs-list" class="on" onclick="bhSub('list')">📋 Danh sách khách</button><button id="bs-filter" onclick="bhSub('filter')">🔎 Lọc doanh thu</button></div>
   <div id="sub-list" class="tabpane on">${search}${add}<div style="height:12px"></div>${list}</div>
   <div id="sub-filter" class="tabpane"><div class="yearbar" id="pbar-${c}"></div><div id="insights-${c}"></div><div id="detail-${c}"></div></div>`;
-  return (isW ? '<div class="toolbar">' + yearbar + '<div class="yearbar" id="pbar-workers"></div></div>' + summary + search + add : yearbar + search + add + summary) + list + (isW ? `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700"><i class="fa-solid fa-table-cells"></i> Bảng lương theo tháng (cả năm, nghìn ₫)</summary><div class="scroll" id="mtab-body" style="margin-top:8px"></div></details>` : '');
+  return (isW ? '<div class="toolbar">' + yearbar + '<div class="yearbar" id="pbar-workers"></div></div>' + summary + search + add : yearbar + search + add + summary) + list + (isW ? `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700"><i class="fa-solid fa-table-cells"></i> Bảng lương theo tháng (cả năm, ₫)</summary><div class="scroll" id="mtab-body" style="margin-top:8px"></div></details>` : '');
 }
 function bhSub(n){
   ['list','filter'].forEach(x => {
@@ -1550,14 +1550,14 @@ function renderInsights(rows, grand){
 function renderMonthly(rows){
   const el = document.getElementById('mtab-body'); if(!el) return;
   const mon = e => { const m = Array(12).fill(0); Object.values(e.payments||{}).forEach(p => { const d = new Date(p.createdAt); if(d.getFullYear()===year) m[d.getMonth()] += p.amount; }); return m; };
-  const cell = v => `<td style="text-align:right">${v ? fmtN(Math.round(v/1000)) : '·'}</td>`, sum = a => a.reduce((x,y)=>x+y,0), all = Array(12).fill(0);
+  const cell = v => `<td style="text-align:right">${v ? fmtN(Math.round(v)) : '·'}</td>`, sum = a => a.reduce((x,y)=>x+y,0), all = Array(12).fill(0);
   let body = '';
   allGroups().forEach(g => {
     const list = rows.filter(r=>grpOf(r.e)===g.id).map(r=>({n:r.e.name, m:mon(r.e)})).filter(x => !onlyData || sum(x.m)>0), gm = Array(12).fill(0);
     list.forEach(x => x.m.forEach((v,i) => gm[i] += v)); gm.forEach((v,i) => all[i] += v);
     body += `<tr style="background:var(--bg);font-weight:800"><td>${g.icon} ${g.name}</td>${gm.map(cell).join('')}${cell(sum(gm))}</tr>` + list.map(x=>`<tr><td>${esc(x.n)}</td>${x.m.map(cell).join('')}${cell(sum(x.m))}</tr>`).join('');
   });
-  el.innerHTML = `<table style="min-width:900px"><thead><tr><th>Nhân viên</th>${Array.from({length:12},(_,i)=>`<th style="text-align:right">T${i+1}</th>`).join('')}<th style="text-align:right">Cả năm</th></tr></thead><tbody>${body}<tr style="font-weight:800;border-top:2px solid var(--line)"><td>TỔNG</td>${all.map(cell).join('')}${cell(sum(all))}</tr></tbody></table>`;
+  el.innerHTML = `<table style="min-width:1500px;font-size:.85rem"><thead><tr><th>Nhân viên</th>${Array.from({length:12},(_,i)=>`<th style="text-align:right">T${i+1}</th>`).join('')}<th style="text-align:right">Cả năm</th></tr></thead><tbody>${body}<tr style="font-weight:800;border-top:2px solid var(--line)"><td>TỔNG</td>${all.map(cell).join('')}${cell(sum(all))}</tr></tbody></table>`;
 }
 function renderPbar(c){
   c = c || 'sales';
