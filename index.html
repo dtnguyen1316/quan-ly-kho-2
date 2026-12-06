@@ -2709,8 +2709,36 @@ store.init(render);
             if (!p || p.stock <= 0) return;
             const item = cart.find(i => i.id === id);
             if (item) { if (item.qty + 1 > p.stock) { showToast('Vượt quá tồn kho!', 'error'); return; } item.qty++; }
-            else cart.push({ id: p.id, name: p.name, price: p.sellPrice, cost: Number(p.importPrice) || 0, qty: 1 });
+            else cart.push({ id: p.id, name: p.name, price: p.sellPrice, basePrice: Number(p.sellPrice) || 0, cost: Number(p.importPrice) || 0, qty: 1 });
             renderCart();
+        }
+
+        function cartBasePrice(item) {
+            if (item.basePrice !== undefined && item.basePrice !== null) return Number(item.basePrice) || 0;
+            const p = (window.products || []).find(prod => String(prod.id) === String(item.id));
+            return p ? (Number(p.sellPrice) || 0) : (Number(item.price) || 0);
+        }
+        function setCartPrice(id, val) {
+            const item = cart.find(i => String(i.id) === String(id));
+            if (!item) return;
+            const digits = String(val).replace(/\D/g, '');
+            if (item.basePrice === undefined) item.basePrice = cartBasePrice(item);
+            item.price = digits === '' ? item.basePrice : Number(digits);
+            renderCart();
+        }
+        function resetCartPrice(id) {
+            const item = cart.find(i => String(i.id) === String(id));
+            if (!item) return;
+            item.price = cartBasePrice(item);
+            renderCart();
+        }
+        function cartPriceEditor(item) {
+            const base = cartBasePrice(item), changed = Number(item.price) !== base;
+            return `<div class="flex items-center gap-1 mt-0.5">
+                <input type="text" inputmode="numeric" value="${(Number(item.price) || 0).toLocaleString('vi-VN')}" onfocus="this.select()" onchange="setCartPrice('${item.id}', this.value)" aria-label="Giá bán tạm thời" title="Sửa giá chỉ cho đơn này" class="w-24 text-xs border rounded px-1.5 py-1 outline-none focus:ring-2 focus:ring-blue-500 ${changed ? 'border-amber-400 bg-amber-50 text-amber-700 font-semibold' : 'border-slate-200 text-slate-600'}">
+                <span class="text-xs text-slate-400">₫</span>
+                ${changed ? `<button type="button" onclick="resetCartPrice('${item.id}')" title="Về giá gốc ${formatVND(base)}" aria-label="Về giá gốc" class="text-[11px] text-amber-600 hover:text-amber-800 px-1">↺ ${formatVND(base)}</button>` : ''}
+            </div>`;
         }
 
         function updateCartQtyDirect(id, val) {
@@ -2771,7 +2799,7 @@ store.init(render);
                 total += item.qty * item.price; 
                 qty += item.qty;
                 return `<div class="py-2.5 flex flex-wrap justify-between text-xs items-center gap-y-1.5">
-                    <div class="truncate pr-2 min-w-[8rem] flex-1"><p class="font-semibold truncate text-sm">${esc(item.name)}</p><p class="text-xs text-slate-500">${formatVND(item.price)}</p></div>
+                    <div class="truncate pr-2 min-w-[8rem] flex-1"><p class="font-semibold truncate text-sm">${esc(item.name)}</p>${cartPriceEditor(item)}</div>
                     <div class="flex items-center gap-2 shrink-0 ml-auto">
                         <button onclick="updateCartQty('${item.id}', -1)" class="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 font-bold text-base flex items-center justify-center transition-all">-</button>
                         <input type="number" min="1" value="${item.qty}" onfocus="this.select()" onchange="updateCartQtyDirect('${item.id}', this.value)" class="w-14 sm:w-16 text-center font-bold text-sm border rounded-lg p-1.5 outline-none focus:ring-2 focus:ring-blue-500">
