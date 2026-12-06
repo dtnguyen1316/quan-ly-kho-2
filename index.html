@@ -4579,18 +4579,27 @@ store.init(render);
     const colTotals = {}; let grand = 0;
     mrows.forEach(r => { ycols.forEach(y => colTotals[y] = (colTotals[y] || 0) + (r.byYear[y] || 0)); grand += r.byYear.all || 0; });
     const cell = v => v ? formatVND(v) : '<span class="text-slate-300">—</span>';
+    // % tăng/giảm so với năm liền trước (y-1); năm đầu tiên trong dữ liệu thì không có gì để so sánh
+    const firstY = ycols.length ? ycols[0] : null;
+    const yoy = (cur, prev, y) => {
+      cur = Number(cur) || 0; prev = Number(prev) || 0;
+      if (y === firstY || (!cur && !prev)) return '';
+      if (!prev) return '<div class="text-[10px] font-semibold text-sky-600 leading-tight" title="Năm trước chưa có doanh thu">mới</div>';
+      const d = (cur - prev) / prev * 100, up = d >= 0, t = Math.abs(d).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+      return `<div class="text-[10px] font-semibold leading-tight ${up ? 'text-emerald-600' : 'text-rose-600'}" title="So với năm ${y - 1}">${up ? '▲' : '▼'} ${t}%</div>`;
+    };
     $('cr-matrix').innerHTML = mrows.length === 0
       ? '<p class="text-center py-8 text-sm text-slate-400">Chưa có dữ liệu bán hàng</p>'
-      : `<table class="w-full text-left text-xs text-slate-600">
+      : `<p class="px-4 pt-2 text-[11px] text-slate-400">▲ ▼ = % tăng/giảm doanh thu so với năm liền trước</p><table class="w-full text-left text-xs text-slate-600">
           <thead class="bg-slate-50 text-slate-700 border-b font-semibold"><tr>
             <th class="px-4 py-2.5">Khách hàng</th>${ycols.map(y => `<th class="px-4 py-2.5 text-right">${y}</th>`).join('')}<th class="px-4 py-2.5 text-right">Tổng</th>
           </tr></thead>
           <tbody class="divide-y divide-slate-100">
-          <tr class="bg-slate-50 font-bold text-slate-800"><td class="px-4 py-2.5">Tổng cộng (sau thuế)</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(colTotals[y] || 0)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grand)}</td></tr>
-          <tr class="bg-amber-50 font-semibold text-amber-700"><td class="px-4 py-2.5">Doanh thu gồm thuế</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY(y))}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY('all'))}</td></tr>
+          <tr class="bg-slate-50 font-bold text-slate-800"><td class="px-4 py-2.5">Tổng cộng (sau thuế)</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(colTotals[y] || 0)}${yoy(colTotals[y], colTotals[y - 1], y)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grand)}</td></tr>
+          <tr class="bg-amber-50 font-semibold text-amber-700"><td class="px-4 py-2.5">Doanh thu gồm thuế</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY(y))}${yoy(grossY(y), grossY(y - 1), y)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY('all'))}</td></tr>
           ${mrows.map(r => `<tr class="hover:bg-slate-50">
             <td class="px-4 py-2 font-semibold text-slate-900 whitespace-nowrap">${esc(r.name)}</td>
-            ${ycols.map(y => `<td class="px-4 py-2 text-right whitespace-nowrap ${Y === y ? 'bg-blue-50/60 font-semibold' : ''}">${cell(r.byYear[y])}</td>`).join('')}
+            ${ycols.map(y => `<td class="px-4 py-2 text-right whitespace-nowrap ${Y === y ? 'bg-blue-50/60 font-semibold' : ''}">${cell(r.byYear[y])}${yoy(r.byYear[y], r.byYear[y - 1], y)}</td>`).join('')}
             <td class="px-4 py-2 text-right font-bold text-blue-600 whitespace-nowrap">${formatVND(r.byYear.all || 0)}</td></tr>`).join('')}
           </tbody></table>`;
   };
