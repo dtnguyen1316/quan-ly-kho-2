@@ -5214,7 +5214,7 @@ store.init(render);
     const before = window.historyData.length;
     _processExport.apply(this, arguments);
     if (window.historyData.length > before) {
-      const order = currentInvoiceOrder || window.historyData[0], o = loadOpts();
+      const order = currentInvoiceOrder || window.historyData[0], o = loadOpts();    
       if (order && o.pdf) window.downloadPDF(order);
       if (order && o.xlsx) setTimeout(() => window.downloadExcel(order), 600);
     }
