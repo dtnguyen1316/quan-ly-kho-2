@@ -5281,7 +5281,7 @@ store.init(render);
     return chunks.map((ch, p) => {
       const last = p === chunks.length - 1;
       const rows = ch.map((it, k) => sp.row(it, p * PER + k + 1));
-      return paper(headBlock(h, p > 0) + tableHTML(sp.head, sp.al, rows) + (last ? totalBlock(h) + signBlock(h) : '') + pageFoot(p + 1, chunks.length), '760px');
+      return paper(headBlock(h, p > 0) + tableHTML(sp.head, sp.al, rows) + (last ? totalBlock(h) : '') + pageFoot(p + 1, chunks.length), '760px');
     });
   }
   function docScreen(h) {
@@ -6408,6 +6408,17 @@ html.dark body [id$="-modal"] > div::before{ background:#2c3b36; }
 .pg-bar button:disabled{opacity:.4;cursor:not-allowed}
 .pg-bar button.on{background:var(--brand,#059669);border-color:var(--brand,#059669);color:#fff}
 @media(max-width:767px){.pg-bar{justify-content:center;text-align:center}}
+
+/* Số tồn: nhãn màu phân biệt (còn nhiều = xanh dương, sắp hết = cam, hết = đỏ) */
+.pd-tile .st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;color:var(--sc);background:var(--sb);font-variant-numeric:tabular-nums}
+.pd-tile.pd-ok{--sc:#1d4ed8;--sb:#dbeafe}
+.pd-tile.pd-low{--sc:#b45309;--sb:#fef3c7}
+.pd-tile.pd-out{--sc:#be123c;--sb:#ffe4e6}
+html.dark .pd-tile.pd-ok{--sc:#93c5fd;--sb:rgba(59,130,246,.2)}
+html.dark .pd-tile.pd-low{--sc:#fcd34d;--sb:rgba(245,158,11,.2)}
+html.dark .pd-tile.pd-out{--sc:#fda4af;--sb:rgba(244,63,94,.2)}
+.pd-tile.pd-low{border-left:3px solid #f59e0b}
+.pd-tile.pd-out{border-left:3px solid #e11d48}
 </style>
 <script>
 /* ===== Phân trang 10 dòng/trang cho các danh sách còn lại ===== */
