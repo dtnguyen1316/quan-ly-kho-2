@@ -1261,7 +1261,7 @@ const TABS = [];
 function shell(c){
   const k = CFG[c], isW = c==='workers', isS = c==='sales', np = NOPAID(c);
   const yearbar = `<div class="yearbar"><button class="ghost" onclick="setYear(year-1)">‹</button><select id="yr-${c}" onchange="setYear(+this.value)"></select><button class="ghost" onclick="setYear(year+1)">›</button><label style="font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="od-${c}" checked onchange="setOD(this.checked)" style="width:auto"> Chỉ hiện dòng có dữ liệu</label></div>`;
-  const search = `<div class="card q" style="margin-bottom:8px"><div class="row"><input id="q-${c}" type="search" placeholder="Tìm theo tên (không cần gõ dấu) · Enter để nhập tiền nhanh" oninput="setQ('${c}',this.value)" onkeydown="if(event.key==='Enter')quickPick('${c}')">${isS?`<select class="sel" onchange="sortS=this.value;render()"><option value="rev">Xếp: Doanh số</option><option value="qty">Xếp: Số lượng</option><option value="name">Xếp: Tên A-Z</option></select><input type="number" min="0" placeholder="Doanh số ≥ (triệu)" oninput="minS=+this.value||0;render()" style="max-width:190px">`:''}</div></div>`;
+  const search = `<div class="card q" style="margin-bottom:8px"><div class="row"><input id="q-${c}" type="search" placeholder="Tìm theo tên (không cần gõ dấu) · Enter để nhập tiền nhanh" oninput="setQ('${c}',this.value)" onkeydown="if(event.key==='Enter')quickPick('${c}')">${isW?`<select class="sel" id="qgrp-workers" onchange="setGrp(this.value)" title="Tìm trong nhóm"><option value="all">📋 Tất cả</option></select>`:''}${isS?`<select class="sel" onchange="sortS=this.value;render()"><option value="rev">Xếp: Doanh số</option><option value="qty">Xếp: Số lượng</option><option value="name">Xếp: Tên A-Z</option></select><input type="number" min="0" placeholder="Doanh số ≥ (triệu)" oninput="minS=+this.value||0;render()" style="max-width:190px">`:''}</div></div>`;
   const add = `<div class="card"><div class="row">
     <input id="new-${c}" placeholder="${k.ph}" onkeydown="if(event.key==='Enter')addEmp('${c}')">
     ${isW?`<select class="sel" id="newgrp-${c}">${allGroups().map(g=>`<option value="${g.id}">${g.icon} ${g.name}</option>`).join('')}</select>`:''}
@@ -1377,6 +1377,18 @@ const TAX_NAMES = ['diem ngoc','hang'], TAX_RATE = 0.956;
 const searchQ = {}, visible = {};
 const fold = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').trim();
 function setQ(c,v){ searchQ[c] = v; render(); }
+let grpQ = 'all';
+function setGrp(v){ grpQ = v; render(); }
+/* Đồng bộ danh sách nhóm vào ô lọc "Tìm trong nhóm" và ô chọn nhóm khi thêm thợ (cập nhật khi thêm/xóa nhóm) */
+function syncGroupSelects(){
+  const gs = allGroups(), key = gs.map(g => g.id+'|'+g.icon+'|'+g.name).join('~');
+  if(grpQ!=='all' && !gs.some(g => g.id===grpQ)) grpQ = 'all';
+  const opts = gs.map(g => `<option value="${g.id}">${g.icon} ${esc(g.name)}</option>`).join('');
+  const q = document.getElementById('qgrp-workers'), n = document.getElementById('newgrp-workers');
+  if(q && q.dataset.key!==key){ q.innerHTML = '<option value="all">📋 Tất cả</option>'+opts; q.dataset.key = key; }
+  if(n && n.dataset.key!==key){ const keep = n.value; n.innerHTML = opts; n.dataset.key = key; if(gs.some(g => g.id===keep)) n.value = keep; }
+  if(q) q.value = grpQ;
+}
 function quickPick(c){
   const id = (visible[c]||[])[0]; if(!id) return;
   const el = document.getElementById(`amt-${c}-${id}`);
@@ -1576,8 +1588,10 @@ function renderColl(c, hist){
   rows.sort(c==='sales' && sortS==='qty' ? (a,b)=>b.q-a.q : c==='sales' && sortS==='name' ? (a,b)=>a.e.name.localeCompare(b.e.name,'vi') : np ? (a,b)=>b.t-a.t || (a.e.createdAt||0)-(b.e.createdAt||0) : (a,b)=>(a.e.createdAt||0)-(b.e.createdAt||0));
   const grand = rows.reduce((s,r)=>s+r.t,0), gq = rows.reduce((s,r)=>s+r.q,0);
   const qs = fold(searchQ[c]);
+  if(isW) syncGroupSelects();
+  const gSel = isW && grpQ!=='all' ? grpQ : null;
   document.getElementById('od-'+c).checked = onlyData;
-  const shown = rows.filter(r => (!qs || fold(r.e.name).includes(qs)) && (c!=='sales' || r.t >= minS*1e6) && (qs || !onlyData || r.ps.length || pinned.has(r.id)));
+  const shown = rows.filter(r => (!gSel || grpOf(r.e)===gSel) && (!qs || fold(r.e.name).includes(qs)) && (c!=='sales' || r.t >= minS*1e6) && (qs || !onlyData || r.ps.length || pinned.has(r.id)));
   visible[c] = shown.map(r=>r.id);
   const items = rows;
   const box = document.getElementById('list-'+c);
@@ -1585,10 +1599,11 @@ function renderColl(c, hist){
   const act = document.activeElement && document.activeElement.id;
   const perNow = perLabel(c), resetDates = lastPer[c]!==perNow; lastPer[c] = perNow;
   const card = r => cardHtml(c, r.id, r.e, yr).html;
-  const noMatch = `<div class="empty card">${qs ? `Không tìm thấy "${esc(searchQ[c]||'')}"` : `Chưa có dữ liệu trong ${perNow}. Bỏ chọn "Chỉ hiện dòng có dữ liệu" để xem tất cả.`}</div>`;
+  const noMatch = `<div class="empty card">${qs ? `Không tìm thấy "${esc(searchQ[c]||'')}"${gSel ? ' trong nhóm đã chọn' : ''}` : `Chưa có dữ liệu trong ${perNow}. Bỏ chọn "Chỉ hiện dòng có dữ liệu" để xem tất cả.`}</div>`;
 
   if(isW){
     const secs = allGroups().map(g => {
+      if(gSel && g.id!==gSel) return '';
       const all = rows.filter(r=>grpOf(r.e)===g.id), list = shown.filter(r=>grpOf(r.e)===g.id);
       if((qs || onlyData) && !list.length && !(g.custom && !qs)) return '';
       const gt = all.reduce((s,r)=>s+r.t,0);
@@ -2210,7 +2225,7 @@ store.init(render);
         let selectedChartCategories = [];
         let selectedChartProducts = [];
         let currentPage = 1;
-        const pageSize = 10;
+        const pageSize = 15;
 
         let catInventoryPage = 1;
         const catPageSize = 10;
