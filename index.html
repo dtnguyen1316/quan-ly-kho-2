@@ -4402,7 +4402,7 @@ store.init(render);
   window.crExportCSV = function () {
     const rows = window.__crRows || [];
     const q = s => '"' + String(s).replace(/"/g, '""') + '"';
-    const head = ['Hạng', 'Khách hàng', 'Số khoản', 'Số lượng', 'Doanh thu', 'Lãi gộp', 'Tỷ trọng (%)'];
+    const head = ['Hạng', 'Khách hàng', 'Số khoản', 'Số lượng', 'Doanh thu (sau thuế)', 'Lãi gộp', 'Tỷ trọng (%)'];
     const lines = [head.map(q).join(',')].concat(rows.map((r, i) => [i + 1, q(r.name), r.n, r.qty, Math.round(r.rev), Math.round(r.profit), r.pct.toFixed(1)].join(',')));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
@@ -4440,7 +4440,7 @@ store.init(render);
 
     // gom theo khách (kỳ hiện tại) + kỳ trước + toàn bộ theo năm
     const groups = {};
-    const g = k => groups[k.key] || (groups[k.key] = { key: k.key, name: k.name, saved: k.saved, n: 0, rev: 0, profit: 0, qty: 0, orders: [], byYear: {} });
+    const g = k => groups[k.key] || (groups[k.key] = { key: k.key, name: k.name, saved: k.saved, n: 0, rev: 0, gross: 0, profit: 0, qty: 0, orders: [], byYear: {}, gByYear: {} });
     let totalRev = 0, totalQty = 0, totalN = 0, prevRev = 0;
     const chartFrom = CR.mode === 'range' ? P.from : CR.mode === 'year' ? new Date(Y, 0, 1) : (CR.mode === 'month' ? P.from : new Date(P.from.getFullYear(), P.from.getMonth(), 1));
     const chartTo = CR.mode === 'range' ? P.to : CR.mode === 'year' ? new Date(Y + 1, 0, 1) : (CR.mode === 'month' ? P.to : new Date(P.from.getFullYear(), P.from.getMonth() + 1, 1));
@@ -4449,9 +4449,16 @@ store.init(render);
     const nb = CR.mode === 'year' ? 12 : rMonthly ? (rLast.getFullYear() - chartFrom.getFullYear()) * 12 + rLast.getMonth() - chartFrom.getMonth() + 1 : rDays;
     const bIdx = d => CR.mode === 'year' ? d.getMonth() : CR.mode === 'range' ? (rMonthly ? (d.getFullYear() - chartFrom.getFullYear()) * 12 + d.getMonth() - chartFrom.getMonth() : Math.floor((d - chartFrom) / 864e5)) : d.getDate() - 1;
     const buckets = new Array(nb).fill(0);
+    /* Doanh thu dùng để so sánh = doanh thu SAU KHI TRỪ THUẾ:
+       - đơn đã áp thuế khi tạo: trừ đúng tiền thuế ghi trên đơn
+       - đơn khác của khách chịu thuế: trừ theo tỉ lệ ở Cấu hình thuế */
+    const tc = getTaxConfig(), taxedSet = new Set(tc.ids), factor = tc.factor;
+    let totalGross = 0;
+    const netOf = (o, key) => { const tg = Number(o.total) || 0; return Number(o.tax) > 0 ? tg - Number(o.tax) : (taxedSet.has(key) ? Math.round(tg * factor) : tg); };
     orders.forEach(o => {
       const d = orderDate(o); if (isNaN(d)) return;
-      const t = Number(o.total) || 0, k = customerKeyOf(o), gr = g(k), y = d.getFullYear();
+      const k = customerKeyOf(o), tg = Number(o.total) || 0, t = netOf(o, k.key), gr = g(k), y = d.getFullYear();
+      gr.gByYear[y] = (gr.gByYear[y] || 0) + tg; gr.gByYear.all = (gr.gByYear.all || 0) + tg;
       if (isQtyAdj(o)) gr.isAdj = true;
       gr.byYear[y] = (gr.byYear[y] || 0) + t; gr.byYear.all = (gr.byYear.all || 0) + t;
       if (inRange(d, P.pFrom, P.pTo)) prevRev += t;
@@ -4459,7 +4466,7 @@ store.init(render);
       if (inRange(d, P.from, P.to)) {
         if (!o.adjust) { gr.n++; totalN++; }
         const qy = orderQty(o);
-        gr.rev += t; gr.profit += calcOrderProfit(o).profit; gr.qty += qy; totalRev += t; totalQty += qy;
+        gr.rev += t; gr.gross += tg; totalGross += tg; gr.profit += calcOrderProfit(o).profit; gr.qty += qy; totalRev += t; totalQty += qy;
         gr.orders.push({ d, id: o.id, t, adjust: !!o.adjust });
       }
     });
@@ -4467,10 +4474,7 @@ store.init(render);
     const adjRows = Object.values(groups).filter(r => r.isAdj && r.qty !== 0);
 
     // thuế
-    const tc = getTaxConfig(), taxedSet = new Set(tc.ids), factor = tc.factor;
-    let taxedGross = 0, othersGross = 0;
-    Object.values(groups).forEach(r => { if (taxedSet.has(r.key)) taxedGross += r.rev; else othersGross += r.rev; });
-    const taxedAfter = Math.round(taxedGross * factor), net = taxedAfter + othersGross;
+    const net = totalRev, taxDeduct = totalGross - totalRev;
     const rText = String(+tc.rate.toFixed(2)).replace('.', ',');
     const tNames = list().filter(c => taxedSet.has(c.id)).map(c => c.name);
 
@@ -4478,10 +4482,10 @@ store.init(render);
     const lab = CR.mode === 'year' ? 'năm ' + Y : P.label;
     $('cr-total-buyers').innerText = buyers.length;
     $('cr-year-label').innerText = lab; $('cr-net-label').innerText = lab; $('cr-qty-label').innerText = lab;
-    $('cr-total-revenue').innerText = formatVND(totalRev);
+    $('cr-total-revenue').innerText = formatVND(totalGross);
     $('cr-net-revenue').innerText = formatVND(net);
     $('cr-net-revenue').title = tNames.length ? `Thuế ${rText}% trên: ${tNames.join(' + ')}` : '';
-    $('cr-tax-note').innerText = !tNames.length ? 'Chưa chọn khách chịu thuế' : (taxedGross ? `Thuế ${rText}%: −${formatVND(taxedGross - taxedAfter)}` : `Thuế ${rText}% · ${tNames.length} khách`);
+    $('cr-tax-note').innerText = taxDeduct ? `Đã trừ thuế: −${formatVND(taxDeduct)}` + (tNames.length ? ` (${rText}% khách chịu thuế)` : '') : (!tNames.length ? 'Chưa chọn khách chịu thuế' : `Thuế ${rText}% · ${tNames.length} khách`);
     $('cr-total-qty').innerText = totalQty.toLocaleString('vi-VN');
     let stockSell = 0, stockCost = 0, stockQty = 0;
     (window.products || []).forEach(pr => { const st = Number(pr.stock) || 0; stockSell += st * (Number(pr.sellPrice) || 0); stockCost += st * (Number(pr.importPrice) || 0); stockQty += st; });
@@ -4521,7 +4525,7 @@ store.init(render);
     const rows = ranked.concat(adjRows).filter(r => !q || r.name.toLowerCase().includes(q));
     rows.forEach(r => r.pct = pctOf(r));
     window.__crRows = rows;
-    $('cr-detail-title').lastElementChild.innerText = 'Chi tiết doanh thu từng khách hàng · ' + lab;
+    $('cr-detail-title').lastElementChild.innerText = 'Chi tiết doanh thu từng khách hàng (sau thuế) · ' + lab;
     const khoan = rows.reduce((s, r) => s + r.n, 0);
     $('cr-detail-count').innerText = `${rows.filter(r => !r.isAdj).length} khách · ${khoan} khoản`;
     const dsp = r => r.qty ? Math.round(r.rev / r.qty) : 0;
@@ -4548,7 +4552,7 @@ store.init(render);
           <div role="button" tabindex="0" onclick="crToggle(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crToggle(${i})}" class="flex items-center gap-2 px-4 py-2.5 cursor-pointer hover:bg-slate-50 text-xs">
             <span class="w-3 text-[9px] text-slate-400">${open ? '▾' : '▸'}</span>
             <span class="w-5 text-slate-500">${r.isAdj ? '•' : i + 1}</span>
-            <span class="flex-1 min-w-0 font-bold text-slate-900 truncate">${esc(r.name)}${r.saved ? '' : ' <span class="ml-1 text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">chưa lưu</span>'}</span>
+            <span class="flex-1 min-w-0 font-bold text-slate-900 truncate">${esc(r.name)}${Math.round(r.gross || 0) !== Math.round(r.rev || 0) ? ` <span class="ml-1 text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-medium" title="Gồm thuế: ${formatVND(r.gross)}">sau thuế</span>` : ''}${r.saved ? '' : ' <span class="ml-1 text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">chưa lưu</span>'}</span>
             <span class="w-10 text-right text-[10px] text-orange-600">${r.isAdj ? '' : pctText(r.pct)}</span>
             <span class="hidden sm:flex w-36 items-center justify-end gap-1.5 text-[11px] text-slate-500"><i class="fa-solid fa-box text-amber-700"></i>${r.qty.toLocaleString('vi-VN')} <span>${dsp(r).toLocaleString('vi-VN')} đ/sp</span></span>
             <span class="font-bold text-blue-600 text-right whitespace-nowrap sm:w-36">${formatVND(r.rev)}</span>
@@ -4560,7 +4564,7 @@ store.init(render);
 
     // ma trận khách × năm
     const ycols = crYears(true).sort((a, b) => a - b);
-    const allG = Object.values(groups), netY = y => Math.round(allG.reduce((sum, r) => sum + (r.byYear[y] || 0) * (taxedSet.has(r.key) ? factor : 1), 0));
+    const allG = Object.values(groups), grossY = y => mrows.reduce((sum, r) => sum + (r.gByYear[y] || 0), 0);
     const match = r => !q || r.name.toLowerCase().includes(q);
     const mrows = allG.filter(match).filter(r => r.byYear.all).sort((a, b) => (b.byYear.all || 0) - (a.byYear.all || 0));
     const colTotals = {}; let grand = 0;
@@ -4576,8 +4580,8 @@ store.init(render);
             <td class="px-4 py-2 font-semibold text-slate-900 whitespace-nowrap">${esc(r.name)}</td>
             ${ycols.map(y => `<td class="px-4 py-2 text-right whitespace-nowrap ${Y === y ? 'bg-blue-50/60 font-semibold' : ''}">${cell(r.byYear[y])}</td>`).join('')}
             <td class="px-4 py-2 text-right font-bold text-blue-600 whitespace-nowrap">${formatVND(r.byYear.all || 0)}</td></tr>`).join('')}
-          <tr class="bg-slate-50 font-bold text-slate-800"><td class="px-4 py-2.5">Tổng cộng</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(colTotals[y] || 0)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grand)}</td></tr>
-          <tr class="bg-emerald-50 font-bold text-emerald-700"><td class="px-4 py-2.5">Doanh thu − thuế</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(netY(y))}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(netY('all'))}</td></tr>
+          <tr class="bg-slate-50 font-bold text-slate-800"><td class="px-4 py-2.5">Tổng cộng (sau thuế)</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(colTotals[y] || 0)}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grand)}</td></tr>
+          <tr class="bg-amber-50 font-semibold text-amber-700"><td class="px-4 py-2.5">Doanh thu gồm thuế</td>${ycols.map(y => `<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY(y))}</td>`).join('')}<td class="px-4 py-2.5 text-right whitespace-nowrap">${formatVND(grossY('all'))}</td></tr>
           </tbody></table>`;
   };
 
