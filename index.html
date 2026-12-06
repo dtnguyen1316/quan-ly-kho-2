@@ -676,6 +676,16 @@
                                 <button type="button" onclick="quickAddCustomer()" title="Thêm khách hàng mới" aria-label="Thêm khách hàng mới" class="shrink-0 w-10 rounded-lg border border-slate-200 bg-white text-blue-600 hover:bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-user-plus"></i></button>
                             </div>
                             <div class="flex justify-between text-sm text-slate-500"><span>Tổng số lượng</span><span id="cart-total-qty" class="font-bold text-slate-800">0</span></div>
+                            <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2 text-sm">
+                                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 font-medium"><input type="checkbox" id="order-apply-tax" onchange="renderCart()" class="w-4 h-4 accent-blue-600"> Áp thuế <span id="order-tax-rate-label" class="text-slate-500 font-normal"></span></label>
+                                    <button type="button" onclick="openTaxConfig()" title="Cấu hình thuế" aria-label="Cấu hình thuế" class="text-slate-400 hover:text-blue-600 text-xs px-1"><i class="fa-solid fa-gear"></i></button>
+                                </div>
+                                <div id="cart-tax-detail" class="hidden space-y-0.5 text-xs text-slate-500">
+                                    <div class="flex justify-between"><span>Tạm tính</span><span id="cart-subtotal">0 ₫</span></div>
+                                    <div class="flex justify-between"><span>Tiền thuế</span><span id="cart-tax-amount" class="font-semibold text-amber-600">+0 ₫</span></div>
+                                </div>
+                            </div>
                             <div class="flex justify-between items-baseline"><span class="text-sm text-slate-500">Tổng tiền</span><span id="cart-total-price" class="text-2xl font-bold text-blue-600">0 ₫</span></div>
                             <div class="flex items-center justify-between gap-3 text-sm text-slate-500">
                                 <label for="order-date" class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-day text-blue-600"></i> Ngày bán</label>
@@ -1811,6 +1821,10 @@ store.init(render);
                     </thead>
                     <tbody id="inv-items-body" class="divide-y divide-slate-100"></tbody>
                 </table>
+                <div id="inv-tax-rows" class="hidden space-y-1 text-sm pt-3">
+                    <div class="flex justify-between text-slate-500"><span>Tạm tính:</span><span id="inv-subtotal">0 ₫</span></div>
+                    <div class="flex justify-between text-slate-500"><span id="inv-tax-label">Thuế:</span><span id="inv-tax">0 ₫</span></div>
+                </div>
                 <!-- BỔ SUNG KHỐI TỔNG CỘNG TIỀN VÀO ĐÂY ĐỂ SỬA LỖI CANNOT SET PROPERTIES OF NULL -->
                 <div class="flex justify-between items-center font-bold text-sm pt-3 border-t">
                     <span>Tổng thanh toán:</span>
@@ -1898,7 +1912,7 @@ store.init(render);
                 const d = snap.val();
                 if (d) {
                     window.taxConfig = { configured: !!d.configured, rate: Number(d.rate), ids: Array.isArray(d.ids) ? d.ids.filter(Boolean) : Object.values(d.ids || {}) };
-                    try { localStorage.setItem('app_tax_cfg', JSON.stringify(window.taxConfig)); } catch (e) {}
+                    try { localStorage.setItem('app_tax_cfg', JSON.stringify(window.taxConfig)); } catch (e) {} try { renderCart(); } catch (e) {}
                 }
                 if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
             });
@@ -2733,12 +2747,23 @@ store.init(render);
             renderCart();
         }
 
+        function cartTaxInfo(sub) {
+            const cb = document.getElementById('order-apply-tax');
+            let rate = 0; try { rate = Number(getTaxConfig().rate) || 0; } catch (e) { rate = 4.4; }
+            const on = !!(cb && cb.checked) && sub > 0;
+            const lab = document.getElementById('order-tax-rate-label'); if (lab) lab.textContent = '(' + String(+rate.toFixed(2)).replace('.', ',') + '%)';
+            const tax = on ? Math.round(sub * rate / 100) : 0;
+            const det = document.getElementById('cart-tax-detail'); if (det) det.classList.toggle('hidden', !on);
+            const sEl = document.getElementById('cart-subtotal'); if (sEl) sEl.innerText = formatVND(sub);
+            const tEl = document.getElementById('cart-tax-amount'); if (tEl) tEl.innerText = '+' + formatVND(tax);
+            return { on, rate, tax, grand: sub + tax };
+        }
         function renderCart() {
             const container = document.getElementById('cart-items');
             if (!container) return;
             if (cart.length === 0) { 
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Giỏ hàng trống</p>`; 
-                document.getElementById('cart-total-price').innerText = '0 ₫'; const qEl = document.getElementById('cart-total-qty'); if (qEl) qEl.innerText = '0'; 
+                cartTaxInfo(0); document.getElementById('cart-total-price').innerText = '0 ₫'; const qEl = document.getElementById('cart-total-qty'); if (qEl) qEl.innerText = '0'; 
                 return; 
             }
             let total = 0, qty = 0;
@@ -2756,14 +2781,15 @@ store.init(render);
                 </div>`;
             }).join('');
             document.getElementById('cart-total-qty').innerText = qty;
-            document.getElementById('cart-total-price').innerText = formatVND(total);
+            document.getElementById('cart-total-price').innerText = formatVND(cartTaxInfo(total).grand);
         }
 
+        window.addEventListener('load', () => setTimeout(() => { try { renderCart(); } catch (e) {} }, 800));
         function removeFromCart(id) {
             cart = cart.filter(i => String(i.id) !== String(id));
             renderCart();
         }
-        function clearCart() { cart = []; renderCart(); }
+        function clearCart() { cart = []; const tcb = document.getElementById('order-apply-tax'); if (tcb) tcb.checked = false; renderCart(); }
 
         function esc(v) {
             return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2853,6 +2879,7 @@ store.init(render);
                 return { ...item, qty, price, cost: Number(p.importPrice) || 0 };
             });
 
+            const taxInfo = cartTaxInfo(total);
             currentInvoiceOrder = { 
                 id: generateTransactionId('HD'), 
                 timestamp: orderTs,
@@ -2861,8 +2888,9 @@ store.init(render);
                 totalQty: lines.reduce((sq, l) => sq + (Number(l.qty) || 0), 0),
                 type: 'EXPORT', 
                 partner: getSelectedCustomerName(), ...(getSelectedCustomerId() ? { customerId: getSelectedCustomerId() } : {}), 
-                items: lines, 
-                total: total 
+                items: lines,
+                total: taxInfo.grand,
+                ...(taxInfo.on && taxInfo.tax > 0 ? { subtotal: total, taxRate: taxInfo.rate, tax: taxInfo.tax } : {})
             };
 
             window.historyData.unshift(currentInvoiceOrder);
@@ -2876,6 +2904,16 @@ store.init(render);
             // GÁN GIÁ TRỊ VÀO PHẦN TỬ THẺ ĐÃ ĐƯỢC BỔ SUNG TRONG MODAL HÓA ĐƠN
             const invTotalEl = document.getElementById('inv-total-price');
             if (invTotalEl) invTotalEl.innerText = formatVND(currentInvoiceOrder.total);
+            const invTaxRows = document.getElementById('inv-tax-rows');
+            if (invTaxRows) {
+                const hasTax = Number(currentInvoiceOrder.tax) > 0;
+                invTaxRows.classList.toggle('hidden', !hasTax);
+                if (hasTax) {
+                    document.getElementById('inv-subtotal').innerText = formatVND(currentInvoiceOrder.subtotal);
+                    document.getElementById('inv-tax-label').innerText = 'Thuế (' + String(+Number(currentInvoiceOrder.taxRate).toFixed(2)).replace('.', ',') + '%):';
+                    document.getElementById('inv-tax').innerText = '+' + formatVND(currentInvoiceOrder.tax);
+                }
+            }
 
             invoiceCurrentPage = 1;
             renderInvoiceItems();
@@ -2976,7 +3014,7 @@ store.init(render);
                     <td class="px-6 py-4 text-xs text-slate-500">${esc(h.date)}</td>
                     <td class="px-6 py-4">${esc(h.partner)}</td>
                     <td class="px-6 py-4 text-xs">${h.items.map(i => `${esc(i.name)} (x${i.qty})`).join(', ')}</td>
-                    <td class="px-6 py-4 text-right font-bold text-blue-600">${formatVND(h.total)}<div class="text-[11px] font-medium text-indigo-600">Lãi: ${formatVND(pr.profit)}${pr.estimated ? ' (ước tính)' : ''}</div></td>
+                    <td class="px-6 py-4 text-right font-bold text-blue-600">${formatVND(h.total)}${Number(h.tax) > 0 ? `<div class="text-[11px] font-medium text-amber-600">Gồm thuế ${String(+Number(h.taxRate).toFixed(2)).replace('.', ',')}%: ${formatVND(h.tax)}</div>` : ''}<div class="text-[11px] font-medium text-indigo-600">Lãi: ${formatVND(pr.profit)}${pr.estimated ? ' (ước tính)' : ''}</div></td>
                     <td class="px-6 py-4 text-center"><button onclick="deleteTransaction('${h.id}', ${h.timestamp || 0})" class="px-3 py-1 bg-rose-50 text-rose-600 rounded text-xs border border-rose-200">Xóa</button></td>
                 </tr>`;
             }).join('');
@@ -4814,7 +4852,7 @@ store.init(render);
     const rate = parseFloat(String($('tax-rate').value).replace(',', '.'));
     if (!isFinite(rate) || rate < 0 || rate >= 100) { showToast('Thuế suất không hợp lệ (0 - 99,99%)', 'error'); return; }
     window.taxConfig = { configured: true, rate, ids: [...sel] };
-    saveData(); refreshCustomerViews(); closeTaxConfig(); showToast('Đã lưu cấu hình thuế.');
+    saveData(); refreshCustomerViews(); closeTaxConfig(); try { renderCart(); } catch (e) {} showToast('Đã lưu cấu hình thuế.');
   };
 
   // Nhãn mô tả kỳ doanh thu ở thẻ "Tổng Doanh Thu"
@@ -4903,7 +4941,10 @@ store.init(render);
   function totalBlock(h) {
     if (h.type === 'ADJUST') return '';
     const qty = items(h).reduce((s, i) => s + num(i.qty), 0);
-    return `<div style="margin-top:12px;font-size:12.5px;color:${MUTED}">Tổng số lượng: <b style="color:${INK}">${qty}</b> · ${items(h).length} mặt hàng</div>
+    const tx = h.type === 'EXPORT' && num(h.tax) > 0
+      ? `<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:${MUTED}"><span>Tạm tính</span><span>${money(num(h.subtotal))}</span></div>` +
+        `<div style="display:flex;justify-content:space-between;margin-top:2px;font-size:12.5px;color:${MUTED}"><span>Thuế (${String(+num(h.taxRate).toFixed(2)).replace('.', ',')}%)</span><span>+${money(num(h.tax))}</span></div>` : '';
+    return `<div style="margin-top:12px;font-size:12.5px;color:${MUTED}">Tổng số lượng: <b style="color:${INK}">${qty}</b> · ${items(h).length} mặt hàng</div>${tx}
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:10px;border-top:1.5px solid ${INK}">
         <b style="font-size:14px">${meta(h).sum}:</b><b style="font-size:18px;color:${BRAND}">${money(total(h))}</b></div>`;
   }
@@ -5009,7 +5050,11 @@ store.init(render);
     const m = meta(h), sp = tableSpec(h);
     const aoa = [[m.title], ['Mã', h.id], ['Thời gian', h.date || ''], [m.who, h.partner || ''], [], sp.head];
     items(h).forEach((it, k) => aoa.push(sp.x(it, k + 1)));
-    if (h.type !== 'ADJUST') aoa.push([], ['', '', '', '', m.sum, total(h)]);
+    if (h.type !== 'ADJUST') {
+      aoa.push([]);
+      if (h.type === 'EXPORT' && num(h.tax) > 0) aoa.push(['', '', '', '', 'Tạm tính', num(h.subtotal)], ['', '', '', '', 'Thuế (' + String(+num(h.taxRate).toFixed(2)).replace('.', ',') + '%)', num(h.tax)]);
+      aoa.push(['', '', '', '', m.sum, total(h)]);
+    }
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 38 }, { wch: 11 }, { wch: 18 }, { wch: 18 }];
     const wb = XLSX.utils.book_new();
@@ -5214,7 +5259,7 @@ store.init(render);
     const before = window.historyData.length;
     _processExport.apply(this, arguments);
     if (window.historyData.length > before) {
-      const order = currentInvoiceOrder || window.historyData[0], o = loadOpts();    
+      const order = currentInvoiceOrder || window.historyData[0], o = loadOpts();
       if (order && o.pdf) window.downloadPDF(order);
       if (order && o.xlsx) setTimeout(() => window.downloadExcel(order), 600);
     }
