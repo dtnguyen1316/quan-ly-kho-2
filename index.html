@@ -1094,13 +1094,6 @@ const firebaseConfig = {
   messagingSenderId: "83255259757",
   appId: "1:83255259757:web:aa18ffeba20d2950428564"
 };
-/* Firebase CŨ của file lương: chỉ đọc để tự chuyển dữ liệu sang Firebase dùng chung */
-const OLD_CFG = {
-  apiKey: "AIzaSyDVWmmmrr4yqzC7_xFZ7bROIZijZGNIwRQ",
-  authDomain: "quanlytienluong-7d2f4.firebaseapp.com",
-  databaseURL: "https://quanlytienluong-7d2f4-default-rtdb.asia-southeast1.firebasedatabase.app/",
-  projectId: "quanlytienluong-7d2f4"
-}, OLD_ROOT = 'luong';
 /* ==================================================== */
 
 const useFb = !!(firebaseConfig.apiKey && firebaseConfig.databaseURL && window.firebase);
@@ -1115,13 +1108,7 @@ const store = {
       firebase.initializeApp(firebaseConfig);
       db = firebase.database().ref(ROOT);
       document.getElementById('mode').textContent = 'Firebase dùng chung với kho';
-      const attach = () => db.on('value', s => { data = norm(s.val()||{}); render(); if(!seedDone){ seedDone = true; seedAll(); } });
-      /* Chuyển dữ liệu từ Firebase cũ sang (chỉ chạy 1 lần, TRƯỚC khi nạp danh sách mẫu để không ghi đè dữ liệu cũ) */
-      migrateOld(false).then(r => {
-        if(r && r.error){ seedDone = true; showMigrateWarn(r.error); }
-        else if(r && r.copied){ setTimeout(() => toast('Đã tự chuyển dữ liệu Tiền công thợ từ hệ thống cũ sang Firebase dùng chung.'), 700); }
-        attach();
-      });
+      db.on('value', s => { data = norm(s.val()||{}); render(); if(!seedDone){ seedDone = true; seedAll(); } });
     } else {
       try{ data = norm(JSON.parse(localStorage.getItem(ROOT))||{}); }catch(e){}
       document.getElementById('setup').style.display = 'block';
@@ -1270,7 +1257,6 @@ function shell(c){
       <button onclick="this.closest('details').open=false;addGroup()"><i class="fa-solid fa-folder-plus"></i> Thêm nhóm mới</button>
       <button onclick="this.closest('details').open=false;reseedWorkers()"><i class="fa-solid fa-rotate"></i> Nạp lại danh sách thợ ban đầu</button>
       <button onclick="this.closest('details').open=false;exportCsv('workers')"><i class="fa-solid fa-file-csv"></i> Xuất CSV lương</button>
-      <button onclick="this.closest('details').open=false;importOld()"><i class="fa-solid fa-cloud-arrow-down"></i> Chuyển dữ liệu từ hệ thống cũ</button>
     </div></details>`:''}
     ${c==='employees'?`<button class="ghost" onclick="reseedEmp()" title="Thêm nhân viên từ Tiền Công Thợ còn thiếu">↻ Lấy danh sách từ Tiền Công Thợ</button>`:''}
     ${isS?`<button class="ghost" onclick="reseedSales()" title="Thêm lại người mua ban đầu còn thiếu">↻ Nạp danh sách người mua</button>`:''}
@@ -1698,42 +1684,6 @@ function render(){
   Object.keys(CFG).forEach(c => renderColl(c, hist));
 }
 
-/* --- Chuyển dữ liệu từ Firebase cũ --- */
-const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('quá thời gian chờ kết nối')), ms))]);
-async function migrateOld(force){
-  const flagRef = firebase.database().ref('kho_hang/luong_migrated');
-  try{
-    if(!force){
-      if((await withTimeout(flagRef.once('value'), 12000)).exists()) return {skipped:true};
-      if((await withTimeout(db.once('value'), 12000)).exists()){ await flagRef.set({at:Date.now(), note:'đích đã có dữ liệu, không ghi đè'}); return {skipped:true}; }
-    }
-    const oldApp = firebase.apps.find(a => a.name==='old') || firebase.initializeApp(OLD_CFG, 'old');
-    const snap = await withTimeout(oldApp.database().ref(OLD_ROOT).once('value'), 15000);
-    if(!snap.exists()){ if(!force) await flagRef.set({at:Date.now(), from:OLD_CFG.projectId, copied:false, note:'nguồn trống'}); return {empty:true}; }
-    await db.set(snap.val());
-    await flagRef.set({at:Date.now(), from:OLD_CFG.projectId, copied:true});
-    return {copied:true};
-  }catch(e){ return {error:(e && e.message) || String(e)}; }
-}
-function showMigrateWarn(msg){
-  const el = document.getElementById('setup');
-  el.innerHTML = 'Chưa chuyển được dữ liệu từ hệ thống cũ (' + esc(msg) + '). Danh sách mẫu chưa được nạp để tránh đè dữ liệu. <button class="ghost" onclick="retryMigrate()">Thử lại</button>';
-  el.style.display = 'block';
-}
-async function retryMigrate(){
-  const r = await migrateOld(false);
-  if(r.error) return showMigrateWarn(r.error);
-  document.getElementById('setup').style.display = 'none';
-  toast(r.copied ? 'Đã chuyển dữ liệu từ hệ thống cũ.' : 'Không có gì cần chuyển.');
-}
-async function importOld(){
-  if(!useFb) return alert('Đang ở chế độ thử nghiệm, chưa kết nối Firebase.');
-  if(!confirm('Sao chép TOÀN BỘ dữ liệu Tiền công thợ từ Firebase cũ sang Firebase dùng chung với kho?\nDữ liệu lương hiện có ở Firebase dùng chung sẽ bị GHI ĐÈ.')) return;
-  const r = await migrateOld(true);
-  if(r.error) return alert('Không chuyển được: ' + r.error);
-  toast(r.copied ? 'Đã chuyển dữ liệu từ hệ thống cũ.' : 'Hệ thống cũ chưa có dữ liệu để chuyển.');
-}
-
 store.init(render);
 
 <\/script></body></html></script>
@@ -2097,8 +2047,8 @@ store.init(render);
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
-        import { getDatabase, ref, update, onValue } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-database.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, update, onValue, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB5u2TwGLx6d7xJsgyFVG8KVNJOqpq69uY",
@@ -2132,39 +2082,117 @@ store.init(render);
             else setCloudStatus('offline', 'Mất kết nối Firebase');
         }, onSyncError);
 
+        /* ===== ĐỒNG BỘ AN TOÀN (gộp thay đổi, không ghi đè cả mảng) =====
+           - Mỗi lần lưu chỉ gửi phần THAY ĐỔI so với lần đồng bộ trước (thêm / xóa / sửa trường).
+           - Tồn kho gửi dạng "chênh lệch" (+/-) và được áp dụng bằng transaction trên server:
+             nếu hai máy cùng bán, cả hai đều được trừ; nếu không đủ hàng thì đơn bị từ chối. */
+        const asArr = d => d ? (Array.isArray(d) ? d.filter(Boolean) : Object.values(d).filter(Boolean)) : [];
+        const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.keys(x).sort().reduce((o, f) => (o[f] = x[f], o), {}) : x);
+        const keyById = x => (x && x.id !== undefined && x.id !== null) ? String(x.id) : 'j:' + canon(x);
+        const keyHist = h => (h && h.id !== undefined && h.id !== null) ? String(h.id) + '|' + (h.timestamp || '') : 'j:' + canon(h);
+        const keyStr = x => String(x);
+        const COLLS = {
+            products:   { path: 'kho_hang/products',   key: keyById, front: false, local: () => window.products || [] },
+            customers:  { path: 'kho_hang/customers',  key: keyById, front: false, local: () => window.customers || [] },
+            categories: { path: 'kho_hang/categories', key: keyStr,  front: false, local: () => window.categories || [] },
+            history:    { path: 'kho_hang/history',    key: keyHist, front: true,  local: () => window.historyData || [] }
+        };
+        const base = { maps: {}, tax: null };
+        const mapOf = (arr, key) => { const m = new Map(); arr.forEach(x => m.set(key(x), canon(x))); return m; };
+        const rebase = name => { base.maps[name] = mapOf(COLLS[name].local(), COLLS[name].key); };
+
+        function diffList(local, baseMap, key) {
+            const ops = [], seen = new Set();
+            local.forEach(L => {
+                const k = key(L); if (seen.has(k)) return; seen.add(k);
+                const lj = canon(L), bj = baseMap.get(k);
+                if (bj === undefined) { ops.push({ t: 'add', k, v: JSON.parse(lj) }); return; }
+                if (bj === lj) return;
+                const b = JSON.parse(bj), set = {}, del = [], delta = {};
+                new Set([...Object.keys(b), ...Object.keys(L)]).forEach(f => {
+                    if (canon(b[f]) === canon(L[f])) return;
+                    if (f === 'stock') delta.stock = (Number(L.stock) || 0) - (Number(b.stock) || 0);
+                    else if (L[f] === undefined) del.push(f);
+                    else set[f] = JSON.parse(canon(L[f]));
+                });
+                ops.push({ t: 'set', k, set, del, delta, name: L.name });
+            });
+            baseMap.forEach((bj, k) => { if (!seen.has(k)) ops.push({ t: 'del', k }); });
+            return ops;
+        }
+
+        function applyOps(serverArr, ops, def, conflicts) {
+            let arr = serverArr.slice();
+            const idx = new Map(); arr.forEach((x, i) => idx.set(def.key(x), i));
+            const removed = new Set(), added = [], addedKeys = new Set();
+            ops.forEach(op => {
+                if (op.t === 'del') { removed.add(op.k); return; }
+                if (op.t === 'add') { if (!idx.has(op.k) && !addedKeys.has(op.k)) { added.push(op.v); addedKeys.add(op.k); } return; }
+                const i = idx.get(op.k); if (i === undefined) return;
+                const cur = Object.assign({}, arr[i], op.set);
+                op.del.forEach(f => delete cur[f]);
+                if (op.delta && op.delta.stock !== undefined) {
+                    const have = Number(cur.stock) || 0, ns = have + op.delta.stock;
+                    if (op.delta.stock < 0 && ns < 0) conflicts.push({ name: op.name || cur.name || op.k, have, need: -op.delta.stock });
+                    cur.stock = ns;
+                }
+                arr[i] = cur;
+            });
+            arr = arr.filter(x => !removed.has(def.key(x)));
+            return def.front ? added.concat(arr) : arr.concat(added);
+        }
+
+        async function txnList(name, ops, seedMap) {
+            const def = COLLS[name];
+            let conflicts = [];
+            const res = await runTransaction(ref(database, def.path), cur => {
+                conflicts = [];
+                let serverArr = asArr(cur);
+                if (cur === null && seedMap) serverArr = Array.from(seedMap.values()).map(j => JSON.parse(j));
+                const out = applyOps(serverArr, ops, def, conflicts);
+                if (conflicts.length) return;
+                return out;
+            });
+            if (conflicts.length) return { ok: false, conflicts };
+            return { ok: !!res.committed, value: asArr(res.snapshot && res.snapshot.val()) };
+        }
+
+        const handlers = {};
         function setupRealtimeSync() {
-            const listen = (path, cb) => onValue(ref(database, path), cb, onSyncError);
-            listen('kho_hang/categories', (snap) => {
+            const listen = (name, path, cb) => { handlers[name] = cb; onValue(ref(database, path), cb, onSyncError); };
+            listen('categories', 'kho_hang/categories', (snap) => {
                 const data = snap.val();
-                window.categories = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : ['Điện thoại', 'Laptop', 'Phụ kiện', 'Gia dụng'];
+                window.categories = data ? asArr(data) : ['Điện thoại', 'Laptop', 'Phụ kiện', 'Gia dụng'];
+                rebase('categories');
                 if (typeof window.updateCategoryDropdowns === 'function') window.updateCategoryDropdowns();
                 if (!document.getElementById('tab-categories').classList.contains('hidden')) window.renderCategories();
             });
-            listen('kho_hang/products', (snap) => {
-                const data = snap.val();
-                window.products = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+            listen('products', 'kho_hang/products', (snap) => {
+                window.products = asArr(snap.val());
+                rebase('products');
                 if (typeof window.updateChartDropdowns === 'function') window.updateChartDropdowns();
                 if (typeof window.updateDashboard === 'function') window.updateDashboard();
                 if (typeof window.renderProducts === 'function') window.renderProducts();
                 if (typeof window.renderPosProducts === 'function') window.renderPosProducts();
                 if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
             });
-            listen('kho_hang/customers', (snap) => {
-                const data = snap.val();
-                window.customers = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+            listen('customers', 'kho_hang/customers', (snap) => {
+                window.customers = asArr(snap.val());
+                rebase('customers');
                 if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
             });
-            listen('kho_hang/taxConfig', (snap) => {
+            listen('tax', 'kho_hang/taxConfig', (snap) => {
                 const d = snap.val();
                 if (d) {
                     window.taxConfig = { configured: !!d.configured, rate: Number(d.rate), ids: Array.isArray(d.ids) ? d.ids.filter(Boolean) : Object.values(d.ids || {}) };
+                    base.tax = canon(window.taxConfig);
                     try { localStorage.setItem('app_tax_cfg', JSON.stringify(window.taxConfig)); } catch (e) {} try { renderCart(); } catch (e) {}
                 }
                 if (typeof window.refreshCustomerViews === 'function') window.refreshCustomerViews();
             });
-            listen('kho_hang/history', (snap) => {
-                const data = snap.val();
-                window.historyData = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+            listen('history', 'kho_hang/history', (snap) => {
+                window.historyData = asArr(snap.val());
+                rebase('history');
                 if (typeof window.refreshCustomerViews === 'function') setTimeout(window.refreshCustomerViews, 0);
                 if (typeof window.updateDashboard === 'function') window.updateDashboard();
                 if (!document.getElementById('tab-import-history').classList.contains('hidden')) window.renderImportHistory();
@@ -2172,7 +2200,69 @@ store.init(render);
             });
         }
 
-        window.saveDataToCloud = async function() {
+        async function resyncAll() {
+            const paths = { products: 'kho_hang/products', customers: 'kho_hang/customers', categories: 'kho_hang/categories', history: 'kho_hang/history', tax: 'kho_hang/taxConfig' };
+            for (const n of Object.keys(paths)) {
+                try { const snap = await get(ref(database, paths[n])); if (handlers[n]) handlers[n](snap); } catch (e) { console.warn('resync', n, e); }
+            }
+        }
+
+        function handleStockConflict(conflicts) {
+            const msg = 'Không lưu được đơn: tồn kho vừa thay đổi ở thiết bị khác (' + conflicts.map(c => c.name + ': còn ' + c.have + ', cần ' + c.need).join('; ') + '). Dữ liệu đã được làm mới, vui lòng lập lại đơn.';
+            if (typeof window.showToast === 'function') window.showToast(msg, 'error');
+            const inv = document.getElementById('invoice-modal'); if (inv) inv.classList.add('hidden');
+            return resyncAll();
+        }
+
+        function buildPlan() {
+            const plan = {}, prev = {};
+            Object.keys(COLLS).forEach(name => {
+                const def = COLLS[name], old = base.maps[name];
+                const baseMap = old || new Map();   // chưa có dữ liệu server: chỉ THÊM mục mới, không xóa/ghi đè
+                const ops = diffList(def.local(), baseMap, def.key);
+                prev[name] = old;
+                if (ops.length) plan[name] = ops;
+                base.maps[name] = mapOf(def.local(), def.key);
+            });
+            if (window.taxConfig) {
+                const t = canon(window.taxConfig);
+                if (t !== base.tax) { plan.tax = JSON.parse(t); base.tax = t; }
+            }
+            return Object.keys(plan).length ? { plan, prev } : null;
+        }
+
+        let saveChain = Promise.resolve();
+        async function execPlan({ plan, prev }) {
+            const done = new Set();
+            let mergedHistory = null;
+            try {
+                for (const name of ['products', 'customers', 'categories', 'history']) {
+                    if (!plan[name]) continue;
+                    const r = await txnList(name, plan[name], prev[name]);
+                    if (!r.ok) {
+                        if (r.conflicts && r.conflicts.length) { await handleStockConflict(r.conflicts); return false; }
+                        throw new Error('Firebase không xác nhận thay đổi (' + name + ')');
+                    }
+                    done.add(name);
+                    if (name === 'history') mergedHistory = r.value;
+                }
+                const upd = {};
+                if (plan.tax) upd.taxConfig = plan.tax;
+                if ((plan.history || plan.customers) && window.buildCustomerQtyIndex) {
+                    const keep = window.historyData;
+                    if (mergedHistory) window.historyData = mergedHistory;
+                    try { upd.qtyByCustomerDate = JSON.parse(JSON.stringify(window.buildCustomerQtyIndex() || {})); } finally { window.historyData = keep; }
+                }
+                if (Object.keys(upd).length) await update(ref(database, 'kho_hang'), upd);
+                return true;
+            } catch (err) {
+                Object.keys(COLLS).forEach(n => { if (plan[n] && !done.has(n)) base.maps[n] = prev[n]; });
+                onSyncError(err);
+                return false;
+            }
+        }
+
+        window.saveDataToCloud = function() {
             try {
                 localStorage.setItem('app_products', JSON.stringify(window.products));
                 localStorage.setItem('app_categories', JSON.stringify(window.categories));
@@ -2184,21 +2274,25 @@ store.init(render);
             if (!window.cloudConnected && typeof window.showToast === 'function') {
                 window.showToast('Đang offline: thay đổi chỉ lưu tạm trên máy này.', 'error');
             }
+            const job = buildPlan();           // tính phần thay đổi NGAY, trước khi có thay đổi tiếp theo
+            if (!job) return Promise.resolve(true);
+            const run = saveChain.then(() => execPlan(job));
+            saveChain = run.catch(() => {});
+            return run;
+        };
+
+        /* Kiểm tra tồn kho THẬT trên server trước khi thanh toán (offline thì bỏ qua, transaction vẫn bảo vệ khi lưu) */
+        window.verifyStockOnServer = async function(items) {
             try {
-                const clean = (v) => JSON.parse(JSON.stringify(v || []));
-                await update(ref(database, 'kho_hang'), {
-                    products: clean(window.products),
-                    categories: clean(window.categories),
-                    history: clean(window.historyData),
-                    customers: clean(window.customers),
-                    qtyByCustomerDate: JSON.parse(JSON.stringify((window.buildCustomerQtyIndex && window.buildCustomerQtyIndex()) || {})),
-                    ...(window.taxConfig ? { taxConfig: JSON.parse(JSON.stringify(window.taxConfig)) } : {})
+                const snap = await Promise.race([get(ref(database, 'kho_hang/products')), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000))]);
+                const arr = asArr(snap.val()), bad = [];
+                items.forEach(it => {
+                    const p = arr.find(x => String(x.id) === String(it.id)), need = Number(it.qty) || 0;
+                    if (!p) bad.push('"' + it.name + '" không còn trên hệ thống');
+                    else if (need > (Number(p.stock) || 0)) bad.push('"' + p.name + '": chỉ còn ' + (Number(p.stock) || 0) + ', đơn cần ' + need);
                 });
-                return true;
-            } catch (err) {
-                onSyncError(err);
-                return false;
-            }
+                return { ok: bad.length === 0, msg: bad.join('; '), handler: handlers.products ? () => handlers.products(snap) : null };
+            } catch (e) { return { ok: true, offline: true }; }
         };
         setupRealtimeSync();
     </script>
@@ -2978,11 +3072,20 @@ store.init(render);
             item.price = cartBasePrice(item);
             renderCart();
         }
+        function cartCostOf(item) {
+            const p = window.products.find(x => String(x.id) === String(item.id));
+            return p ? (Number(p.importPrice) || 0) : 0;
+        }
+        function cartBelowCost(item) {
+            const c = cartCostOf(item);
+            return c > 0 && (Number(item.price) || 0) < c;
+        }
         function cartPriceEditor(item) {
             const base = cartBasePrice(item), changed = Number(item.price) !== base;
             return `<div class="flex items-center gap-1">
                 <input type="text" inputmode="numeric" value="${(Number(item.price) || 0).toLocaleString('vi-VN')}" onfocus="this.select()" onchange="setCartPrice('${item.id}', this.value)" aria-label="Giá bán tạm thời" title="Sửa giá chỉ cho đơn này" class="w-24 h-6 text-[11px] border rounded px-1.5 py-0 outline-none focus:ring-2 focus:ring-blue-500 ${changed ? 'border-amber-400 bg-amber-50 text-amber-700 font-semibold' : 'border-slate-200 text-slate-600'}">
                 <span class="text-xs text-slate-400">₫</span>
+                ${cartBelowCost(item) ? `<span class="text-[10px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded" title="Giá vốn: ${formatVND(cartCostOf(item))}">Dưới giá vốn</span>` : ''}
                 ${changed ? `<button type="button" onclick="resetCartPrice('${item.id}')" title="Về giá gốc ${formatVND(base)}" aria-label="Về giá gốc" class="text-[11px] text-amber-600 hover:text-amber-800 px-1">↺ ${formatVND(base)}</button>` : ''}
             </div>`;
         }
@@ -3127,6 +3230,16 @@ store.init(render);
                 showToast('Không thể thanh toán - ' + problems.join('; '), 'error');
                 renderCart();
                 if (typeof renderPosProducts === 'function') renderPosProducts();
+                return;
+            }
+
+            const lossLines = cart.filter(cartBelowCost);
+            if (lossLines.length > 0 && !window.__lossConfirmed) {
+                const lossAmt = lossLines.reduce((sum, i) => sum + (cartCostOf(i) - (Number(i.price) || 0)) * (Number(i.qty) || 0), 0);
+                showConfirmModal('Có ' + lossLines.length + ' mặt hàng bán DƯỚI GIÁ VỐN (' + lossLines.map(i => i.name).join(', ') + '). Lỗ ước tính ' + formatVND(lossAmt) + '. Vẫn thanh toán?', () => {
+                    window.__lossConfirmed = true;
+                    try { processExport(); } finally { window.__lossConfirmed = false; }
+                }, 'Vẫn bán');
                 return;
             }
 
@@ -6499,6 +6612,21 @@ html.dark .pd-tile.pd-out{--sc:#fda4af;--sb:rgba(244,63,94,.2)}
   };
   init();
   window.addEventListener('load', () => { init(); T.forEach(t => st[t.id] && apply(st[t.id])); });
+})();
+</script>
+<script>
+/* Chặn thanh toán khi tồn kho thật trên server không đủ (sửa lỗi bán âm kho khi nhiều máy cùng bán) */
+(function () {
+  const _pe = processExport; let gating = false, verified = false;
+  processExport = function () {
+    if (verified || gating || typeof cart === 'undefined' || cart.length === 0 || !window.verifyStockOnServer) return _pe.apply(this, arguments);
+    gating = true; const self = this, args = arguments;
+    window.verifyStockOnServer(cart).then(r => {
+      gating = false;
+      if (!r.ok) { if (r.handler) r.handler(); showToast('Không thể thanh toán - ' + r.msg, 'error'); return; }
+      verified = true; try { _pe.apply(self, args); } finally { verified = false; }
+    }).catch(() => { gating = false; _pe.apply(self, args); });
+  };
 })();
 </script>
 </body>
