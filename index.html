@@ -2382,7 +2382,7 @@ function afterLoad(){
                 </div>
                 <div id="up-list" class="bg-white rounded-xl border border-slate-200 overflow-hidden"></div>
                 <div id="up-pager" class="dbt-pager"></div>
-                <p class="text-xs text-slate-500">Chỉ tính các toa từ 15:15 ngày 07/12/2026 trở đi. Toa chưa thanh toán là các đơn bán chưa bấm "Thanh toán". Bấm biểu tượng tiền để thanh toán (tự trừ Tiền Gối Đầu nếu toa nằm trong đó) hoặc biểu tượng mắt để xem chi tiết.</p>
+                <p class="text-xs text-slate-500">Chỉ tính các toa từ 15:15 ngày 07/12/2026 trở đi, không gồm nhóm khách TG và TỈNH. Toa chưa thanh toán là các đơn bán chưa bấm "Thanh toán". Bấm biểu tượng tiền để thanh toán (tự trừ Tiền Gối Đầu nếu toa nằm trong đó) hoặc biểu tượng mắt để xem chi tiết.</p>
             </section>
 
             <section id="tab-debt" class="tab-content hidden space-y-3">
@@ -6285,9 +6285,10 @@ html.dark .up-head{color:#94a3b8}
     return c ? { key: String(c.id), name: c.name, group: c.group || '' } : { key: 'n:' + (nm || 'khách lẻ').toLowerCase(), name: nm || 'Khách lẻ', group: '' };
   }
   /* toa chưa thanh toán = đơn bán (EXPORT) chưa đánh dấu đã thanh toán; bỏ các dòng điều chỉnh tổng mua / số lượng */
+  const SKIP_GROUPS = ['tg', 'tinh'];   // không đưa nhóm TG và TỈNH vào tab
   function baseRows() {
     return (window.historyData || []).filter(o => o && o.type === 'EXPORT' && !o.paid && !o.upHidden && !o.adjust && !String(o.id || '').startsWith('ADJQ-') && num(o.total) > 0)
-      .map(o => ({ o, c: custOf(o), t: tsOf(o), total: num(o.total) })).filter(x => x.t >= START);
+      .map(o => ({ o, c: custOf(o), t: tsOf(o), total: num(o.total) })).filter(x => x.t >= START && !SKIP_GROUPS.includes(fold(x.c.group).trim()));
   }
   function range() {
     if (U.mode === 'year') return [new Date(U.year, 0, 1), new Date(U.year + 1, 0, 1)];
