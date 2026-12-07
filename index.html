@@ -2382,7 +2382,7 @@ function afterLoad(){
                 </div>
                 <div id="up-list" class="bg-white rounded-xl border border-slate-200 overflow-hidden"></div>
                 <div id="up-pager" class="dbt-pager"></div>
-                <p class="text-xs text-slate-500">Toa chưa thanh toán là các đơn bán chưa bấm "Thanh toán". Bấm biểu tượng tiền để thanh toán (tự trừ Tiền Gối Đầu nếu toa nằm trong đó) hoặc biểu tượng mắt để xem chi tiết.</p>
+                <p class="text-xs text-slate-500">Chỉ tính các toa từ 15:15 ngày 07/12/2026 trở đi. Toa chưa thanh toán là các đơn bán chưa bấm "Thanh toán". Bấm biểu tượng tiền để thanh toán (tự trừ Tiền Gối Đầu nếu toa nằm trong đó) hoặc biểu tượng mắt để xem chi tiết.</p>
             </section>
 
             <section id="tab-debt" class="tab-content hidden space-y-3">
@@ -5287,7 +5287,7 @@ function afterLoad(){
       if (window.setPendingCustomerName) setPendingCustomerName('');
       if (window.syncCustomerPicker) syncCustomerPicker();
       if (window.resetOrderDate) resetOrderDate();
-      if (created) { refreshCustomerViews(); showToast('Đã tự thêm khách hàng mới: ' + created.name); }
+      if (created) { refreshCustomerViews(); showToast('Đã tự thêm khách hàng mới: ' + created.name + (currentInvoiceOrder && currentInvoiceOrder.debtAdded ? ' · Tiền gối đầu: ' + formatVND(created.debt) : '')); }
     } else if (created) { // thanh toán thất bại: hoàn tác việc thêm khách
       window.customers = list().filter(c => c.id !== created.id);
       updateCustomerSelect(); if (selEl) selEl.value = '';
@@ -6212,7 +6212,7 @@ html.dark .cg-tag.cg-none{background:rgba(255,255,255,.06);color:#94a3b8}
 
 
 <style id="up-css">
-.up-head,.up-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(5.5rem,auto) 4.6rem;gap:.75rem;align-items:center;padding:.6rem .9rem}
+.up-head,.up-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(5.5rem,auto) 7rem;gap:.75rem;align-items:center;padding:.6rem .9rem}
 .up-head{font-size:11px;font-weight:600;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0}
 .up-row{border-top:1px solid #e2e8f0}
 .up-row:first-child{border-top:0}
@@ -6224,6 +6224,8 @@ html.dark .cg-tag.cg-none{background:rgba(255,255,255,.06);color:#94a3b8}
 .up-btn:hover{background:#f1f5f9;color:#0f172a}
 .up-btn.pay{color:#047857;border-color:#a7f3d0}
 .up-btn.pay:hover{background:#ecfdf5}
+.up-btn.del{color:#e11d48;border-color:#fecdd3}
+.up-btn.del:hover{background:#fff1f2;color:#be123c}
 .up-acts{display:flex;gap:.35rem;justify-content:flex-end}
 @media(max-width:640px){
   .up-head{display:none}
@@ -6253,6 +6255,8 @@ html.dark .up-head{color:#94a3b8}
   const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const U = { mode: 'all', year: now.getFullYear(), month: now.getMonth(), day: ymd(now), from: ymd(new Date(now.getFullYear(), now.getMonth(), 1)), to: ymd(now), cust: '', group: '', status: '', q: '', view: 'toa', page: 1, open: new Set() };
   let rowsCache = [];
+  /* Chỉ lấy toa từ 15:15 ngày 07/12/2026 (giờ Việt Nam) trở đi; toa cũ hơn không đưa vào tab */
+  const START = Date.parse('2026-12-07T15:15:00+07:00');
 
   const tsOf = o => num(o.timestamp) || (typeof parseDateString === 'function' ? (parseDateString(o.date).getTime() || 0) : 0);
   const fmtDT = t => { if (!t) return 'Không rõ ngày'; const d = new Date(t); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
@@ -6266,8 +6270,8 @@ html.dark .up-head{color:#94a3b8}
   }
   /* toa chưa thanh toán = đơn bán (EXPORT) chưa đánh dấu đã thanh toán; bỏ các dòng điều chỉnh tổng mua / số lượng */
   function baseRows() {
-    return (window.historyData || []).filter(o => o && o.type === 'EXPORT' && !o.paid && !o.adjust && !String(o.id || '').startsWith('ADJQ-') && num(o.total) > 0)
-      .map(o => ({ o, c: custOf(o), t: tsOf(o), total: num(o.total) }));
+    return (window.historyData || []).filter(o => o && o.type === 'EXPORT' && !o.paid && !o.upHidden && !o.adjust && !String(o.id || '').startsWith('ADJQ-') && num(o.total) > 0)
+      .map(o => ({ o, c: custOf(o), t: tsOf(o), total: num(o.total) })).filter(x => x.t >= START);
   }
   function range() {
     if (U.mode === 'year') return [new Date(U.year, 0, 1), new Date(U.year + 1, 0, 1)];
@@ -6301,7 +6305,7 @@ html.dark .up-head{color:#94a3b8}
     return '<div class="up-row" ' + a + '><div class="min-w-0"><div class="text-sm font-semibold text-slate-800 truncate">' + id + '</div><div class="text-xs text-slate-500">' + fmtDT(x.t) + tag + '</div></div>' +
       '<div class="up-mid min-w-0">' + mid + '</div>' +
       '<div class="text-right text-sm font-bold text-amber-600 whitespace-nowrap">' + money(x.total) + '</div>' +
-      '<div class="up-acts"><button type="button" class="up-btn" data-u="detail" ' + a + ' title="Xem chi tiết" aria-label="Xem chi tiết"><i class="fa-solid fa-eye"></i></button><button type="button" class="up-btn pay" data-u="pay" ' + a + ' title="Thanh toán" aria-label="Thanh toán"><i class="fa-solid fa-money-bill-wave"></i></button></div></div>';
+      '<div class="up-acts"><button type="button" class="up-btn" data-u="detail" ' + a + ' title="Xem chi tiết" aria-label="Xem chi tiết"><i class="fa-solid fa-eye"></i></button><button type="button" class="up-btn pay" data-u="pay" ' + a + ' title="Thanh toán" aria-label="Thanh toán"><i class="fa-solid fa-money-bill-wave"></i></button><button type="button" class="up-btn del" data-u="hide" ' + a + ' title="Xóa khỏi danh sách" aria-label="Xóa khỏi danh sách"><i class="fa-solid fa-trash"></i></button></div></div>';
   }
 
   /* ---------- ô lọc ---------- */
@@ -6340,6 +6344,9 @@ html.dark .up-head{color:#94a3b8}
     $('up-count').textContent = rows.length.toLocaleString('vi-VN'); $('up-total').textContent = money(sum); $('up-custn').textContent = custN;
     $('up-allnote').textContent = rows.length !== base.length ? 'Đang lọc: ' + rows.length + '/' + base.length + ' toa chưa thanh toán' : '';
 
+    const hiddenN = hiddenRows().length;
+    if (hiddenN) $('up-allnote').insertAdjacentHTML('beforeend', ' <button type="button" data-u="restore" class="underline text-blue-600">Hiện lại ' + hiddenN + ' toa đã xóa</button>');
+
     let items, head = '';
     if (U.view === 'cust') {
       const m = new Map();
@@ -6362,6 +6369,27 @@ html.dark .up-head{color:#94a3b8}
     } else box.innerHTML = head + slice.map(x => rowHtml(x, true)).join('');
   };
 
+  /* ---------- xóa khỏi danh sách: chỉ gắn cờ ẩn, không đụng tiền, tồn kho, gối đầu, doanh thu ---------- */
+  const hiddenRows = () => (window.historyData || []).filter(o => o && o.type === 'EXPORT' && o.upHidden && !o.paid && tsOf(o) >= START);
+  function saveHidden() {
+    try { saveData(); } catch (e) { console.error(e); }
+    window.renderUnpaid();
+  }
+  const findOrder = (id, ts) => (window.historyData || []).find(h => h.type === 'EXPORT' && String(h.id) === String(id) && (!ts || num(h.timestamp) === ts));
+  function hideOrder(id, ts) {
+    if (!findOrder(id, ts)) return;
+    showConfirmModal('Xóa toa ' + id + ' khỏi danh sách chưa thanh toán? Toa chỉ bị ẩn ở tab này; tiền gối đầu, tồn kho và doanh thu giữ nguyên.', () => {
+      const o = findOrder(id, ts); if (!o) return;   // tìm lại, phòng khi dữ liệu vừa đồng bộ
+      o.upHidden = true; saveHidden(); showToast('Đã xóa toa ' + id + ' khỏi danh sách.');
+    }, 'Xóa');
+  }
+  function restoreHidden() {
+    const list = hiddenRows(); if (!list.length) return;
+    showConfirmModal('Hiện lại ' + list.length + ' toa đã xóa khỏi danh sách?', () => {
+      hiddenRows().forEach(o => { delete o.upHidden; }); saveHidden();
+    }, 'Hiện lại');
+  }
+
   /* ---------- xuất CSV (theo bộ lọc hiện tại) ---------- */
   function exportCsv() {
     if (!rowsCache.length) { if (typeof showToast === 'function') showToast('Không có toa để xuất.', 'error'); return; }
@@ -6382,6 +6410,8 @@ html.dark .up-head{color:#94a3b8}
     else if (a === 'view') { U.view = b.dataset.v; rerender(); }
     else if (a === 'page') { U.page += Number(b.dataset.d); window.renderUnpaid(); }
     else if (a === 'csv') exportCsv();
+    else if (a === 'hide') hideOrder(b.dataset.id, num(b.dataset.ts));
+    else if (a === 'restore') restoreHidden();
     else if (a === 'tog') { const k = b.dataset.key; U.open.has(k) ? U.open.delete(k) : U.open.add(k); window.renderUnpaid(); }
     else if (a === 'detail') { if (window.openOrderDetail) window.openOrderDetail(b.dataset.id, num(b.dataset.ts)); }
     else if (a === 'pay') { if (window.toggleOrderPaid) window.toggleOrderPaid(b.dataset.id, num(b.dataset.ts)); }
@@ -6850,7 +6880,7 @@ html.dark .up-head{color:#94a3b8}
   function actions(h) {
     const a = `data-id="${E(h.id)}" data-ts="${num(h.timestamp)}"`;
     const b = (act, cls, ic, t) => `<button type="button" data-act="${act}" ${a} class="${cls}" title="${t}" aria-label="${t}"><i class="fa-solid ${ic}"></i></button>`;
-    return `<div class="pd-act">${b('view', 'v', 'fa-eye', 'Xem chi tiết')}${b('pdf', 'p', 'fa-file-pdf', 'Tải PDF')}${h.type === 'EXPORT' ? (h.paid ? b('pay', 'paidb', 'fa-circle-check', 'Đã thanh toán · bấm để hủy') : b('pay', 'pay', 'fa-money-bill-wave', 'Thanh toán')) + b('edit', 'e', 'fa-pen-to-square', 'Sửa đơn') : ''}${h.type === 'ADJUST' ? '' : b('del', 'd', 'fa-trash', 'Xóa')}</div>`;
+    return `<div class="pd-act">${b('view', 'v', 'fa-eye', 'Xem chi tiết')}${b('pdf', 'p', 'fa-file-pdf', 'Tải PDF')}${h.type === 'EXPORT' ? (h.paid ? b('pay', 'paidb', 'fa-circle-check', 'Đã thanh toán · bấm để hủy') : b('pay', 'pay', 'fa-money-bill-wave', 'Thanh toán')) + b('edit', 'e', 'fa-pen-to-square', 'Sửa đơn') : ''}${h.type === 'IMPORT' ? b('edit', 'e', 'fa-pen-to-square', 'Sửa phiếu nhập') : ''}${h.type === 'ADJUST' ? '' : b('del', 'd', 'fa-trash', 'Xóa')}</div>`;
   }
 
   /* ---- Hiển thị gọn: gom theo ngày, mỗi dòng 2 tầng ---- */
@@ -6891,7 +6921,7 @@ html.dark .up-head{color:#94a3b8}
       const b = e.target.closest('button[data-act]');
       const src = b || tr, id = src.dataset.id, ts = num(src.dataset.ts), act = b ? b.dataset.act : 'view';
       if (act === 'del') return deleteTransaction(id, ts);
-      if (act === 'edit') return window.editOrder(id, ts);
+      if (act === 'edit') { const x = findTx(id, ts); return x && x.type === 'IMPORT' ? window.editImport(id, ts) : window.editOrder(id, ts); }
       if (act === 'pay') return window.toggleOrderPaid(id, ts);
       const h = findTx(id, ts); if (!h) return;
       if (act === 'pdf') window.downloadPDF(h); else openDetail(h);
@@ -7793,7 +7823,7 @@ html.dark .dbc-title,html.dark .dbc-name{color:var(--ink,#e5e7eb)}html.dark .dbc
         <input data-act="payamt" type="text" inputmode="numeric" placeholder="Số tiền" aria-label="Số tiền" class="dbt-in">
         <button type="button" data-act="pay" class="dbt-pay" title="Khách trả: trừ số còn lại">Trả</button>
         <button type="button" data-act="add" class="dbt-add" title="Cộng thêm tiền vào số còn lại" aria-label="Cộng thêm">+</button>
-        <button type="button" data-act="log" aria-label="Lịch sử" title="${isOpen ? 'Ẩn lịch sử' : 'Lịch sử'}" class="dbt-hist ${isOpen ? 'on' : ''}"><i class="fa-solid fa-clock-rotate-left"></i></button>
+        <button type="button" data-act="log" aria-label="Lịch sử" title="${isOpen ? 'Ẩn lịch sử' : 'Lịch sử'}" class="dbt-hist ${isOpen ? 'on' : ''}"><i class="fa-solid fa-receipt"></i></button>
         ${isOpen ? logHtml(c) : ''}</div>`;
     }).join('');
   };
@@ -8327,6 +8357,85 @@ input,textarea,[contenteditable]{-webkit-touch-callout:default;-webkit-user-sele
     var a=e.target.closest&&e.target.closest('a[download]');
     if(a&&/^blob:|^data:/.test(a.href)&&P.Filesystem&&P.Share){e.preventDefault();save(a)}
   },true);
+})();
+</script>
+<script>
+/* ===== Sửa phiếu nhập kho: tồn kho cập nhật theo phần chênh lệch ===== */
+(function () {
+  const $ = id => document.getElementById(id), num = v => Number(v) || 0;
+  const E = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const find = () => (window.historyData || []).find(h => h.type === 'IMPORT' && String(h.id) === cur.id && (!cur.ts || num(h.timestamp) === cur.ts));
+  const prod = id => window.products.find(p => String(p.id) === String(id));
+  const inp = 'border border-slate-200 rounded-lg px-2 py-1.5 text-sm bg-white';
+  let cur = null, rows = [];
+  const close = () => { $('ie-modal')?.remove(); cur = null; };
+  const total = () => { $('ie-total').textContent = formatVND(rows.reduce((s, r) => s + num(r.qty) * num(r.importPrice), 0)); };
+  function draw() {
+    $('ie-rows').innerHTML = rows.map((r, i) => `<div class="flex flex-wrap items-center gap-2 py-2 border-b border-slate-100">
+      <span class="flex-1 min-w-[10rem] text-sm">${E(r.name)}</span>
+      <input type="number" min="1" data-i="${i}" data-f="qty" value="${num(r.qty)}" aria-label="Số lượng" title="Số lượng" class="${inp} w-20">
+      <input type="number" min="0" data-i="${i}" data-f="importPrice" value="${num(r.importPrice)}" aria-label="Giá nhập" title="Giá nhập" class="${inp} w-32">
+      <button type="button" data-rm="${i}" aria-label="Bỏ dòng" class="text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+    total();
+  }
+  window.editImport = function (id, ts) {
+    close(); cur = { id: String(id), ts: num(ts) };
+    const h = find(); if (!h) { showToast('Không tìm thấy phiếu nhập.', 'error'); cur = null; return; }
+    cur.snap = JSON.stringify(h.items);
+    rows = h.items.map(x => ({ ...x }));
+    document.body.insertAdjacentHTML('beforeend', `<div id="ie-modal" class="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-3">
+      <div class="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col p-4 gap-3" role="dialog" aria-modal="true">
+        <h3 class="font-bold">Sửa phiếu nhập ${E(h.id)}</h3>
+        <label class="text-xs text-slate-500">Nhà cung cấp<input id="ie-sup" value="${E(h.partner)}" class="${inp} w-full mt-1"></label>
+        <div class="flex text-xs text-slate-500 justify-end gap-2"><span>Mỗi dòng: số lượng, giá nhập</span></div>
+        <div id="ie-rows" class="overflow-y-auto"></div>
+        <select id="ie-add" aria-label="Thêm hàng" class="${inp}"><option value="">+ Thêm hàng vào phiếu</option>${window.products.map(p => `<option value="${E(p.id)}">${E((p.code ? p.code + ' - ' : '') + p.name)}</option>`).join('')}</select>
+        <div class="flex items-center justify-between gap-2"><b id="ie-total"></b><span class="flex gap-2">
+          <button type="button" id="ie-cancel" class="${inp}">Hủy</button>
+          <button type="button" id="ie-save" class="bg-blue-600 text-white rounded-lg px-4 py-1.5 text-sm font-semibold">Lưu thay đổi</button></span></div>
+      </div></div>`);
+    draw();
+    const m = $('ie-modal');
+    m.addEventListener('input', e => { const t = e.target; if (t.dataset.f) { rows[+t.dataset.i][t.dataset.f] = num(t.value); total(); } });
+    m.addEventListener('change', e => {
+      if (e.target.id !== 'ie-add') return;
+      const p = prod(e.target.value); e.target.value = ''; if (!p) return;
+      if (rows.some(r => String(r.id) === String(p.id))) { showToast('Hàng này đã có trong phiếu.', 'error'); return; }
+      rows.push({ id: p.id, code: p.code, name: p.name, qty: 1, importPrice: num(p.importPrice) }); draw();
+    });
+    m.addEventListener('click', e => {
+      const rm = e.target.closest('[data-rm]');
+      if (rm) { rows.splice(+rm.dataset.rm, 1); draw(); }
+      else if (e.target.closest('#ie-cancel')) close();
+      else if (e.target.closest('#ie-save')) save();
+    });
+  };
+  function save() {
+    const h = find();
+    if (!h || JSON.stringify(h.items) !== cur.snap) { showToast('Phiếu vừa thay đổi ở nơi khác, hãy mở lại.', 'error'); close(); return; }
+    if (!rows.length) { showToast('Phiếu cần ít nhất một mặt hàng. Muốn bỏ cả phiếu hãy dùng nút Xóa.', 'error'); return; }
+    if (rows.some(r => !Number.isInteger(num(r.qty)) || num(r.qty) <= 0 || num(r.importPrice) < 0)) { showToast('Số lượng hoặc giá nhập không hợp lệ.', 'error'); return; }
+    const sum = list => list.reduce((m, x) => m.set(String(x.id), (m.get(String(x.id)) || 0) + num(x.qty)), new Map());
+    const was = sum(h.items), now = sum(rows), ids = new Set([...was.keys(), ...now.keys()]);
+    const diff = id => (now.get(id) || 0) - (was.get(id) || 0);
+    const short = [...ids].map(id => ({ p: prod(id), d: diff(id) })).filter(x => x.p && x.d < 0 && num(x.p.stock) + x.d < 0);
+    if (short.length) { showToast('Không đủ tồn kho để giảm: ' + short.map(x => `${x.p.name} (còn ${num(x.p.stock)})`).join('; '), 'error'); return; }
+    ids.forEach(id => {
+      const p = prod(id); if (!p) return;
+      p.stock = num(p.stock) + diff(id);
+      const a = h.items.find(x => String(x.id) === id), b = rows.find(x => String(x.id) === id);
+      /* chỉ đổi giá vốn hiện tại nếu giá đó đang lấy từ chính phiếu này */
+      if (a && num(p.importPrice) === num(a.importPrice)) p.importPrice = b ? num(b.importPrice) : (a.prevImportPrice ?? p.importPrice);
+      else if (!a && b) { b.prevImportPrice = num(p.importPrice); p.importPrice = num(b.importPrice); }
+    });
+    h.items = rows.map(r => ({ ...r, qty: num(r.qty), importPrice: num(r.importPrice) }));
+    h.total = h.items.reduce((s, r) => s + r.qty * r.importPrice, 0);
+    h.partner = $('ie-sup').value.trim() || 'Nhà cung cấp';
+    close(); saveData();
+    renderImportHistory(); renderProducts();
+    try { updateDashboard(); } catch (e) {}
+    showToast('Đã sửa phiếu nhập và cập nhật tồn kho.');
+  }
 })();
 </script>
 </body>
